@@ -107,6 +107,11 @@ public final class KaleidoscopeTavernPlugin extends AddonPlugin {
     @Override public void onLoad() {
         super.onLoad();
         try {
+            int chairs=ict.minesunshineone.tavern.compat.FixedChairMigration.apply(
+                    getDataFolder().toPath().getParent().resolve("CraftEngine/resources/"+namespace()));
+            if(chairs>0)getLogger().info("Migrated "+chairs+" fixed chair schemas; retained legacy water state tokens and backed up the configuration.");
+        }catch(java.io.IOException error){throw new IllegalStateException("Cannot migrate fixed chair schemas; original configuration retained",error);}
+        try {
             sourceDrinkEffects = ict.minesunshineone.tavern.compat.SourceDrinkEffectProfiles.load(
                     getDataFolder().toPath().getParent().resolve("CraftEngine/resources/"+namespace()), getResource("pack.zip"));
         } catch (java.io.IOException error) { throw new IllegalStateException("Cannot read the built-in drink effect schema", error); }

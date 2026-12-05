@@ -1,0 +1,61 @@
+package ict.minesunshineone.tavern.compat;
+
+import org.yaml.snakeyaml.nodes.MappingNode;
+import org.yaml.snakeyaml.nodes.ScalarNode;
+import java.io.IOException;
+import java.io.StringWriter;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.Arrays;
+import java.util.HexFormat;
+import static ict.minesunshineone.tavern.compat.ItemLabels.*;
+
+/** Upgrade only the property schema; keep all serialized states, models, and local tuning. */
+public final class FixedChairMigration {
+    private FixedChairMigration() { }
+    public static int apply(Path pack) throws IOException {
+        var target=pack.resolve("configuration/world_liquor/stools.yml");
+        if(!Files.exists(target))return 0;
+        var file=target.toRealPath();
+        if(!file.startsWith(pack.toRealPath()))throw new IOException("Fixed chair configuration points outside the pack");
+        var before=Files.readAllBytes(file);
+        var yaml=yaml();
+        var root=load(yaml,new String(before,StandardCharsets.UTF_8));
+        if(!(child(root,"blocks") instanceof MappingNode blocks))return 0;
+        int changed=0;
+        for(var entry:blocks.getValue()){
+            if(!(entry.getKeyNode() instanceof ScalarNode id)||!id.getValue().startsWith("kaleidoscope_world_liquor:bar_stool_"))continue;
+            var definition=entry.getValueNode();
+            if(!(child(child(definition,"states"),"properties") instanceof MappingNode properties) ||
+                !(child(properties,"waterlogged") instanceof MappingNode old) || !(child(old,"type") instanceof ScalarNode type))
+                throw new IOException("Missing fixed chair state schema: "+id.getValue());
+            if(type.getValue().equals("string"))continue;
+            if(!type.getValue().equals("boolean")||old.getValue().size()!=2||!(child(old,"default") instanceof ScalarNode fallback)
+                    ||!java.util.Set.of("true","false").contains(fallback.getValue()))
+                throw new IOException("Unexpected old chair schema: "+id.getValue());
+            put(properties,"waterlogged",load(yaml,"type: string\nvalues: [\"false\", \"true\"]\ndefault: \""+fallback.getValue()+"\"\n"));
+            changed++;
+        }
+        if(changed==0)return 0;
+        var output=new StringWriter(); yaml.serialize(root,output);
+        save(file,before,output.toString());
+        return changed;
+    }
+    private static void save(Path file,byte[] before,String result)throws IOException {
+        String fingerprint;
+        try{fingerprint=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(before)).substring(0,16);}
+        catch(NoSuchAlgorithmException impossible){throw new IllegalStateException(impossible);}
+        var backup=file.resolveSibling(file.getFileName()+".pre-fixed-chair-"+fingerprint+".bak");
+        if(Files.exists(backup)){
+            if(!Arrays.equals(Files.readAllBytes(backup),before))throw new IOException("Conflicting chair schema backup");
+        }else Files.write(backup,before,StandardOpenOption.CREATE_NEW);
+        var temp=Files.createTempFile(file.getParent(),"fixed-chair-",".tmp");
+        try{
+            Files.writeString(temp,result,StandardCharsets.UTF_8);
+            if(!Arrays.equals(Files.readAllBytes(file),before))throw new IOException("Chair configuration changed during migration");
+            Files.move(temp,file,StandardCopyOption.REPLACE_EXISTING,StandardCopyOption.ATOMIC_MOVE);
+        }finally{Files.deleteIfExists(temp);}
+    }
+}
