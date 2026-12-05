@@ -41,7 +41,13 @@ public class StoolController extends BlockEntityController implements SeatOwner 
         int yaw=switch(facing){case EAST->90;case SOUTH->180;case WEST->270;default->0;};
         busy=true;
         try {
-            boolean mounted=seat.spawnSeat(player,new WorldPosition(blockEntity.world.world(),blockEntity.pos.x()+.5,blockEntity.pos.y(),blockEntity.pos.z()+.5,0,yaw));
+            // World Liquor 1.1.8's ChairEntity sits at +0.9 and has zero height; the native player
+            // attachment subtracts 0.6. The legacy default CE seat used the Tavern SitEntity offset.
+            // Keep custom configured heights untouched; normalize only the shipped 0.3375 legacy default.
+            var raw=state.owner().value().id();
+            boolean worldChair=raw.asString().startsWith("kaleidoscope_world_liquor:bar_stool_");
+            double anchor=blockEntity.pos.y()-(worldChair&&Float.compare(config.position().y,.3375f)==0?.0375:0.);
+            boolean mounted=seat.spawnSeat(player,new WorldPosition(blockEntity.world.world(),blockEntity.pos.x()+.5,anchor,blockEntity.pos.z()+.5,0,worldChair?-180:yaw));
             if(!mounted)return false;
             var entity=seat.getSeatEntity();
             if(!valid()||blockEntity.blockState!=state||entity==null||!Bukkit.isOwnedByCurrentRegion(entity)
