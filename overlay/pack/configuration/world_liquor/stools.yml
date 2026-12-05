@@ -161,8 +161,9 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: boolean
-          default: false
+          type: string
+          values: ["false", "true"]
+          default: "false"
       appearances:
         facing=north,waterlogged=false:
           auto_state: solid
@@ -270,8 +271,9 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: boolean
-          default: false
+          type: string
+          values: ["false", "true"]
+          default: "false"
       appearances:
         facing=north,waterlogged=false:
           auto_state: solid
@@ -379,8 +381,9 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: boolean
-          default: false
+          type: string
+          values: ["false", "true"]
+          default: "false"
       appearances:
         facing=north,waterlogged=false:
           auto_state: solid
@@ -488,8 +491,9 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: boolean
-          default: false
+          type: string
+          values: ["false", "true"]
+          default: "false"
       appearances:
         facing=north,waterlogged=false:
           auto_state: solid
@@ -597,8 +601,9 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: boolean
-          default: false
+          type: string
+          values: ["false", "true"]
+          default: "false"
       appearances:
         facing=north,waterlogged=false:
           auto_state: solid
@@ -706,8 +711,9 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: boolean
-          default: false
+          type: string
+          values: ["false", "true"]
+          default: "false"
       appearances:
         facing=north,waterlogged=false:
           auto_state: solid
@@ -815,8 +821,9 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: boolean
-          default: false
+          type: string
+          values: ["false", "true"]
+          default: "false"
       appearances:
         facing=north,waterlogged=false:
           auto_state: solid
@@ -924,8 +931,9 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: boolean
-          default: false
+          type: string
+          values: ["false", "true"]
+          default: "false"
       appearances:
         facing=north,waterlogged=false:
           auto_state: solid
@@ -1033,8 +1041,9 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: boolean
-          default: false
+          type: string
+          values: ["false", "true"]
+          default: "false"
       appearances:
         facing=north,waterlogged=false:
           auto_state: solid
@@ -1142,8 +1151,9 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: boolean
-          default: false
+          type: string
+          values: ["false", "true"]
+          default: "false"
       appearances:
         facing=north,waterlogged=false:
           auto_state: solid
@@ -1251,8 +1261,9 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: boolean
-          default: false
+          type: string
+          values: ["false", "true"]
+          default: "false"
       appearances:
         facing=north,waterlogged=false:
           auto_state: solid
@@ -1360,8 +1371,9 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: boolean
-          default: false
+          type: string
+          values: ["false", "true"]
+          default: "false"
       appearances:
         facing=north,waterlogged=false:
           auto_state: solid
@@ -1469,8 +1481,9 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: boolean
-          default: false
+          type: string
+          values: ["false", "true"]
+          default: "false"
       appearances:
         facing=north,waterlogged=false:
           auto_state: solid
@@ -1578,8 +1591,9 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: boolean
-          default: false
+          type: string
+          values: ["false", "true"]
+          default: "false"
       appearances:
         facing=north,waterlogged=false:
           auto_state: solid
@@ -1687,8 +1701,9 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: boolean
-          default: false
+          type: string
+          values: ["false", "true"]
+          default: "false"
       appearances:
         facing=north,waterlogged=false:
           auto_state: solid
@@ -1796,8 +1811,9 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: boolean
-          default: false
+          type: string
+          values: ["false", "true"]
+          default: "false"
       appearances:
         facing=north,waterlogged=false:
           auto_state: solid
