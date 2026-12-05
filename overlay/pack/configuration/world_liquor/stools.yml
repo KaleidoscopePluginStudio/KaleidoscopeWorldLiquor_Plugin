@@ -161,8 +161,7 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: string
-          values: ["false", "true"]
+          type: kaleidoscope_world_liquor:legacy_chair_water
           default: "false"
       appearances:
         facing=north,waterlogged=false:
@@ -271,8 +270,7 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: string
-          values: ["false", "true"]
+          type: kaleidoscope_world_liquor:legacy_chair_water
           default: "false"
       appearances:
         facing=north,waterlogged=false:
@@ -381,8 +379,7 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: string
-          values: ["false", "true"]
+          type: kaleidoscope_world_liquor:legacy_chair_water
           default: "false"
       appearances:
         facing=north,waterlogged=false:
@@ -491,8 +488,7 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: string
-          values: ["false", "true"]
+          type: kaleidoscope_world_liquor:legacy_chair_water
           default: "false"
       appearances:
         facing=north,waterlogged=false:
@@ -601,8 +597,7 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: string
-          values: ["false", "true"]
+          type: kaleidoscope_world_liquor:legacy_chair_water
           default: "false"
       appearances:
         facing=north,waterlogged=false:
@@ -711,8 +706,7 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: string
-          values: ["false", "true"]
+          type: kaleidoscope_world_liquor:legacy_chair_water
           default: "false"
       appearances:
         facing=north,waterlogged=false:
@@ -821,8 +815,7 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: string
-          values: ["false", "true"]
+          type: kaleidoscope_world_liquor:legacy_chair_water
           default: "false"
       appearances:
         facing=north,waterlogged=false:
@@ -931,8 +924,7 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: string
-          values: ["false", "true"]
+          type: kaleidoscope_world_liquor:legacy_chair_water
           default: "false"
       appearances:
         facing=north,waterlogged=false:
@@ -1041,8 +1033,7 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: string
-          values: ["false", "true"]
+          type: kaleidoscope_world_liquor:legacy_chair_water
           default: "false"
       appearances:
         facing=north,waterlogged=false:
@@ -1151,8 +1142,7 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: string
-          values: ["false", "true"]
+          type: kaleidoscope_world_liquor:legacy_chair_water
           default: "false"
       appearances:
         facing=north,waterlogged=false:
@@ -1261,8 +1251,7 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: string
-          values: ["false", "true"]
+          type: kaleidoscope_world_liquor:legacy_chair_water
           default: "false"
       appearances:
         facing=north,waterlogged=false:
@@ -1371,8 +1360,7 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: string
-          values: ["false", "true"]
+          type: kaleidoscope_world_liquor:legacy_chair_water
           default: "false"
       appearances:
         facing=north,waterlogged=false:
@@ -1481,8 +1469,7 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: string
-          values: ["false", "true"]
+          type: kaleidoscope_world_liquor:legacy_chair_water
           default: "false"
       appearances:
         facing=north,waterlogged=false:
@@ -1591,8 +1578,7 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: string
-          values: ["false", "true"]
+          type: kaleidoscope_world_liquor:legacy_chair_water
           default: "false"
       appearances:
         facing=north,waterlogged=false:
@@ -1701,8 +1687,7 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: string
-          values: ["false", "true"]
+          type: kaleidoscope_world_liquor:legacy_chair_water
           default: "false"
       appearances:
         facing=north,waterlogged=false:
@@ -1811,8 +1796,7 @@ blocks:
           type: 4-direction
           default: north
         waterlogged:
-          type: string
-          values: ["false", "true"]
+          type: kaleidoscope_world_liquor:legacy_chair_water
           default: "false"
       appearances:
         facing=north,waterlogged=false:

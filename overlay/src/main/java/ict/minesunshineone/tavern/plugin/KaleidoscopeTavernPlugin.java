@@ -106,6 +106,7 @@ public final class KaleidoscopeTavernPlugin extends AddonPlugin {
     }
     @Override public void onLoad() {
         super.onLoad();
+        ict.minesunshineone.tavern.compat.FixedChairWaterProperty.register();
         try {
             int chairs=ict.minesunshineone.tavern.compat.FixedChairMigration.apply(
                     getDataFolder().toPath().getParent().resolve("CraftEngine/resources/"+namespace()));

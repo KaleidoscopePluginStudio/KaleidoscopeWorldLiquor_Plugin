@@ -36,8 +36,8 @@ public class StoolBehavior extends WaterloggedBlockBehavior implements EntityBlo
         super(definition, isFixedChair(definition)?null:definition.defaultState().getProperty("waterlogged"));
         this.seats=seats;
         fixedWorldLiquorChair=isFixedChair(definition);
-        if(fixedWorldLiquorChair&&definition.defaultState().<String>getProperty("waterlogged").valueClass()!=String.class)
-            throw new IllegalArgumentException("Fixed World Liquor chairs require a string waterlogged property to disable CE auto-waterlogging");
+        if(fixedWorldLiquorChair&&!(definition.defaultState().getProperty("waterlogged") instanceof ict.minesunshineone.tavern.compat.FixedChairWaterProperty))
+            throw new IllegalArgumentException("Missing the fixed World Liquor legacy water property");
         String model=config.getString("body","");body=model.isEmpty()?null:Key.of(model);
         this.seat=SeatConfig.fromConfig(config.getNonNullValue("seat","map"));
         var position=seat.position();
@@ -74,11 +74,14 @@ public class StoolBehavior extends WaterloggedBlockBehavior implements EntityBlo
         // Keep the serialized waterlogged=true/false tokens but bypass CE's automatically appended Boolean behavior.
         // The 26.3 native BucketPickup signature is (rider, world, pos, current state).
         if(args.length!=4||!(args[1] instanceof LevelAccessor world)||!(args[2] instanceof BlockPos pos)
-                ||!(args[3] instanceof BlockState raw)||world.getBlockState(pos)!=raw)return ItemStack.EMPTY;
+                ||!(args[3] instanceof BlockState raw))return ItemStack.EMPTY;
         var state=BlockStateUtils.getOptionalCustomBlockState(raw).orElse(null);
         if(state==null||!isFixedChair(state.owner().value()))return ItemStack.EMPTY;
         var legacy=state.<String>getProperty("waterlogged");
         if(!"true".equals(state.get(legacy)))return ItemStack.EMPTY;
+        // CraftBukkit asks with a read-only singleton before firing the real bucket-fill event.
+        if(world==org.bukkit.craftbukkit.util.DummyLevelAccessor.INSTANCE)return new ItemStack(Items.WATER_BUCKET);
+        if(world.getBlockState(pos)!=raw)return ItemStack.EMPTY;
         var dry=(BlockState)state.with(legacy,"false").customBlockState().minecraftState();
         return world.setBlock(pos,dry,3)?new ItemStack(Items.WATER_BUCKET):ItemStack.EMPTY;
     }

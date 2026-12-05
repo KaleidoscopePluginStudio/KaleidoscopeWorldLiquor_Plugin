@@ -31,11 +31,18 @@ public final class FixedChairMigration {
             if(!(child(child(definition,"states"),"properties") instanceof MappingNode properties) ||
                 !(child(properties,"waterlogged") instanceof MappingNode old) || !(child(old,"type") instanceof ScalarNode type))
                 throw new IOException("Missing fixed chair state schema: "+id.getValue());
-            if(type.getValue().equals("string"))continue;
-            if(!type.getValue().equals("boolean")||old.getValue().size()!=2||!(child(old,"default") instanceof ScalarNode fallback)
-                    ||!java.util.Set.of("true","false").contains(fallback.getValue()))
+            if(type.getValue().equals(FixedChairWaterProperty.TYPE))continue;
+            if(!java.util.Set.of("boolean","string").contains(type.getValue()) ||
+                    !(child(old,"default") instanceof ScalarNode fallback)||
+                    !java.util.Set.of("true","false").contains(fallback.getValue()))
                 throw new IOException("Unexpected old chair schema: "+id.getValue());
-            put(properties,"waterlogged",load(yaml,"type: string\nvalues: [\"false\", \"true\"]\ndefault: \""+fallback.getValue()+"\"\n"));
+            var intermediate=type.getValue().equals("string");
+            if(!intermediate&&old.getValue().size()!=2||intermediate&&(old.getValue().size()!=3||
+                    !(child(old,"values") instanceof org.yaml.snakeyaml.nodes.SequenceNode values)||values.getValue().size()!=2||
+                    !(values.getValue().get(0) instanceof ScalarNode first)||!(values.getValue().get(1) instanceof ScalarNode second)||
+                    !first.getValue().equals("false")||!second.getValue().equals("true")))
+                throw new IOException("Unexpected old chair property options: "+id.getValue());
+            put(properties,"waterlogged",load(yaml,"type: "+FixedChairWaterProperty.TYPE+"\ndefault: \""+fallback.getValue()+"\"\n"));
             changed++;
         }
         if(changed==0)return 0;
