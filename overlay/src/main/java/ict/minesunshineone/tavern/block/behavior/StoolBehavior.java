@@ -24,10 +24,12 @@ public class StoolBehavior extends WaterloggedBlockBehavior implements EntityBlo
     protected final StoolSeats seats;
     protected final SeatConfig seat;
     public final Key body;
+    private final boolean fixedWorldLiquorChair;
     private int controllerId;
     public StoolBehavior(BlockDefinition definition, StoolSeats seats, ConfigSection config) {
         super(definition, definition.defaultState().getProperty("waterlogged"));
         this.seats=seats;
+        fixedWorldLiquorChair=definition.id().asString().startsWith("kaleidoscope_world_liquor:bar_stool_");
         String model=config.getString("body","");body=model.isEmpty()?null:Key.of(model);
         this.seat=SeatConfig.fromConfig(config.getNonNullValue("seat","map"));
         var position=seat.position();
@@ -45,9 +47,18 @@ public class StoolBehavior extends WaterloggedBlockBehavior implements EntityBlo
                 &&!context.isSecondaryUseActive()?useWithoutItem(context,state):InteractionResult.PASS;
     }
     @Override public ImmutableBlockState updateStateForPlacement(BlockPlaceContext context,ImmutableBlockState state) {
-        var next=super.updateStateForPlacement(context,state);
+        // The pinned World Liquor ChairBlock only defines FACING. Keep the legacy wet
+        // states registered for old saves, but do not create a new wet fixed chair.
+        var next=fixedWorldLiquorChair?state.with(waterloggedProperty,false):super.updateStateForPlacement(context,state);
         return next.with(next.<Direction>getProperty("facing"),context.getHorizontalDirection().opposite());
     }
+    @Override public boolean canPlaceLiquid(Object block,Object[] args) {
+        return !fixedWorldLiquorChair&&super.canPlaceLiquid(block,args);
+    }
+    @Override public boolean placeLiquid(Object block,Object[] args) {
+        return !fixedWorldLiquorChair&&super.placeLiquid(block,args);
+    }
+    // Leave inherited pickupBlock intact so previously waterlogged chairs can still be drained.
     @Override public InteractionResult useWithoutItem(UseOnContext context,ImmutableBlockState state) {
         if(!seats.active()||context.getPlayer()==null)return InteractionResult.PASS;
         if(body==null&&(context.getHand()!=InteractionHand.MAIN_HAND||!context.getItem().isEmpty()||context.isSecondaryUseActive()
