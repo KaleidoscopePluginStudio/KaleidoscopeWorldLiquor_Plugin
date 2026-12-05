@@ -1,0 +1,208 @@
+package ict.minesunshineone.tavern.compat;
+
+import org.yaml.snakeyaml.DumperOptions;
+import org.yaml.snakeyaml.nodes.*;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.security.*;
+import java.util.*;
+import static ict.minesunshineone.tavern.compat.ItemLabels.*;
+
+/** Mirrors the source mod's startup-only optional-provider selection without deleting operator data. */
+public final class FallbackProviders {
+    private static final String PARKED="kaleidoscope_tavern:inactive_fallbacks";
+    static final Set<String> IDS=Set.of("smc:ice_tea","kaleidoscope_twilight:liangshan_ice_cone",
+            "kaleidoscope_twilight:kita_stuffed_crisp","kaleidoscope_twilight:pochi_pudding","kaleidoscope_twilight:magic_crispy_corner");
+    private static final List<String> FILES=List.of("configuration/world_liquor/drinks.yml","configuration/world_liquor/freezer.yml");
+    private record Definition(String section,String id) { }
+    private record Content(String namespace,List<Path> configurations,List<Path> assets) { }
+    private record Update(Path file,byte[] before,String after,int count) { }
+    private record Move(Path from,Path to) { }
+    private FallbackProviders() { }
+
+    public static boolean parkedAsset(Path pack,String entry)throws IOException {
+        if(!entry.startsWith("resourcepack/assets/smc/")&&!entry.startsWith("resourcepack/assets/kaleidoscope_twilight/"))return false;
+        Path root=pack.toAbsolutePath().normalize(),parked=root.resolve("inactive-fallback-assets").resolve(entry.substring("resourcepack/".length())).normalize();
+        if(!parked.startsWith(root.resolve("inactive-fallback-assets")))throw new IOException("Invalid fallback asset path");
+        if(!Files.isRegularFile(parked))return false;
+        inside(root.toRealPath(),parked);return true;
+    }
+
+    public static int apply(Path pack)throws IOException {
+        Path root=pack.toRealPath();
+        Set<Definition> provided=new HashSet<>();
+        List<Path> assets=new ArrayList<>();
+        try(var folders=Files.list(root.getParent())) {
+            for(Path folder:folders.sorted().toList()) {
+                if(!Files.isDirectory(folder)||folder.getFileName().toString().startsWith(".")||folder.toRealPath().equals(root))continue;
+                Content content=content(folder);
+                if(content==null)continue;
+                assets.addAll(content.assets);
+                for(Path configs:content.configurations) {
+                    if(!Files.isDirectory(configs))continue;
+                    try(var files=Files.walk(configs)) {
+                        for(Path file:files.filter(Files::isRegularFile).filter(FallbackProviders::yamlFile).sorted().toList())
+                            definitions(read(file),content.namespace,provided);
+                    }
+                }
+            }
+        }
+        // Prepare every configuration before writing any of them; malformed/conflicting data stays untouched.
+        List<Update> updates=new ArrayList<>();
+        for(String relative:FILES) {
+            Path logical=root.resolve(relative);
+            if(!Files.exists(logical))continue;
+            Path file=inside(root,logical);
+            byte[] before=bytes(file);
+            Node node=read(before);
+            if(!(node instanceof MappingNode document))throw new IOException("Fallback configuration must be a map: "+file);
+            int count=select(document,provided);
+            if(count==0)continue;
+            var writer=new StringWriter();yaml().serialize(document,writer);
+            updates.add(new Update(file,before,writer.toString(),count));
+        }
+        List<Move> moves=assetMoves(root,assets);
+        int changed=0;
+        for(Update update:updates) {save(update);changed+=update.count;}
+        for(Move move:moves) {
+            Files.createDirectories(move.to.getParent());inside(root,move.to.getParent());
+            Files.move(move.from,move.to);changed++;
+        }
+        return changed;
+    }
+
+    private static Content content(Path folder)throws IOException {
+        String namespace=folder.getFileName().toString();
+        Node metadata=Files.isRegularFile(folder.resolve("pack.yml"))?read(folder.resolve("pack.yml")):null;
+        if(!enabled(child(metadata,"enable")))return null;
+        if(child(metadata,"namespace") instanceof ScalarNode value)namespace=value.getValue();
+        var configurations=new ArrayList<Path>();configurations.add(folder.resolve("configuration"));
+        var assets=new ArrayList<Path>();assets.add(folder.resolve("resourcepack"));
+        if(child(metadata,"subpacks") instanceof MappingNode subpacks)for(NodeTuple pair:subpacks.getValue()) {
+            if(!(pair.getKeyNode() instanceof ScalarNode name)||!(pair.getValueNode() instanceof ScalarNode selected)||!selected.getValue().equalsIgnoreCase("true"))continue;
+            Path subpack=folder.resolve("subpacks").resolve(name.getValue()).normalize();
+            if(!subpack.startsWith(folder.toAbsolutePath().normalize()))throw new IOException("External subpack path escapes pack: "+subpack);
+            configurations.add(subpack.resolve("configuration"));assets.add(subpack.resolve("resourcepack"));
+        }
+        return new Content(namespace,List.copyOf(configurations),List.copyOf(assets));
+    }
+
+    private static boolean yamlFile(Path path) {String name=path.getFileName().toString();return name.endsWith(".yml")||name.endsWith(".yaml")||name.endsWith(".json");}
+    private static boolean enabled(Node value) {return !(value instanceof ScalarNode scalar)||!scalar.getValue().equalsIgnoreCase("false");}
+    private static String section(String key){return switch(key.split("#",2)[0]){case "item","items"->"items";case "block","blocks"->"blocks";default->"";};}
+    private static void definitions(Node node,String namespace,Set<Definition> result)throws IOException {
+        // Generated definitions are selected later by FallbackGeneratedProviders, after CE factory expansion.
+        if(!(node instanceof MappingNode document))return;
+        for(NodeTuple pair:document.getValue()) {
+            if(!(pair.getKeyNode() instanceof ScalarNode key))continue;
+            String section=section(key.getValue());
+            if(section.isEmpty()||!(pair.getValueNode() instanceof MappingNode entries))continue;
+            for(NodeTuple entry:entries.getValue()) {
+                if(!(entry.getKeyNode() instanceof ScalarNode id)||!(entry.getValueNode() instanceof MappingNode)||!enabled(child(entry.getValueNode(),"enable")))continue;
+                String qualified=id.getValue().contains(":")?id.getValue():namespace+":"+id.getValue();
+                if(IDS.contains(qualified))result.add(new Definition(section,qualified));
+            }
+        }
+    }
+
+    private static int select(MappingNode document,Set<Definition> provided)throws IOException {
+        Node previous=child(document,PARKED);
+        if(previous!=null&&!(previous instanceof MappingNode))throw new IOException("Invalid parked fallback definitions");
+        MappingNode parked=previous==null?mapping():copy((MappingNode)previous);
+        int changed=0;
+        Set<String> sections=new LinkedHashSet<>();
+        for(MappingNode map:List.of(document,parked))for(NodeTuple pair:map.getValue())if(pair.getKeyNode() instanceof ScalarNode key&&!section(key.getValue()).isEmpty())sections.add(key.getValue());
+        for(String section:sections) {
+            Node activeNode=child(document,section),inactiveNode=child(parked,section);
+            if(activeNode!=null&&!(activeNode instanceof MappingNode)||inactiveNode!=null&&!(inactiveNode instanceof MappingNode))
+                throw new IOException("Invalid fallback section: "+section);
+            MappingNode active=activeNode==null?mapping():copy((MappingNode)activeNode);
+            MappingNode inactive=inactiveNode==null?mapping():copy((MappingNode)inactiveNode);
+            int sectionChanges=0;
+            for(String id:IDS.stream().sorted().toList()) {
+                Node current=child(active,id),saved=child(inactive,id);
+                if(current!=null&&saved!=null)throw new IOException("Both active and parked fallback exist: "+section+"."+id);
+                if(provided.contains(new Definition(section(section),id))&&current!=null) {move(active,inactive,id);sectionChanges++;}
+                else if(!provided.contains(new Definition(section(section),id))&&saved!=null) {move(inactive,active,id);sectionChanges++;}
+            }
+            if(sectionChanges==0)continue;
+            put(document,section,active);
+            if(inactive.getValue().isEmpty())remove(parked,section);else put(parked,section,inactive);
+            changed+=sectionChanges;
+        }
+        if(changed>0){if(parked.getValue().isEmpty())remove(document,PARKED);else put(document,PARKED,parked);}
+        return changed;
+    }
+
+    private static List<Move> assetMoves(Path root,List<Path> external)throws IOException {
+        Path live=root.resolve("resourcepack"),parked=root.resolve("inactive-fallback-assets");
+        Set<Path> candidates=new TreeSet<>();
+        for(Path base:List.of(live,parked))for(String namespace:List.of("smc","kaleidoscope_twilight")) {
+            Path directory=base.resolve("assets").resolve(namespace);
+            if(!Files.isDirectory(directory))continue;
+            try(var files=Files.walk(directory)){for(Path file:files.filter(Files::isRegularFile).toList())candidates.add(base.relativize(file));}
+        }
+        List<Move> moves=new ArrayList<>();
+        for(Path relative:candidates) {
+            Path current=live.resolve(relative),saved=parked.resolve(relative);
+            if(Files.exists(current)&&Files.exists(saved))throw new IOException("Both active and parked fallback asset exist: "+relative);
+            boolean supplied=external.stream().anyMatch(base->Files.isRegularFile(base.resolve(relative)));
+            Path from=supplied?current:saved,to=supplied?saved:current;
+            if(!Files.exists(from))continue;
+            inside(root,from);
+            if(Files.isSymbolicLink(from))throw new IOException("Fallback asset is a symbolic link: "+from);
+            Path ancestor=to.getParent();while(!Files.exists(ancestor))ancestor=ancestor.getParent();inside(root,ancestor);
+            moves.add(new Move(from,to));
+        }
+        return moves;
+    }
+
+    private static MappingNode mapping(){return new MappingNode(Tag.MAP,new ArrayList<>(),DumperOptions.FlowStyle.BLOCK);}
+    private static void move(MappingNode from,MappingNode to,String name) {
+        NodeTuple entry=from.getValue().stream().filter(pair->pair.getKeyNode() instanceof ScalarNode key&&key.getValue().equals(name)).findFirst().orElseThrow();
+        from.getValue().remove(entry);to.getValue().add(entry);
+    }
+    private static void remove(MappingNode map,String name){map.getValue().removeIf(pair->pair.getKeyNode() instanceof ScalarNode key&&key.getValue().equals(name));}
+    private static Path inside(Path root,Path path)throws IOException {
+        Path resolved=path.toRealPath();if(!resolved.startsWith(root))throw new IOException("Fallback path escapes content pack: "+path);return resolved;
+    }
+    private static byte[] bytes(Path path)throws IOException {
+        try(var input=Files.newInputStream(path)) {
+            byte[] bytes=input.readNBytes(8_388_609);
+            if(bytes.length>8_388_608)throw new IOException("Oversized fallback configuration: "+path);
+            return bytes;
+        }
+    }
+    private static Node read(Path path)throws IOException {return read(bytes(path));}
+    private static Node read(byte[] bytes)throws IOException {
+        Node node=load(yaml(),new String(bytes,StandardCharsets.UTF_8));validate(node,new IdentityHashMap<>());return node;
+    }
+    private static void validate(Node node,IdentityHashMap<Node,Boolean> visited)throws IOException {
+        if(node==null)return;
+        if(visited.containsKey(node)){if(visited.get(node))throw new IOException("Recursive fallback configuration");return;}
+        visited.put(node,true);
+        if(node instanceof MappingNode map) {
+            Set<String> keys=new HashSet<>();
+            for(NodeTuple pair:map.getValue()) {
+                if(!(pair.getKeyNode() instanceof ScalarNode key)||!keys.add(key.getValue()))throw new IOException("Non-scalar or duplicate fallback configuration key");
+                validate(pair.getValueNode(),visited);
+            }
+        }else if(node instanceof SequenceNode list)for(Node value:list.getValue())validate(value,visited);
+        visited.put(node,false);
+    }
+    private static void save(Update update)throws IOException {
+        String hash;
+        try{hash=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(update.before)).substring(0,16);}
+        catch(NoSuchAlgorithmException error){throw new IllegalStateException(error);}
+        Path file=update.file,backup=file.resolveSibling(file.getFileName()+".pre-fallback-provider-"+hash+".bak");
+        if(Files.exists(backup)){if(!Arrays.equals(Files.readAllBytes(backup),update.before))throw new IOException("Conflicting fallback-provider backup");}
+        else Files.write(backup,update.before,StandardOpenOption.CREATE_NEW);
+        Path temporary=Files.createTempFile(file.getParent(),"fallback-provider-",".tmp");
+        try {
+            Files.writeString(temporary,update.after,StandardCharsets.UTF_8);
+            if(!Arrays.equals(Files.readAllBytes(file),update.before))throw new IOException("Fallback configuration changed during selection");
+            Files.move(temporary,file,StandardCopyOption.REPLACE_EXISTING,StandardCopyOption.ATOMIC_MOVE);
+        } finally {Files.deleteIfExists(temporary);}
+    }
+}

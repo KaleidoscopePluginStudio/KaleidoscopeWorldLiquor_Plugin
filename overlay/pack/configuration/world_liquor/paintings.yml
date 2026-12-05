@@ -1,0 +1,874 @@
+items:
+  kaleidoscope_tavern:bfxm_painting:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:item/bfxm_painting
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.painting>
+      lore:
+        - <!i><gray><lang:tooltip.kaleidoscope_tavern.bfxm_painting>
+    behavior:
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          rotation: four
+          alignment: center
+        ceiling:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:bfxm_painting
+          hit_times: 3
+          sounds:
+            place: minecraft:block.wood.place
+            break: minecraft:block.wood.break
+            hit: minecraft:block.wood.hit
+        variants:
+          ground:
+            elements:
+              - item: show:kaleidoscope_tavern/painting/bfxm_painting
+                display_transform: NONE
+                yaw: 180
+                rotation:
+                  - 0
+                  - 0
+                  - 0
+                  - 1
+                translation: 0,0.5,0
+            hitboxes:
+              - type: interaction
+                position: 0,0,0
+                width: 0.875
+                height: 0.0625
+                interactive: true
+                invisible: true
+                blocks_building: true
+                can_use_item_on: true
+                can_be_hit_by_projectile: true
+          wall:
+            elements:
+              - item: show:kaleidoscope_tavern/painting/bfxm_painting
+                display_transform: NONE
+                yaw: 180
+                rotation:
+                  - -0.707106781
+                  - 0
+                  - 0
+                  - 0.707106781
+                translation: 0,0,-0.5
+            hitboxes:
+              - type: interaction
+                position: 0,-0.4375,0.4375
+                width: 0.875
+                height: 0.875
+                interactive: true
+                invisible: true
+                blocks_building: true
+                can_use_item_on: true
+                can_be_hit_by_projectile: true
+          ceiling:
+            elements:
+              - item: show:kaleidoscope_tavern/painting/bfxm_painting
+                display_transform: NONE
+                yaw: 180
+                rotation:
+                  - -1
+                  - 0
+                  - 0
+                  - 0
+                translation: 0,-0.5,0
+            hitboxes:
+              - type: interaction
+                position: 0,-0.0625,0
+                width: 0.875
+                height: 0.0625
+                interactive: true
+                invisible: true
+                blocks_building: true
+                can_use_item_on: true
+                can_be_hit_by_projectile: true
+        loot:
+          pools:
+            - rolls: 1
+              entries:
+                - type: item
+                  item: kaleidoscope_tavern:bfxm_painting
+  show:kaleidoscope_tavern/painting/bfxm_painting:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/painting/bfxm
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  kaleidoscope_tavern:bmt_painting:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:item/bmt_painting
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.painting>
+      lore:
+        - <!i><gray><lang:tooltip.kaleidoscope_tavern.bmt_painting>
+    behavior:
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          rotation: four
+          alignment: center
+        ceiling:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:bmt_painting
+          hit_times: 3
+          sounds:
+            place: minecraft:block.wood.place
+            break: minecraft:block.wood.break
+            hit: minecraft:block.wood.hit
+        variants:
+          ground:
+            elements:
+              - item: show:kaleidoscope_tavern/painting/bmt_painting
+                display_transform: NONE
+                yaw: 180
+                rotation:
+                  - 0
+                  - 0
+                  - 0
+                  - 1
+                translation: 0,0.5,0
+            hitboxes:
+              - type: interaction
+                position: 0,0,0
+                width: 0.875
+                height: 0.0625
+                interactive: true
+                invisible: true
+                blocks_building: true
+                can_use_item_on: true
+                can_be_hit_by_projectile: true
+          wall:
+            elements:
+              - item: show:kaleidoscope_tavern/painting/bmt_painting
+                display_transform: NONE
+                yaw: 180
+                rotation:
+                  - -0.707106781
+                  - 0
+                  - 0
+                  - 0.707106781
+                translation: 0,0,-0.5
+            hitboxes:
+              - type: interaction
+                position: 0,-0.4375,0.4375
+                width: 0.875
+                height: 0.875
+                interactive: true
+                invisible: true
+                blocks_building: true
+                can_use_item_on: true
+                can_be_hit_by_projectile: true
+          ceiling:
+            elements:
+              - item: show:kaleidoscope_tavern/painting/bmt_painting
+                display_transform: NONE
+                yaw: 180
+                rotation:
+                  - -1
+                  - 0
+                  - 0
+                  - 0
+                translation: 0,-0.5,0
+            hitboxes:
+              - type: interaction
+                position: 0,-0.0625,0
+                width: 0.875
+                height: 0.0625
+                interactive: true
+                invisible: true
+                blocks_building: true
+                can_use_item_on: true
+                can_be_hit_by_projectile: true
+        loot:
+          pools:
+            - rolls: 1
+              entries:
+                - type: item
+                  item: kaleidoscope_tavern:bmt_painting
+  show:kaleidoscope_tavern/painting/bmt_painting:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/painting/bmt
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  kaleidoscope_tavern:ch_painting:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:item/ch_painting
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.painting>
+      lore:
+        - <!i><gray><lang:tooltip.kaleidoscope_tavern.ch_painting>
+    behavior:
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          rotation: four
+          alignment: center
+        ceiling:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:ch_painting
+          hit_times: 3
+          sounds:
+            place: minecraft:block.wood.place
+            break: minecraft:block.wood.break
+            hit: minecraft:block.wood.hit
+        variants:
+          ground:
+            elements:
+              - item: show:kaleidoscope_tavern/painting/ch_painting
+                display_transform: NONE
+                yaw: 180
+                rotation:
+                  - 0
+                  - 0
+                  - 0
+                  - 1
+                translation: 0,0.5,0
+            hitboxes:
+              - type: interaction
+                position: 0,0,0
+                width: 0.875
+                height: 0.0625
+                interactive: true
+                invisible: true
+                blocks_building: true
+                can_use_item_on: true
+                can_be_hit_by_projectile: true
+          wall:
+            elements:
+              - item: show:kaleidoscope_tavern/painting/ch_painting
+                display_transform: NONE
+                yaw: 180
+                rotation:
+                  - -0.707106781
+                  - 0
+                  - 0
+                  - 0.707106781
+                translation: 0,0,-0.5
+            hitboxes:
+              - type: interaction
+                position: 0,-0.4375,0.4375
+                width: 0.875
+                height: 0.875
+                interactive: true
+                invisible: true
+                blocks_building: true
+                can_use_item_on: true
+                can_be_hit_by_projectile: true
+          ceiling:
+            elements:
+              - item: show:kaleidoscope_tavern/painting/ch_painting
+                display_transform: NONE
+                yaw: 180
+                rotation:
+                  - -1
+                  - 0
+                  - 0
+                  - 0
+                translation: 0,-0.5,0
+            hitboxes:
+              - type: interaction
+                position: 0,-0.0625,0
+                width: 0.875
+                height: 0.0625
+                interactive: true
+                invisible: true
+                blocks_building: true
+                can_use_item_on: true
+                can_be_hit_by_projectile: true
+        loot:
+          pools:
+            - rolls: 1
+              entries:
+                - type: item
+                  item: kaleidoscope_tavern:ch_painting
+  show:kaleidoscope_tavern/painting/ch_painting:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/painting/ch
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  kaleidoscope_tavern:cha_painting:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:item/cha_painting
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.painting>
+      lore:
+        - <!i><gray><lang:tooltip.kaleidoscope_tavern.cha_painting>
+    behavior:
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          rotation: four
+          alignment: center
+        ceiling:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:cha_painting
+          hit_times: 3
+          sounds:
+            place: minecraft:block.wood.place
+            break: minecraft:block.wood.break
+            hit: minecraft:block.wood.hit
+        variants:
+          ground:
+            elements:
+              - item: show:kaleidoscope_tavern/painting/cha_painting
+                display_transform: NONE
+                yaw: 180
+                rotation:
+                  - 0
+                  - 0
+                  - 0
+                  - 1
+                translation: 0,0.5,0
+            hitboxes:
+              - type: interaction
+                position: 0,0,0
+                width: 0.875
+                height: 0.0625
+                interactive: true
+                invisible: true
+                blocks_building: true
+                can_use_item_on: true
+                can_be_hit_by_projectile: true
+          wall:
+            elements:
+              - item: show:kaleidoscope_tavern/painting/cha_painting
+                display_transform: NONE
+                yaw: 180
+                rotation:
+                  - -0.707106781
+                  - 0
+                  - 0
+                  - 0.707106781
+                translation: 0,0,-0.5
+            hitboxes:
+              - type: interaction
+                position: 0,-0.4375,0.4375
+                width: 0.875
+                height: 0.875
+                interactive: true
+                invisible: true
+                blocks_building: true
+                can_use_item_on: true
+                can_be_hit_by_projectile: true
+          ceiling:
+            elements:
+              - item: show:kaleidoscope_tavern/painting/cha_painting
+                display_transform: NONE
+                yaw: 180
+                rotation:
+                  - -1
+                  - 0
+                  - 0
+                  - 0
+                translation: 0,-0.5,0
+            hitboxes:
+              - type: interaction
+                position: 0,-0.0625,0
+                width: 0.875
+                height: 0.0625
+                interactive: true
+                invisible: true
+                blocks_building: true
+                can_use_item_on: true
+                can_be_hit_by_projectile: true
+        loot:
+          pools:
+            - rolls: 1
+              entries:
+                - type: item
+                  item: kaleidoscope_tavern:cha_painting
+  show:kaleidoscope_tavern/painting/cha_painting:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/painting/cha
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  kaleidoscope_tavern:chen_painting:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:item/chen_painting
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.painting>
+      lore:
+        - <!i><gray><lang:tooltip.kaleidoscope_tavern.chen_painting>
+    behavior:
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          rotation: four
+          alignment: center
+        ceiling:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:chen_painting
+          hit_times: 3
+          sounds:
+            place: minecraft:block.wood.place
+            break: minecraft:block.wood.break
+            hit: minecraft:block.wood.hit
+        variants:
+          ground:
+            elements:
+              - item: show:kaleidoscope_tavern/painting/chen_painting
+                display_transform: NONE
+                yaw: 180
+                rotation:
+                  - 0
+                  - 0
+                  - 0
+                  - 1
+                translation: 0,0.5,0
+            hitboxes:
+              - type: interaction
+                position: 0,0,0
+                width: 0.875
+                height: 0.0625
+                interactive: true
+                invisible: true
+                blocks_building: true
+                can_use_item_on: true
+                can_be_hit_by_projectile: true
+          wall:
+            elements:
+              - item: show:kaleidoscope_tavern/painting/chen_painting
+                display_transform: NONE
+                yaw: 180
+                rotation:
+                  - -0.707106781
+                  - 0
+                  - 0
+                  - 0.707106781
+                translation: 0,0,-0.5
+            hitboxes:
+              - type: interaction
+                position: 0,-0.4375,0.4375
+                width: 0.875
+                height: 0.875
+                interactive: true
+                invisible: true
+                blocks_building: true
+                can_use_item_on: true
+                can_be_hit_by_projectile: true
+          ceiling:
+            elements:
+              - item: show:kaleidoscope_tavern/painting/chen_painting
+                display_transform: NONE
+                yaw: 180
+                rotation:
+                  - -1
+                  - 0
+                  - 0
+                  - 0
+                translation: 0,-0.5,0
+            hitboxes:
+              - type: interaction
+                position: 0,-0.0625,0
+                width: 0.875
+                height: 0.0625
+                interactive: true
+                invisible: true
+                blocks_building: true
+                can_use_item_on: true
+                can_be_hit_by_projectile: true
+        loot:
+          pools:
+            - rolls: 1
+              entries:
+                - type: item
+                  item: kaleidoscope_tavern:chen_painting
+  show:kaleidoscope_tavern/painting/chen_painting:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/painting/chen
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  kaleidoscope_tavern:dream_painting:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:item/dream_painting
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.painting>
+      lore:
+        - <!i><gray><lang:tooltip.kaleidoscope_tavern.dream_painting>
+    behavior:
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          rotation: four
+          alignment: center
+        ceiling:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:dream_painting
+          hit_times: 3
+          sounds:
+            place: minecraft:block.wood.place
+            break: minecraft:block.wood.break
+            hit: minecraft:block.wood.hit
+        variants:
+          ground:
+            elements:
+              - item: show:kaleidoscope_tavern/painting/dream_painting
+                display_transform: NONE
+                yaw: 180
+                rotation:
+                  - 0
+                  - 0
+                  - 0
+                  - 1
+                translation: 0,0.5,0
+            hitboxes:
+              - type: interaction
+                position: 0,0,0
+                width: 0.875
+                height: 0.0625
+                interactive: true
+                invisible: true
+                blocks_building: true
+                can_use_item_on: true
+                can_be_hit_by_projectile: true
+          wall:
+            elements:
+              - item: show:kaleidoscope_tavern/painting/dream_painting
+                display_transform: NONE
+                yaw: 180
+                rotation:
+                  - -0.707106781
+                  - 0
+                  - 0
+                  - 0.707106781
+                translation: 0,0,-0.5
+            hitboxes:
+              - type: interaction
+                position: 0,-0.4375,0.4375
+                width: 0.875
+                height: 0.875
+                interactive: true
+                invisible: true
+                blocks_building: true
+                can_use_item_on: true
+                can_be_hit_by_projectile: true
+          ceiling:
+            elements:
+              - item: show:kaleidoscope_tavern/painting/dream_painting
+                display_transform: NONE
+                yaw: 180
+                rotation:
+                  - -1
+                  - 0
+                  - 0
+                  - 0
+                translation: 0,-0.5,0
+            hitboxes:
+              - type: interaction
+                position: 0,-0.0625,0
+                width: 0.875
+                height: 0.0625
+                interactive: true
+                invisible: true
+                blocks_building: true
+                can_use_item_on: true
+                can_be_hit_by_projectile: true
+        loot:
+          pools:
+            - rolls: 1
+              entries:
+                - type: item
+                  item: kaleidoscope_tavern:dream_painting
+  show:kaleidoscope_tavern/painting/dream_painting:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/painting/dream
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  kaleidoscope_tavern:qxxy_painting:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:item/qxxy_painting
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.painting>
+      lore:
+        - <!i><gray><lang:tooltip.kaleidoscope_tavern.qxxy_painting>
+    behavior:
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          rotation: four
+          alignment: center
+        ceiling:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:qxxy_painting
+          hit_times: 3
+          sounds:
+            place: minecraft:block.wood.place
+            break: minecraft:block.wood.break
+            hit: minecraft:block.wood.hit
+        variants:
+          ground:
+            elements:
+              - item: show:kaleidoscope_tavern/painting/qxxy_painting
+                display_transform: NONE
+                yaw: 180
+                rotation:
+                  - 0
+                  - 0
+                  - 0
+                  - 1
+                translation: 0,0.5,0
+            hitboxes:
+              - type: interaction
+                position: 0,0,0
+                width: 0.875
+                height: 0.0625
+                interactive: true
+                invisible: true
+                blocks_building: true
+                can_use_item_on: true
+                can_be_hit_by_projectile: true
+          wall:
+            elements:
+              - item: show:kaleidoscope_tavern/painting/qxxy_painting
+                display_transform: NONE
+                yaw: 180
+                rotation:
+                  - -0.707106781
+                  - 0
+                  - 0
+                  - 0.707106781
+                translation: 0,0,-0.5
+            hitboxes:
+              - type: interaction
+                position: 0,-0.4375,0.4375
+                width: 0.875
+                height: 0.875
+                interactive: true
+                invisible: true
+                blocks_building: true
+                can_use_item_on: true
+                can_be_hit_by_projectile: true
+          ceiling:
+            elements:
+              - item: show:kaleidoscope_tavern/painting/qxxy_painting
+                display_transform: NONE
+                yaw: 180
+                rotation:
+                  - -1
+                  - 0
+                  - 0
+                  - 0
+                translation: 0,-0.5,0
+            hitboxes:
+              - type: interaction
+                position: 0,-0.0625,0
+                width: 0.875
+                height: 0.0625
+                interactive: true
+                invisible: true
+                blocks_building: true
+                can_use_item_on: true
+                can_be_hit_by_projectile: true
+        loot:
+          pools:
+            - rolls: 1
+              entries:
+                - type: item
+                  item: kaleidoscope_tavern:qxxy_painting
+  show:kaleidoscope_tavern/painting/qxxy_painting:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/painting/qxxy
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+  kaleidoscope_tavern:rabbit_painting:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:item/rabbit_painting
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_tavern.painting>
+      lore:
+        - <!i><gray><lang:tooltip.kaleidoscope_tavern.rabbit_painting>
+    behavior:
+      type: furniture_item
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+        wall:
+          rotation: four
+          alignment: center
+        ceiling:
+          rotation: four
+          alignment: center
+      furniture:
+        settings:
+          item: kaleidoscope_tavern:rabbit_painting
+          hit_times: 3
+          sounds:
+            place: minecraft:block.wood.place
+            break: minecraft:block.wood.break
+            hit: minecraft:block.wood.hit
+        variants:
+          ground:
+            elements:
+              - item: show:kaleidoscope_tavern/painting/rabbit_painting
+                display_transform: NONE
+                yaw: 180
+                rotation:
+                  - 0
+                  - 0
+                  - 0
+                  - 1
+                translation: 0,0.5,0
+            hitboxes:
+              - type: interaction
+                position: 0,0,0
+                width: 0.875
+                height: 0.0625
+                interactive: true
+                invisible: true
+                blocks_building: true
+                can_use_item_on: true
+                can_be_hit_by_projectile: true
+          wall:
+            elements:
+              - item: show:kaleidoscope_tavern/painting/rabbit_painting
+                display_transform: NONE
+                yaw: 180
+                rotation:
+                  - -0.707106781
+                  - 0
+                  - 0
+                  - 0.707106781
+                translation: 0,0,-0.5
+            hitboxes:
+              - type: interaction
+                position: 0,-0.4375,0.4375
+                width: 0.875
+                height: 0.875
+                interactive: true
+                invisible: true
+                blocks_building: true
+                can_use_item_on: true
+                can_be_hit_by_projectile: true
+          ceiling:
+            elements:
+              - item: show:kaleidoscope_tavern/painting/rabbit_painting
+                display_transform: NONE
+                yaw: 180
+                rotation:
+                  - -1
+                  - 0
+                  - 0
+                  - 0
+                translation: 0,-0.5,0
+            hitboxes:
+              - type: interaction
+                position: 0,-0.0625,0
+                width: 0.875
+                height: 0.0625
+                interactive: true
+                invisible: true
+                blocks_building: true
+                can_use_item_on: true
+                can_be_hit_by_projectile: true
+        loot:
+          pools:
+            - rolls: 1
+              entries:
+                - type: item
+                  item: kaleidoscope_tavern:rabbit_painting
+  show:kaleidoscope_tavern/painting/rabbit_painting:
+    material: minecraft:paper
+    model: kaleidoscope_tavern:block/deco/painting/rabbit
+    data:
+      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+recipes:
+  kaleidoscope_world_liquor:painting/bfxm_painting:
+    type: shapeless
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:cyan_dye
+    result:
+      id: kaleidoscope_tavern:bfxm_painting
+  kaleidoscope_world_liquor:painting/bmt_painting:
+    type: shapeless
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:bread
+    result:
+      id: kaleidoscope_tavern:bmt_painting
+  kaleidoscope_world_liquor:painting/ch_painting:
+    type: shapeless
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:orange_dye
+    result:
+      id: kaleidoscope_tavern:ch_painting
+  kaleidoscope_world_liquor:painting/cha_painting:
+    type: shapeless
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:magenta_dye
+    result:
+      id: kaleidoscope_tavern:cha_painting
+  kaleidoscope_world_liquor:painting/chen_painting:
+    type: shapeless
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:light_blue_dye
+    result:
+      id: kaleidoscope_tavern:chen_painting
+  kaleidoscope_world_liquor:painting/dream_painting:
+    type: shapeless
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:lime_dye
+    result:
+      id: kaleidoscope_tavern:dream_painting
+  kaleidoscope_world_liquor:painting/qxxy_painting:
+    type: shapeless
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:birch_sapling
+    result:
+      id: kaleidoscope_tavern:qxxy_painting
+  kaleidoscope_world_liquor:painting/rabbit_painting:
+    type: shapeless
+    ingredients:
+      - minecraft:item_frame
+      - minecraft:rabbit
+    result:
+      id: kaleidoscope_tavern:rabbit_painting

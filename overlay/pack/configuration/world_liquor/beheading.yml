@@ -1,0 +1,6 @@
+kaleidoscope_tavern:beheading:
+  kaleidoscope_world_liquor:beheading:
+    bosses:
+      - minecraft:ender_dragon
+      - minecraft:wither
+      - minecraft:warden
