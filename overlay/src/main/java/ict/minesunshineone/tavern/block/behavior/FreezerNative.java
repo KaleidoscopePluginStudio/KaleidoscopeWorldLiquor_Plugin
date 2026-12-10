@@ -1,15 +1,11 @@
 package ict.minesunshineone.tavern.block.behavior;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.state.BlockState;
-import net.momirealms.craftengine.bukkit.util.LocationUtils;
+import ict.minesunshineone.tavern.block.WorldLiquorBlockBridge;
 import net.momirealms.craftengine.bukkit.util.BlockStateUtils;
 import net.momirealms.craftengine.bukkit.api.CraftEngineBlocks;
 import net.momirealms.craftengine.bukkit.api.event.CraftEngineReloadEvent;
 import net.momirealms.craftengine.core.block.*;
 import net.momirealms.craftengine.core.util.Direction;
-import net.momirealms.craftengine.proxy.minecraft.world.level.BlockGetterProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.level.block.state.BlockBehaviourProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.phys.AABBProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.phys.shapes.ShapesProxy;
@@ -45,8 +41,6 @@ public final class FreezerNative implements Listener,AutoCloseable {
         bindings.clear();
     }
     public static boolean blocked(Object level,Object pos) {
-        Object above = LocationUtils.above(pos);
-        BlockState state = (BlockState) BlockGetterProxy.INSTANCE.getBlockState(level, above);
-        return state.isRedstoneConductor((BlockGetter) level, (BlockPos) above);
+        return WorldLiquorBlockBridge.INSTANCE.isRedstoneConductor(level, pos);
     }
 }

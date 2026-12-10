@@ -1,15 +1,7 @@
 package ict.minesunshineone.tavern.effect;
 
-import ict.minesunshineone.kaleidoscope.plugin.AddonPlugin;
+import net.kaleidoscope.lib.plugin.AddonPlugin;
 import net.kyori.adventure.text.Component;
-import net.minecraft.core.BlockPos;
-import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.LevelData;
-import net.momirealms.craftengine.proxy.bukkit.craftbukkit.CraftWorldProxy;
-import net.momirealms.craftengine.proxy.bukkit.craftbukkit.entity.CraftEntityProxy;
 import org.bukkit.*;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -57,7 +49,8 @@ final class CocktailRespawn implements AutoCloseable {
 
     void apply(LivingEntity actor){
         if(closed||!(actor instanceof Player player)||player.isDead()||!player.isOnline())return;
-        var destination=Native.target(player);
+        var rawTarget = WorldLiquorEffectBridge.INSTANCE.respawnTarget(player);
+        var destination = rawTarget == null ? null : new Destination(rawTarget.world(), new Pos(rawTarget.x(), rawTarget.y(), rawTarget.z()));
         if(destination==null){player.sendActionBar(Component.translatable(NO_DIMENSION));return;}
         var uuid=player.getUniqueId();var request=new Request(player,player.getWorld());
         if(pending.putIfAbsent(uuid,request)!=null)return;
@@ -83,7 +76,8 @@ final class CocktailRespawn implements AutoCloseable {
                 if(!active(id,request)){result.cancel(false);return;}
                 if(!Bukkit.isOwnedByCurrentRegion(world,chunk.x,chunk.z)||!world.isChunkLoaded(chunk.x,chunk.z))
                     throw new IllegalStateException("Spawn search chunk lost its owning region or unload raced block sampling");
-                var safe=new HashSet<Pos>();for(var p:positions)if(Native.safe(world,p))safe.add(p);
+                var safe=new HashSet<Pos>();
+                for(var p:positions)if(WorldLiquorEffectBridge.INSTANCE.isRespawnPositionSafe(world,p.x,p.y,p.z))safe.add(p);
                 result.complete(safe);
             }catch(RuntimeException error){result.completeExceptionally(error);}
         };
@@ -127,32 +121,4 @@ final class CocktailRespawn implements AutoCloseable {
         if(pending.remove(id,request)&&!closed)plugin.getLogger().log(Level.WARNING,"World Liquor could not complete a spawn teleport",error);
     }
     @Override public void close(){closed=true;pending.clear();}
-
-    private static final class Native {
-        static Destination target(Player player) {
-            MinecraftServer server = MinecraftServer.getServer();
-            ServerPlayer nativePlayer = (ServerPlayer) CraftEntityProxy.INSTANCE.getEntity(player);
-            ServerPlayer.RespawnConfig cfg = nativePlayer.getRespawnConfig();
-            LevelData.RespawnData data = cfg == null ? null : cfg.respawnData();
-            ServerLevel level = data == null ? server.overworld() : server.getLevel(data.dimension());
-            if (level == null) {
-                return null;
-            }
-            BlockPos pos = (data == null ? level.getRespawnData() : data).pos();
-            return new Destination(level.getWorld(), new Pos(pos.getX(), pos.getY(), pos.getZ()));
-        }
-
-        static boolean safe(World world, Pos p) {
-            ServerLevel level = (ServerLevel) CraftWorldProxy.INSTANCE.getWorld(world);
-            BlockPos feet = new BlockPos(p.x, p.y, p.z);
-            BlockPos head = new BlockPos(p.x, p.y + 1, p.z);
-            BlockPos floor = new BlockPos(p.x, p.y - 1, p.z);
-            if (!level.getBlockState(feet).getCollisionShape(level, feet).isEmpty()
-                    || !level.getBlockState(head).getCollisionShape(level, head).isEmpty()) {
-                return false;
-            }
-            BlockState below = level.getBlockState(floor);
-            return below.isSolid() || below.liquid();
-        }
-    }
 }

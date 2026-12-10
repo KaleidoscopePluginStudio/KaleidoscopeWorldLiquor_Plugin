@@ -1,7 +1,8 @@
 package ict.minesunshineone.tavern.block.entity;
 
-import ict.minesunshineone.kaleidoscope.util.Items;
-import ict.minesunshineone.kaleidoscope.util.PreparedPlayerOutput;
+import net.kaleidoscope.lib.compat.GameRuleCompat;
+import net.kaleidoscope.lib.item.Items;
+import net.kaleidoscope.lib.util.PreparedPlayerOutput;
 import ict.minesunshineone.tavern.block.entity.render.FreezerContents;
 import ict.minesunshineone.tavern.plugin.KaleidoscopeTavernPlugin;
 import ict.minesunshineone.tavern.recipe.*;
@@ -23,7 +24,6 @@ import net.momirealms.craftengine.proxy.minecraft.world.level.*;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.GameMode;
-import org.bukkit.GameRules;
 import org.bukkit.inventory.*;
 import org.bukkit.entity.*;
 import org.bukkit.event.block.BlockRedstoneEvent;
@@ -196,7 +196,7 @@ public final class FreezerController extends BlockEntityController {
     public void suppressDrops(boolean value) { suppressDrops=value; }
     @Override public void onRemove() {
         contents.display.deactivate();
-        if (blockEntity.world!=null && !suppressDrops && Boolean.TRUE.equals(world().getGameRuleValue(GameRules.BLOCK_DROPS)))
+        if (blockEntity.world!=null && !suppressDrops && GameRuleCompat.blockDrops(world()))
             for (ItemStack input:inputs) if (!input.isEmpty()) world().dropItem(location(),input);
         Arrays.fill(inputs,ItemStack.empty()); // Source drops unused inputs; fluid and virtual finished/processing contents are discarded.
     }

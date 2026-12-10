@@ -1,5 +1,6 @@
 package ict.minesunshineone.tavern.item;
 
+import ict.minesunshineone.tavern.effect.WorldLiquorEffectBridge;
 import ict.minesunshineone.tavern.plugin.KaleidoscopeTavernPlugin;
 import ict.minesunshineone.tavern.block.entity.BarrelController;
 import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
@@ -34,8 +35,8 @@ public final class BrewAccelerator implements Listener {
         return current!=null && item!=null && item.getType()==Material.ENCHANTED_BOOK && item.getItemMeta() instanceof EnchantmentStorageMeta meta && meta.getStoredEnchantLevel(current)>0;
     }
     private boolean cooling(Player player,ItemStack book) {
-        if(!player.hasCooldown(book)) return false;
-        player.sendActionBar(Component.translatable("message.kaleidoscope_world_liquor.brew_accelerator.cooldown",Component.text(player.getCooldown(book)/20)));
+        if(!WorldLiquorEffectBridge.INSTANCE.hasItemCooldown(player,book)) return false;
+        player.sendActionBar(Component.translatable("message.kaleidoscope_world_liquor.brew_accelerator.cooldown",Component.text(WorldLiquorEffectBridge.INSTANCE.getItemCooldown(player,book)/20)));
         return true;
     }
     @EventHandler(priority=EventPriority.LOWEST)
@@ -54,7 +55,7 @@ public final class BrewAccelerator implements Listener {
         if(result!=BarrelController.Acceleration.APPLIED) {
             player.sendActionBar(Component.translatable("message.kaleidoscope_world_liquor.brew_accelerator."+(result==BarrelController.Acceleration.MAXIMUM?"max_level":"not_brewing")));return true;
         }
-        player.setCooldown(book,2400);
+        WorldLiquorEffectBridge.INSTANCE.setItemCooldown(player,book,2400);
         player.getWorld().playSound(clicked,Sound.BLOCK_ENCHANTMENT_TABLE_USE,SoundCategory.BLOCKS,1,1.2f);
         player.sendActionBar(Component.translatable("message.kaleidoscope_world_liquor.brew_accelerator.success",Component.text(barrel.quality())));return true;
     }

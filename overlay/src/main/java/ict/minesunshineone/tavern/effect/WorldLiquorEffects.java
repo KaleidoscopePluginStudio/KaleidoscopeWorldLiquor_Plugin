@@ -1,6 +1,6 @@
 package ict.minesunshineone.tavern.effect;
 
-import ict.minesunshineone.kaleidoscope.plugin.AddonPlugin;
+import net.kaleidoscope.lib.plugin.AddonPlugin;
 import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.*;
@@ -19,11 +19,6 @@ import org.bukkit.block.data.BlockData;
 import net.momirealms.craftengine.bukkit.util.BlockStateUtils;
 import net.momirealms.craftengine.bukkit.block.behavior.CropBlockBehavior;
 import net.momirealms.craftengine.core.util.Key;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.Level;
-import net.momirealms.craftengine.proxy.bukkit.craftbukkit.entity.CraftEntityProxy;
-import net.momirealms.craftengine.proxy.bukkit.craftbukkit.CraftWorldProxy;
 
 /** Shares Tavern's one effect clock, persistence, milk handling and region ownership. */
 final class WorldLiquorEffects implements Listener {
@@ -32,6 +27,7 @@ final class WorldLiquorEffects implements Listener {
             CRAZY=PREFIX+"crazy", EXPLODE=PREFIX+"explosion", DOUBLE_DAMAGE=PREFIX+"double_damage", RESPAWN=PREFIX+"respawn";
     static final Set<String> IDS=Set.of(CONTINUOUS_HEAL,LEVEL_BOOST,CRAZY,EXPLODE,DOUBLE_DAMAGE,RESPAWN,PREFIX+"tequila",PREFIX+"ground_crit",PREFIX+"treasure_guide",PREFIX+"luck","smc:elbow_strike",
             WorldLiquorMotion.MULTI,WorldLiquorMotion.BOAT,WorldLiquorMotion.FROST,Beheading.EFFECT,HostileDetection.EFFECT,TreasureSense.EFFECT,CaptainGift.EFFECT,ReverseGravity.EFFECT);
+    private static final Attribute MAX_HEALTH = TavernEffects.resolveAttribute("max_health", "generic.max_health");
     private static final TagKey<DamageType> PROJECTILE=TagKey.create(RegistryKey.DAMAGE_TYPE,net.kyori.adventure.key.Key.key("minecraft:is_projectile")),
             EXPLOSION=TagKey.create(RegistryKey.DAMAGE_TYPE,net.kyori.adventure.key.Key.key("minecraft:is_explosion"));
     private static final List<Key> LOOT_TAGS=java.util.stream.Stream.of("minecraft:crops","c:ores","minecraft:coal_ores","minecraft:copper_ores",
@@ -45,7 +41,7 @@ final class WorldLiquorEffects implements Listener {
 
     static void continuousHeal(LivingEntity entity,int amplifier) {
         if (amplifier<0) return;
-        var max=entity.getAttribute(Attribute.MAX_HEALTH);
+        var max=entity.getAttribute(MAX_HEALTH);
         if (max!=null && WorldLiquorRules.shouldContinuouslyHeal((float)entity.getHealth(),(float)max.getValue())) {
             entity.heal(WorldLiquorRules.continuousHealAmount(amplifier),EntityRegainHealthEvent.RegainReason.CUSTOM);
         }
@@ -67,28 +63,23 @@ final class WorldLiquorEffects implements Listener {
 
     static void explode(LivingEntity entity,int amplifier) {
         Location at = entity.getLocation();
-        Level level = (Level) CraftWorldProxy.INSTANCE.getWorld(at.getWorld());
-        net.minecraft.world.entity.Entity actor = (net.minecraft.world.entity.Entity) CraftEntityProxy.INSTANCE.getEntity(entity);
-        level.explode(actor, at.getX(), at.getY(), at.getZ(), WorldLiquorRules.explosionPower(amplifier), false, Level.ExplosionInteraction.TNT);
+        WorldLiquorEffectBridge.INSTANCE.explodeTnt(entity, at.getX(), at.getY(), at.getZ(), WorldLiquorRules.explosionPower(amplifier));
     }
 
     private static void doubleDamageFeedback(LivingEntity credited,LivingEntity target) {
         World world = credited.getWorld();
         world.playSound(credited.getLocation(), Sound.ENTITY_PLAYER_ATTACK_CRIT, SoundCategory.PLAYERS, 1f, 1.5f);
         if (credited instanceof Player player) {
-            ((net.minecraft.world.entity.player.Player) CraftEntityProxy.INSTANCE.getEntity(player))
-                    .crit((net.minecraft.world.entity.Entity) CraftEntityProxy.INSTANCE.getEntity(target));
+            WorldLiquorEffectBridge.INSTANCE.playerCrit(player, target);
         } else {
             Location at = target.getLocation();
             ThreadLocalRandom random = ThreadLocalRandom.current();
-            ServerLevel level = (ServerLevel) CraftWorldProxy.INSTANCE.getWorld(world);
             for (int i = 0; i < 5; i++) {
-                level.sendParticles(
-                        ParticleTypes.CRIT,
+                WorldLiquorEffectBridge.INSTANCE.sendCritParticles(
+                        world,
                         at.getX() + random.nextDouble(-1, 1),
                         at.getY() + target.getHeight() / 2,
-                        at.getZ() + random.nextDouble(-1, 1),
-                        0, 0d, -0.1d, 0d, 1d);
+                        at.getZ() + random.nextDouble(-1, 1));
             }
         }
     }
@@ -115,8 +106,7 @@ final class WorldLiquorEffects implements Listener {
             if (critical>=0 && attacker instanceof Player player && event.getDamageSource().getCausingEntity()==attacker
                     && melee(event) && !nativeCritical(player) && ThreadLocalRandom.current().nextDouble()<WorldLiquorRules.criticalChance(critical)) {
                 damage=WorldLiquorRules.criticalDamage((float)damage);
-                ((net.minecraft.world.entity.player.Player) CraftEntityProxy.INSTANCE.getEntity(player))
-                        .crit((net.minecraft.world.entity.Entity) CraftEntityProxy.INSTANCE.getEntity(target));
+                WorldLiquorEffectBridge.INSTANCE.playerCrit(player, target);
             }
         }
         if (doubleDamage>=0 && ThreadLocalRandom.current().nextFloat()<WorldLiquorRules.doubleDamageChance(doubleDamage)) {
@@ -124,7 +114,7 @@ final class WorldLiquorEffects implements Listener {
             doubleDamageFeedback(credited,target);
         }
         if (tequila>=0) {
-            var maxHealth=target.getAttribute(Attribute.MAX_HEALTH);
+            var maxHealth=target.getAttribute(MAX_HEALTH);
             if (maxHealth!=null) damage=Math.min(damage,WorldLiquorRules.damageCap((float)maxHealth.getValue(),tequila));
         }
         if (damage==before) return;

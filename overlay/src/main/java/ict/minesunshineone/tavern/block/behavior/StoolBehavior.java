@@ -1,15 +1,10 @@
 package ict.minesunshineone.tavern.block.behavior;
 
+import ict.minesunshineone.tavern.block.WorldLiquorBlockBridge;
 import ict.minesunshineone.tavern.block.entity.StoolController;
 import ict.minesunshineone.tavern.item.StoolSeats;
 import net.momirealms.craftengine.bukkit.block.behavior.WaterloggedBlockBehavior;
 import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
-import net.momirealms.craftengine.bukkit.util.BlockStateUtils;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.block.state.BlockState;
 import net.momirealms.craftengine.core.block.*;
 import net.momirealms.craftengine.core.block.behavior.EntityBlock;
 import net.momirealms.craftengine.core.block.entity.*;
@@ -71,19 +66,7 @@ public class StoolBehavior extends WaterloggedBlockBehavior implements EntityBlo
     }
     @Override public Object pickupBlock(Object block,Object[] args) {
         if(!fixedWorldLiquorChair)return super.pickupBlock(block,args);
-        // Keep the serialized waterlogged=true/false tokens but bypass CE's automatically appended Boolean behavior.
-        // The 26.3 native BucketPickup signature is (rider, world, pos, current state).
-        if(args.length!=4||!(args[1] instanceof LevelAccessor world)||!(args[2] instanceof BlockPos pos)
-                ||!(args[3] instanceof BlockState raw))return ItemStack.EMPTY;
-        var state=BlockStateUtils.getOptionalCustomBlockState(raw).orElse(null);
-        if(state==null||!isFixedChair(state.owner().value()))return ItemStack.EMPTY;
-        var legacy=state.<String>getProperty("waterlogged");
-        if(!"true".equals(state.get(legacy)))return ItemStack.EMPTY;
-        // CraftBukkit asks with a read-only singleton before firing the real bucket-fill event.
-        if(world==org.bukkit.craftbukkit.util.DummyLevelAccessor.INSTANCE)return new ItemStack(Items.WATER_BUCKET);
-        if(world.getBlockState(pos)!=raw)return ItemStack.EMPTY;
-        var dry=(BlockState)state.with(legacy,"false").customBlockState().minecraftState();
-        return world.setBlock(pos,dry,3)?new ItemStack(Items.WATER_BUCKET):ItemStack.EMPTY;
+        return WorldLiquorBlockBridge.INSTANCE.pickupFixedChairWater(args);
     }
     @Override public InteractionResult useWithoutItem(UseOnContext context,ImmutableBlockState state) {
         if(!seats.active()||context.getPlayer()==null)return InteractionResult.PASS;

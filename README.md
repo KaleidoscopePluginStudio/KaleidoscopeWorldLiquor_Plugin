@@ -11,4 +11,4 @@ git submodule update --init --recursive
 
 Windows 上若提示 "Filename too long"，用 `git -c core.longpaths=true submodule update --init --recursive`，或把仓库放在较短的路径。
 
-使用 Java 25，面向 26.3 Paper/Folia 和 CraftEngine 26.11，Windows 用 `gradlew.bat`。产物在 `build/libs/`；各上游许可和归属随资源包及 JAR 保留。
+使用 Java 25 工具链产出 Java 21（major 65）字节码，面向 MC 1.21.1–26.3 Paper/Folia、CraftEngine 26.11 与前置插件 `KaleidoscopeCookeryPlugin`（提供 `kaleidoscope-lib`），Windows 用 `gradlew.bat`。产物在 `build/libs/`；各上游许可和归属随资源包及 JAR 保留。

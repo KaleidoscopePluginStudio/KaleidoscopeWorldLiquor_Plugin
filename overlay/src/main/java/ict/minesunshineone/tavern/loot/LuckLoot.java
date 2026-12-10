@@ -1,15 +1,9 @@
 package ict.minesunshineone.tavern.loot;
 
-import ict.minesunshineone.kaleidoscope.plugin.RetainingSectionParser;
-
-import ict.minesunshineone.kaleidoscope.plugin.AddonPlugin;
-import ict.minesunshineone.kaleidoscope.util.Items;
+import net.kaleidoscope.lib.plugin.RetainingSectionParser;
+import net.kaleidoscope.lib.plugin.AddonPlugin;
+import net.kaleidoscope.lib.item.Items;
 import ict.minesunshineone.tavern.effect.TavernEffects;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.RandomSource;
-import net.minecraft.util.context.ContextKey;
-import net.minecraft.world.entity.projectile.FishingHook;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.momirealms.craftengine.bukkit.util.ItemStackUtils;
 import net.momirealms.craftengine.core.pack.Pack;
 import net.momirealms.craftengine.core.plugin.CraftEngine;
@@ -29,7 +23,6 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.event.*;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.Bukkit;
-import java.lang.reflect.*;
 import java.nio.file.Path;
 import java.util.*;
 import java.util.concurrent.atomic.*;
@@ -51,15 +44,6 @@ public final class LuckLoot extends RetainingSectionParser implements Listener,A
     private NativeLootGeneration hook;
     private record Dying(Object nativeEntity,EntityDeathEvent event,int amplifier) { }
     private final Map<UUID,Dying> dying=new ConcurrentHashMap<>();
-    private static final class Native {
-        static final Field VISITED = field(net.minecraft.world.level.storage.loot.LootContext.class, "visitedElements");
-        static final ContextKey<?>[] PRIORITY = {
-                LootContextParams.LAST_DAMAGE_PLAYER,
-                LootContextParams.ATTACKING_ENTITY,
-                LootContextParams.DIRECT_ATTACKING_ENTITY,
-                LootContextParams.THIS_ENTITY
-        };
-    }
     private final class Frame {
         final Object table,context,random;
         final Consumer<Object> output;
@@ -92,7 +76,6 @@ public final class LuckLoot extends RetainingSectionParser implements Listener,A
     @Override public void preProcess() { pending=Float.NaN; failed=false; clearIdToPath(); epoch.incrementAndGet(); }
     @Override public void setErrorHandler(Consumer<ResourceException> handler) { super.setErrorHandler(error->{failed=true; handler.accept(error);}); }
     @Override protected void parseSection(Pack pack,Path path,Key id,ConfigSection section) {
-
         if (!id.asString().equals(EFFECT)) throw new IllegalArgumentException("Unknown World Liquor loot modifier: "+id);
         float value=section.getFloat("chance",.25f);
         if (!Float.isFinite(value) || value<0 || value>1) throw new IllegalArgumentException("Luck loot chance must be 0..1");
@@ -120,8 +103,9 @@ public final class LuckLoot extends RetainingSectionParser implements Listener,A
             if (!ready()) return null;
             try {
                 boolean ce=values[0] instanceof LootTable;
-                int amplifier=ce?holder((LootContext)values[1]):holder((net.minecraft.world.level.storage.loot.LootContext)values[1]); if(amplifier<0) return null;
-                var frame=new Frame(values[0],values[1],ce?null:((net.minecraft.world.level.storage.loot.LootContext)values[1]).getRandom(),(Consumer<Object>)values[2],amplifier,chance,epoch.get());
+                int amplifier=ce?holder((LootContext)values[1]):holder(values[1]); if(amplifier<0) return null;
+                Object random = ce ? null : WorldLiquorLootBridge.INSTANCE.lootContextRandom(values[1]);
+                var frame=new Frame(values[0],values[1],random,(Consumer<Object>)values[2],amplifier,chance,epoch.get());
                 return new Object[]{frame,(Consumer<Object>)frame::accept};
             } catch(RuntimeException error) { report(error); return null; }
         }
@@ -130,33 +114,19 @@ public final class LuckLoot extends RetainingSectionParser implements Listener,A
         if (values[1]!=null || !frame.valid || !ready() || frame.version!=epoch.get()) return null;
         List<Object> extra;
         try {
-            extra=LuckRolls.bonus(frame.seen,frame.ce?new HashSet<>():(Set<Object>)Native.VISITED.get(frame.context),frame.amplifier,frame.chance,
-                    ()->frame.ce?RandomUtils.generateRandomFloat():((RandomSource)frame.random).nextFloat(),
+            extra=LuckRolls.bonus(frame.seen,frame.ce?new HashSet<>():WorldLiquorLootBridge.INSTANCE.visitedElements(frame.context),frame.amplifier,frame.chance,
+                    ()->frame.ce?RandomUtils.generateRandomFloat():WorldLiquorLootBridge.INSTANCE.nextRandomFloat(frame.random),
                     consumer->{
                         if(frame.ce) ((LootTable)frame.table).getRandomItems((LootContext)frame.context,item->consumer.accept(item));
-                        else {
-                            net.minecraft.world.level.storage.loot.LootContext ctx = (net.minecraft.world.level.storage.loot.LootContext) frame.context;
-                            ServerLevel level = ctx.getLevel();
-                            Consumer<net.minecraft.world.item.ItemStack> sink = consumer::accept;
-                            ((net.minecraft.world.level.storage.loot.LootTable) frame.table).getRandomItemsRaw(
-                                    ctx, net.minecraft.world.level.storage.loot.LootTable.createStackSplitter(level, sink));
-                        }
+                        else WorldLiquorLootBridge.INSTANCE.rollVanillaRaw(frame.table,frame.context,consumer);
                     },LuckLoot::itemType);
-        } catch(IllegalAccessException error) { report(new IllegalStateException(error)); return null;
         } catch(RuntimeException error) { report(error); return null; }
         for(Object stack:extra) frame.output.accept(stack);
         return null;
     }
-    private int holder(net.minecraft.world.level.storage.loot.LootContext context) {
-        for(ContextKey<?> parameter:Native.PRIORITY) {
-            Object candidate=context.getOptional(parameter);
-            if (parameter==LootContextParams.THIS_ENTITY && candidate instanceof FishingHook hook) candidate=hook.getPlayerOwner();
-            if (candidate instanceof net.minecraft.world.entity.LivingEntity) {
-                int amplifier=effects.luckAmplifier((LivingEntity)EntityProxy.INSTANCE.getBukkitEntity(candidate));
-                if (amplifier>=0) return amplifier;
-            }
-        }
-        return -1;
+    private int holder(Object nmsContext) {
+        LivingEntity found = WorldLiquorLootBridge.INSTANCE.findVanillaHolder(nmsContext, effects::luckAmplifier);
+        return found == null ? -1 : effects.luckAmplifier(found);
     }
     private static String itemType(Object stack) {
         if(stack instanceof Item item) return item.isEmpty()?null:item.id().asString();
@@ -170,17 +140,17 @@ public final class LuckLoot extends RetainingSectionParser implements Listener,A
         Object self=victim==null?(entity==null?null:entity.minecraftEntity()):victim.minecraftEntity();
         Object damage=context.getOptionalParameter(BukkitLootContextParameters.DAMAGE_SOURCE).orElse(null);
         if(damage!=null) {
-            if(player==null && self instanceof net.minecraft.world.entity.LivingEntity living) {
-                amplifier=ceCandidate(living.getLastHurtByPlayer()); if(amplifier>=0) return amplifier;
+            if(player==null) {
+                amplifier=ceCandidate(WorldLiquorLootBridge.INSTANCE.lastHurtByPlayer(self)); if(amplifier>=0) return amplifier;
             }
             amplifier=ceCandidate(DamageSourceProxy.INSTANCE.getCausingEntity(damage)); if(amplifier>=0) return amplifier;
             amplifier=ceCandidate(DamageSourceProxy.INSTANCE.getDirectEntity(damage)); if(amplifier>=0) return amplifier;
         } else if(entity!=null) { amplifier=ceCandidate(entity.minecraftEntity()); if(amplifier>=0) return amplifier; }
-        if(self instanceof FishingHook hook) self=hook.getPlayerOwner();
+        self = WorldLiquorLootBridge.INSTANCE.unwrapFishingOwner(self);
         return ceCandidate(self);
     }
     private int ceCandidate(Object nativeEntity) {
-        if(!(nativeEntity instanceof net.minecraft.world.entity.LivingEntity)) return -1;
+        if(!WorldLiquorLootBridge.INSTANCE.isLivingEntity(nativeEntity)) return -1;
         var entity=(LivingEntity)EntityProxy.INSTANCE.getBukkitEntity(nativeEntity);
         int amplifier=effects.luckAmplifier(entity); if(amplifier>=0) return amplifier;
         Dying snapshot=dying.get(entity.getUniqueId());
@@ -188,10 +158,6 @@ public final class LuckLoot extends RetainingSectionParser implements Listener,A
     }
     private void report(RuntimeException error) {
         if (reported.compareAndSet(false,true)) plugin.getLogger().log(java.util.logging.Level.WARNING,"Luck bonus failed; original loot was preserved",error);
-    }
-    private static Field field(Class<?> owner,String name) {
-        try { Field field=owner.getDeclaredField(name); field.setAccessible(true); return field; }
-        catch(ReflectiveOperationException error) { throw new IllegalStateException(error); }
     }
     @Override public void close() { closed=true; epoch.incrementAndGet(); dying.clear(); if(hook!=null) { hook.close(); hook=null; } }
 }

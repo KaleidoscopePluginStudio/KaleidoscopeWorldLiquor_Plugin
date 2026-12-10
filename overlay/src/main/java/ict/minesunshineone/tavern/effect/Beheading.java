@@ -1,9 +1,9 @@
 package ict.minesunshineone.tavern.effect;
 
-import ict.minesunshineone.kaleidoscope.plugin.RetainingSectionParser;
-
-import ict.minesunshineone.kaleidoscope.plugin.AddonPlugin;
-import ict.minesunshineone.kaleidoscope.util.Items;
+import net.kaleidoscope.lib.compat.GameRuleCompat;
+import net.kaleidoscope.lib.plugin.RetainingSectionParser;
+import net.kaleidoscope.lib.plugin.AddonPlugin;
+import net.kaleidoscope.lib.item.Items;
 import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
 import net.momirealms.craftengine.bukkit.api.event.CraftEngineReloadEvent;
 import net.momirealms.craftengine.core.pack.Pack;
@@ -107,7 +107,7 @@ public final class Beheading extends RetainingSectionParser implements Listener,
             Attempt attempt=attempts.remove(event.getEntity().getUniqueId());
             if(closed || attempt==null || !attempt.armed || event.isCancelled() || attempt.event.isCancelled()
                     || attempt.source!=CraftDamageSourceProxy.INSTANCE.getHandle(event.getDamageSource())) return;
-            if(!(event.getEntity() instanceof Player) && !Boolean.TRUE.equals(event.getEntity().getWorld().getGameRuleValue(GameRules.MOB_DROPS))) return;
+            if(!(event.getEntity() instanceof Player) && !GameRuleCompat.mobDrops(event.getEntity().getWorld())) return;
             ItemStack head=head(event.getEntity());
             if(head!=null && event.getDrops().stream().noneMatch(stack->stack.isSimilar(head))) event.getDrops().add(head);
         }

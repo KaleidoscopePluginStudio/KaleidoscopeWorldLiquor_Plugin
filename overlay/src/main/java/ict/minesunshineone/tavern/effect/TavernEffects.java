@@ -1,8 +1,9 @@
 package ict.minesunshineone.tavern.effect;
 
-import ict.minesunshineone.kaleidoscope.effect.LivingEffects;
-import ict.minesunshineone.kaleidoscope.effect.TrackedLivingEffect;
-import ict.minesunshineone.kaleidoscope.plugin.AddonPlugin;
+import net.kaleidoscope.lib.effect.EffectCategory;
+import net.kaleidoscope.lib.effect.LivingEffects;
+import net.kaleidoscope.lib.effect.TrackedLivingEffect;
+import net.kaleidoscope.lib.plugin.AddonPlugin;
 import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.*;
@@ -13,6 +14,7 @@ import java.util.*;
 
 public final class TavernEffects extends LivingEffects implements AutoCloseable {
     public static final double HIGH_HEELS_HEIGHT=.5,LONG_REACH_DISTANCE=3,ELBOW_KNOCKBACK=1;
+    private static final Attribute ATTACK_KNOCKBACK = resolveAttribute("attack_knockback", "generic.attack_knockback");
     private static final String PREFIX = "kaleidoscope_tavern:";
     private static final String TIPSY = PREFIX + "slightly_tipsy";
     private static final Set<String> IDS = java.util.stream.Stream.concat(Set.of(TIPSY, PREFIX + "high_heels", PREFIX + "grass_stealth",
@@ -36,7 +38,7 @@ public final class TavernEffects extends LivingEffects implements AutoCloseable 
     private final CocktailRespawn cocktailRespawn;
 
     public TavernEffects(AddonPlugin plugin) {
-        super(plugin);
+        super(plugin, plugin.namespace());
         tipsyProjection = new TrackedLivingEffect(plugin, "tipsy_prediction/tracked_v1");
         var created=new ArrayList<AutoCloseable>();
         try {
@@ -60,6 +62,13 @@ public final class TavernEffects extends LivingEffects implements AutoCloseable 
             for(var resource:created.reversed())try{resource.close();}catch(Exception|LinkageError cleanup){failure.addSuppressed(cleanup);}
             throw failure;
         }
+    }
+    @Override public EffectCategory effectCategory(String id) {
+        return switch (id) {
+            case TIPSY, PREFIX + "upside_down", PREFIX + "zenith",
+                    WorldLiquorEffects.CRAZY, WorldLiquorEffects.EXPLODE, ReverseGravity.EFFECT -> EffectCategory.NEUTRAL;
+            default -> EffectCategory.BENEFICIAL;
+        };
     }
     // Grant the source Captain Gift state to all living consumers. The native collision hook
     // also supports the opt-in companion; diagnostic coverage still cannot imply vanilla-player prediction.
@@ -114,11 +123,23 @@ public final class TavernEffects extends LivingEffects implements AutoCloseable 
         treasure.changed(player);
         captain.changed(player);
         reverse.changed(player);
-        attribute(player, Attribute.STEP_HEIGHT, "high_heels", HIGH_HEELS_HEIGHT * (amplifier(player, PREFIX + "high_heels") + 1));
+        attribute(player, TavernAttributes.STEP_HEIGHT, "high_heels", HIGH_HEELS_HEIGHT * (amplifier(player, PREFIX + "high_heels") + 1));
         double reach = LONG_REACH_DISTANCE * (amplifier(player, PREFIX + "long_reach") + 1);
-        attribute(player, Attribute.BLOCK_INTERACTION_RANGE, "long_reach_block", reach);
-        attribute(player, Attribute.ENTITY_INTERACTION_RANGE, "long_reach_entity", reach);
-        attribute(player, Attribute.ATTACK_KNOCKBACK, "world_liquor_elbow_strike", ELBOW_KNOCKBACK*(amplifier(player,"smc:elbow_strike")+1));
+        attribute(player, TavernAttributes.BLOCK_INTERACTION_RANGE, "long_reach_block", reach);
+        attribute(player, TavernAttributes.ENTITY_INTERACTION_RANGE, "long_reach_entity", reach);
+        attribute(player, ATTACK_KNOCKBACK, "world_liquor_elbow_strike", ELBOW_KNOCKBACK * (amplifier(player, "smc:elbow_strike") + 1));
+    }
+
+    static Attribute resolveAttribute(String modernKey, String legacyKey) {
+        Attribute modern = Registry.ATTRIBUTE.get(NamespacedKey.minecraft(modernKey));
+        if (modern != null) {
+            return modern;
+        }
+        Attribute legacy = Registry.ATTRIBUTE.get(NamespacedKey.minecraft(legacyKey));
+        if (legacy != null) {
+            return legacy;
+        }
+        throw new IllegalStateException("Cannot resolve Bukkit attribute: " + modernKey + " / " + legacyKey);
     }
 
     @Override

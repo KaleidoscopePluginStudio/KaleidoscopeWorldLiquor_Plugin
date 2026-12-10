@@ -1,7 +1,7 @@
 package ict.minesunshineone.tavern.effect;
 
-import ict.minesunshineone.kaleidoscope.plugin.AddonPlugin;
-import io.papermc.paper.event.packet.ClientTickEndEvent;
+import ict.minesunshineone.tavern.compat.ClientTickCompat;
+import net.kaleidoscope.lib.plugin.AddonPlugin;
 import net.momirealms.craftengine.proxy.bukkit.craftbukkit.entity.CraftEntityProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityProxy;
 import org.bukkit.*;
@@ -23,11 +23,13 @@ final class WorldLiquorMotion implements Listener,AutoCloseable {
     private final AddonPlugin plugin;
     private final TavernEffects effects;
     private final FrostWalker frost;
+    private final AutoCloseable tickSubscription;
     private final Map<UUID,State> states=new ConcurrentHashMap<>();
     private volatile boolean closed;
     WorldLiquorMotion(AddonPlugin plugin,TavernEffects effects) {
         this.plugin=plugin;this.effects=effects; MovementNative.validate(); frost=new FrostWalker(plugin,effects);
         plugin.getServer().getPluginManager().registerEvents(this,plugin);
+        tickSubscription = ClientTickCompat.register(plugin, this::input);
     }
     void tick(LivingEntity entity) {
         if(closed || !(entity instanceof Player player)) return;
@@ -46,9 +48,8 @@ final class WorldLiquorMotion implements Listener,AutoCloseable {
         if(!closed && plugin.isEnabled() && event.getCause()==EntityDamageEvent.DamageCause.FALL && event.getEntity() instanceof LivingEntity actor
                 && Bukkit.isOwnedByCurrentRegion(actor) && effects.has(actor.getUniqueId(),MULTI)) event.setCancelled(true);
     }
-    @EventHandler(priority=EventPriority.MONITOR)
-    public void input(ClientTickEndEvent event) {
-        Player player=event.getPlayer(); if(closed || !plugin.isEnabled() || !Bukkit.isOwnedByCurrentRegion(player)) return;
+    private void input(Player player) {
+        if(closed || !plugin.isEnabled() || !Bukkit.isOwnedByCurrentRegion(player)) return;
         int jump=effects.worldLiquorLevel(player,MULTI),boat=effects.worldLiquorLevel(player,BOAT); if(jump<0 && boat<0) return;
         boolean localJump=jump>=0 && effects.predictsLiquorMotion(player);
         if(localJump && boat<0) {states.remove(player.getUniqueId());return;}
@@ -56,7 +57,9 @@ final class WorldLiquorMotion implements Listener,AutoCloseable {
         if(closed) { states.remove(player.getUniqueId(),state); return; }
         if(moved) { state.last=MovementNative.known(player);state.idle=0; } else if(++state.idle>2) state.last=new MovementRules.Motion(0,0,0);
         if(!state.last.finite()) return;
-        var input=player.getCurrentInput();
+        int flags = WorldLiquorEffectBridge.INSTANCE.playerInputFlags(player);
+        boolean jumpPressed = (flags & 1) != 0;
+        boolean forwardPressed = (flags & 2) != 0;
         if(jump>=0 && !localJump) {
             MovementRules.Motion current=state.last;
             if(EntityProxy.INSTANCE.getHurtMarked(CraftEntityProxy.INSTANCE.getEntity(player))) {
@@ -65,7 +68,7 @@ final class WorldLiquorMotion implements Listener,AutoCloseable {
             var chest=player.getInventory().getChestplate();
             boolean allowed=!player.isFlying() && !player.isGliding() && !player.isInsideVehicle() && !player.isInWater()
                     && !player.hasPotionEffect(org.bukkit.potion.PotionEffectType.LEVITATION) && (chest==null || chest.getType()!=Material.ELYTRA);
-            if(current.finite() && state.jumps.press(jump,player.isOnGround(),player.isClimbing(),input.isJump(),current.y()<0,allowed)) {
+            if(current.finite() && state.jumps.press(jump,player.isOnGround(),player.isClimbing(),jumpPressed,current.y()<0,allowed)) {
                 float power=MovementNative.power(player);
                 var velocity=MovementRules.jump(current,power,player.isSprinting(),player.getYaw(),false);
                 if(!closed && plugin.isEnabled() && velocity.finite()) {
@@ -77,10 +80,14 @@ final class WorldLiquorMotion implements Listener,AutoCloseable {
         if(!closed && plugin.isEnabled() && boat>=0 && moved && player.getVehicle() instanceof Boat vessel && Bukkit.isOwnedByCurrentRegion(vessel)
                 && !vessel.getPassengers().isEmpty() && vessel.getPassengers().getFirst()==player
                 && !EntityProxy.INSTANCE.getHurtMarked(CraftEntityProxy.INSTANCE.getEntity(vessel))) {
-            var velocity=MovementRules.boat(state.last,boat,input.isForward());
+            var velocity=MovementRules.boat(state.last,boat,forwardPressed);
             // Server boat ticks erase client-controlled velocity; update the controlling client directly.
             if(velocity.finite() && !velocity.equals(state.last)) MovementNative.boat(player,vessel.getEntityId(),velocity);
         }
     }
-    @Override public void close() { closed=true; states.clear();frost.close(); }
+    @Override public void close() {
+        closed=true;
+        try { tickSubscription.close(); } catch (Exception ignored) { }
+        states.clear();frost.close();
+    }
 }

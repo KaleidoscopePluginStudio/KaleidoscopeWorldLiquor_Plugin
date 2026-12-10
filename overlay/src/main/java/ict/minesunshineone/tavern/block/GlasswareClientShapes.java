@@ -1,14 +1,14 @@
 package ict.minesunshineone.tavern.block;
 
-import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
-import net.minecraft.network.protocol.common.custom.DiscardedPayload;
-import net.minecraft.resources.Identifier;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import io.netty.buffer.Unpooled;
+import net.kaleidoscope.lib.compat.IdentifierCompat;
+import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
 import net.momirealms.craftengine.bukkit.api.event.CraftEngineReloadEvent;
 import net.momirealms.craftengine.bukkit.block.BukkitBlockManager;
 import net.momirealms.craftengine.bukkit.plugin.network.BukkitNetworkManager;
-import net.momirealms.craftengine.proxy.bukkit.craftbukkit.entity.CraftEntityProxy;
+import net.momirealms.craftengine.bukkit.plugin.user.BukkitServerPlayer;
+import net.momirealms.craftengine.proxy.minecraft.network.protocol.common.ClientboundCustomPayloadPacketProxy;
+import net.momirealms.craftengine.proxy.minecraft.network.protocol.common.custom.DiscardedPayloadProxy;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -23,9 +23,9 @@ import java.util.UUID;
 
 /** Advertises a fixed shape only when the actual CE vanilla packet map reserves both carriers. */
 public final class GlasswareClientShapes implements Listener, AutoCloseable {
-    private static final Identifier STATUS = Identifier.fromNamespaceAndPath("ict_kaleidoscope", "glassware_shape/v1");
+    private static final Object STATUS = IdentifierCompat.of("ict_kaleidoscope", "glassware_shape/v1");
     private final JavaPlugin plugin;
-    private final Map<UUID, ServerGamePacketListenerImpl> enabled = new HashMap<>();
+    private final Map<UUID, BukkitServerPlayer> enabled = new HashMap<>();
     private boolean reserved;
     private boolean closed;
 
@@ -87,25 +87,28 @@ public final class GlasswareClientShapes implements Listener, AutoCloseable {
     public synchronized void quit(PlayerQuitEvent event) { enabled.remove(event.getPlayer().getUniqueId()); }
 
     private synchronized void publish(Player player) {
-        if (closed || !(CraftEntityProxy.INSTANCE.getEntity(player) instanceof ServerPlayer nativePlayer)) return;
-        var id = player.getUniqueId();
-        var connection = nativePlayer.connection;
-        if (connection == null || !player.isOnline()) return;
+        if (closed || !player.isOnline()) return;
+        BukkitServerPlayer user = BukkitAdaptor.adapt(player);
+        if (user == null) return;
+        UUID id = player.getUniqueId();
         if (reserved) {
-            enabled.put(id, connection);
-            send(connection, true);
-        } else if (enabled.remove(id, connection)) {
-            send(connection, false);
+            enabled.put(id, user);
+            send(user, true);
+        } else if (enabled.remove(id, user)) {
+            send(user, false);
         }
     }
 
-    private static void send(ServerGamePacketListenerImpl connection, boolean active) {
-        connection.send(new ClientboundCustomPayloadPacket(new DiscardedPayload(STATUS, new byte[]{(byte) (active ? 1 : 0)})));
+    private static void send(BukkitServerPlayer user, boolean active) {
+        byte[] bytes = new byte[]{(byte) (active ? 1 : 0)};
+        Object data = DiscardedPayloadProxy.PAPER_PATCH ? bytes : Unpooled.wrappedBuffer(bytes);
+        Object payload = DiscardedPayloadProxy.CONSTRUCTOR.newInstance(STATUS, data);
+        user.sendPacket(ClientboundCustomPayloadPacketProxy.INSTANCE.newInstance(payload), false);
     }
 
     @Override public synchronized void close() {
         closed = true;
-        try { enabled.values().forEach(connection -> send(connection, false)); }
+        try { enabled.values().forEach(user -> send(user, false)); }
         finally { enabled.clear(); }
     }
 }

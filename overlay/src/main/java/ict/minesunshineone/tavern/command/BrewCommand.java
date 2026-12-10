@@ -43,8 +43,7 @@ public final class BrewCommand implements BasicCommand {
         var eye=player.getEyeLocation();var direction=eye.getDirection();var end=eye.clone().add(direction.clone().multiply(5));var world=player.getWorld();
         int minX=(int)Math.floor(Math.min(eye.getX(),end.getX())-1)>>4,maxX=(int)Math.floor(Math.max(eye.getX(),end.getX())+1)>>4;
         int minZ=(int)Math.floor(Math.min(eye.getZ(),end.getZ())-1)>>4,maxZ=(int)Math.floor(Math.max(eye.getZ(),end.getZ())+1)>>4;
-        if(!Bukkit.isOwnedByCurrentRegion(world,minX,minZ,maxX,maxZ)){message(player,"command.not_barrel");return;}
-        for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++)if(!world.isChunkLoaded(x,z)){message(player,"command.not_barrel");return;}
+        for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++)if(!Bukkit.isOwnedByCurrentRegion(world,x,z)||!world.isChunkLoaded(x,z)){message(player,"command.not_barrel");return;}
         var hit=world.rayTraceBlocks(eye,direction,5,FluidCollisionMode.NEVER,false);
         if(hit==null||hit.getHitBlock()==null){message(player,maximum?"command.no_target":"command.not_barrel");return;}
         var block=hit.getHitBlock();var state=CraftEngineBlocks.getCustomBlockState(block);

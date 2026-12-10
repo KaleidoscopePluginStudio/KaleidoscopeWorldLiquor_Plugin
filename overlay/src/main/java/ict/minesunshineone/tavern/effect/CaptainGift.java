@@ -1,15 +1,13 @@
 package ict.minesunshineone.tavern.effect;
 
-import ict.minesunshineone.kaleidoscope.effect.TrackedLivingEffect;
-import ict.minesunshineone.kaleidoscope.plugin.AddonPlugin;
-import net.minecraft.core.BlockPos;
-import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
-import net.minecraft.network.protocol.common.custom.DiscardedPayload;
-import net.minecraft.resources.Identifier;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.FluidTags;
-import net.minecraft.world.phys.Vec3;
+import io.netty.buffer.Unpooled;
+import net.kaleidoscope.lib.compat.IdentifierCompat;
+import net.kaleidoscope.lib.effect.TrackedLivingEffect;
+import net.kaleidoscope.lib.plugin.AddonPlugin;
 import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
+import net.momirealms.craftengine.bukkit.plugin.user.BukkitServerPlayer;
+import net.momirealms.craftengine.proxy.minecraft.network.protocol.common.ClientboundCustomPayloadPacketProxy;
+import net.momirealms.craftengine.proxy.minecraft.network.protocol.common.custom.DiscardedPayloadProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityProxy;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.LivingEntity;
@@ -32,7 +30,7 @@ final class CaptainGift implements Listener, PluginMessageListener, AutoCloseabl
     private final TavernEffects effects;
     private final NativeWaterWalking nativeHook;
     static final String CHANNEL = "ict_kaleidoscope:captain_collision_v1";
-    private static final Identifier OFFER = Identifier.fromNamespaceAndPath("ict_kaleidoscope", "captain_collision_v1");
+    private static final Object OFFER = IdentifierCompat.of("ict_kaleidoscope", "captain_collision_v1");
     private final TrackedLivingEffect tracked;
     private final ConcurrentHashMap<UUID, Player> offered = new ConcurrentHashMap<>(), capable = new ConcurrentHashMap<>();
     private final Set<UUID> failed=ConcurrentHashMap.newKeySet();
@@ -52,9 +50,14 @@ final class CaptainGift implements Listener, PluginMessageListener, AutoCloseabl
     }
     @EventHandler public void join(PlayerJoinEvent event) { offer(event.getPlayer()); }
     private void offer(Player player) {
-        if (closed || !(BukkitAdaptor.adapt(player).minecraftEntity() instanceof ServerPlayer nms) || nms.connection == null) return;
+        if (closed || !player.isOnline()) return;
+        BukkitServerPlayer user = BukkitAdaptor.adapt(player);
+        if (user == null) return;
         offered.put(player.getUniqueId(), player);
-        nms.connection.send(new ClientboundCustomPayloadPacket(new DiscardedPayload(OFFER, new byte[0])));
+        byte[] empty = new byte[0];
+        Object data = DiscardedPayloadProxy.PAPER_PATCH ? empty : Unpooled.wrappedBuffer(empty);
+        Object payload = DiscardedPayloadProxy.CONSTRUCTOR.newInstance(OFFER, data);
+        user.sendPacket(ClientboundCustomPayloadPacketProxy.INSTANCE.newInstance(payload), false);
     }
     @Override public void onPluginMessageReceived(String channel, Player player, byte[] data) {
         if (closed || !CHANNEL.equals(channel) || data.length != 0 || offered.get(player.getUniqueId()) != player) return;
@@ -82,22 +85,11 @@ final class CaptainGift implements Listener, PluginMessageListener, AutoCloseabl
             if(!(raw instanceof LivingEntity living)||living instanceof Player player && capable.get(player.getUniqueId()) != player || !Bukkit.isOwnedByCurrentRegion(living)||!living.isValid()
                     ||effects.worldLiquorLevel(living,EFFECT)<0)return original;
             entity=living;
-            if (!(nativeActor instanceof net.minecraft.world.entity.LivingEntity actor) || !(original instanceof Vec3 movement)) return original;
-            double oldY=movement.y;
-            if(!Double.isFinite(oldY)||oldY>0||actor.isShiftKeyDown())return original;
-            var location=entity.getLocation();var world=entity.getWorld();var box=entity.getBoundingBox();
-            var bounds=new WaterWalkRules.Bounds(box.getMinX()-.5,box.getMinY()-.5,box.getMinZ()-.5,box.getMaxX()+.5,box.getMaxY()+.5,box.getMaxZ()+.5);
-            var level=actor.level();double nextY=oldY;
-            for(var offset:WaterWalkRules.OFFSETS) {
-                int x=location.getBlockX()+offset.x(),y=location.getBlockY()+offset.y(),z=location.getBlockZ()+offset.z();
-                if(y<world.getMinHeight()||y>=world.getMaxHeight()||!world.isChunkLoaded(x>>4,z>>4)||!Bukkit.isOwnedByCurrentRegion(world,x>>4,z>>4))continue;
-                var fluid=level.getFluidState(new BlockPos(x,y,z));
-                if(fluid.isEmpty() || !fluid.is(FluidTags.WATER))continue;
-                double ownHeight=fluid.getOwnHeight();
-                if(WaterWalkRules.intersects(bounds,x,y,z,ownHeight))nextY=WaterWalkRules.raise(nextY,location.getY(),y,ownHeight);
+            Object adjusted = WorldLiquorEffectBridge.INSTANCE.adjustWaterWalk(nativeActor, original, entity);
+            if (adjusted == original || closed || !plugin.isEnabled() || effects.worldLiquorLevel(entity, EFFECT) < 0) {
+                return original;
             }
-            if(nextY<=oldY||closed||!plugin.isEnabled()||effects.worldLiquorLevel(entity,EFFECT)<0)return original;
-            actor.setOnGround(true);actor.fallDistance=0;return new Vec3(movement.x,nextY,movement.z);
+            return adjusted;
         } catch(VirtualMachineError|ThreadDeath fatal){throw fatal;}
         catch(Throwable error) {
             if(entity==null) {

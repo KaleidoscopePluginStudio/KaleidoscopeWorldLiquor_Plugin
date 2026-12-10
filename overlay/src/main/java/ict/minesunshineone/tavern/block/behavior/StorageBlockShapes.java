@@ -1,6 +1,6 @@
 package ict.minesunshineone.tavern.block.behavior;
 
-import ict.minesunshineone.addons.block.ShapeStateCache;
+import net.kaleidoscope.lib.block.ShapeStateCache;
 import net.momirealms.craftengine.bukkit.api.CraftEngineBlocks;
 import net.momirealms.craftengine.bukkit.api.event.CraftEngineReloadEvent;
 import net.momirealms.craftengine.bukkit.util.BlockStateUtils;
@@ -55,7 +55,7 @@ public final class StorageBlockShapes implements Listener,AutoCloseable {
             var id=definition.id().asString();
             var behavior=definition.defaultState().behavior();
             boolean sourceGlass=WorldLiquorGlassware.isFixedSourceGlass(id)&&behavior.getFirst(DrinkBehavior.class)!=null;
-            boolean isShaker=id.equals("kaleidoscope_tavern:shaker")&&behavior.getFirst(ict.minesunshineone.kaleidoscope.block.behavior.WorkstationBehavior.class)!=null;
+            boolean isShaker=id.equals("kaleidoscope_tavern:shaker")&&behavior.getFirst(net.kaleidoscope.lib.block.WorkstationBehavior.class)!=null;
             if(!sourceGlass&&!isShaker&&behavior.getFirst(StringLightsBehavior.class)==null&&behavior.getFirst(BarCabinetBehavior.class)==null&&
                     behavior.getFirst(GlasswareHolderBehavior.class)==null&&behavior.getFirst(BottleRackBehavior.class)==null)continue;
             for(var state:definition.variantProvider().states()) {

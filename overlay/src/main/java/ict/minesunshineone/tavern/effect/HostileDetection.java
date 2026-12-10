@@ -1,6 +1,6 @@
 package ict.minesunshineone.tavern.effect;
 
-import ict.minesunshineone.kaleidoscope.plugin.AddonPlugin;
+import net.kaleidoscope.lib.plugin.AddonPlugin;
 import io.netty.channel.*;
 import io.papermc.paper.event.player.*;
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
