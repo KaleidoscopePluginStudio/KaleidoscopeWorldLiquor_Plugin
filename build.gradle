@@ -107,9 +107,15 @@ tasks.named('compileCompatJava') {
     }
 }
 
+def includeResourcePack = providers.gradleProperty('includeResourcePack').map { it.toBoolean() }.orElse(false).get()
 def bundleCraftEnginePack = tasks.register('bundleCraftEnginePack', Zip) {
     dependsOn generateSource
-    from assembledTree.map { it.dir('pack') }
+    inputs.property('includeResourcePack', includeResourcePack)
+    from(assembledTree.map { it.dir('pack') }) {
+        if (!includeResourcePack) {
+            exclude 'resourcepack/**'
+        }
+    }
     destinationDirectory = layout.buildDirectory.dir('generated/ce')
     archiveFileName = 'pack.zip'
     preserveFileTimestamps = false
