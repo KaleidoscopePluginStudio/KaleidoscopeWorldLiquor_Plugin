@@ -2,6 +2,12 @@ package ict.minesunshineone.tavern.effect;
 
 import ict.minesunshineone.kaleidoscope.plugin.AddonPlugin;
 import net.kyori.adventure.text.Component;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.LevelData;
 import net.momirealms.craftengine.proxy.bukkit.craftbukkit.CraftWorldProxy;
 import net.momirealms.craftengine.proxy.bukkit.craftbukkit.entity.CraftEntityProxy;
 import org.bukkit.*;
@@ -11,7 +17,6 @@ import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
-import java.lang.reflect.Method;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
@@ -124,39 +129,30 @@ final class CocktailRespawn implements AutoCloseable {
     @Override public void close(){closed=true;pending.clear();}
 
     private static final class Native {
-        static final Method SERVER,CONFIG,DATA,DIMENSION,POS,OVERWORLD,LEVEL,SPAWN,WORLD,X,Y,Z,BLOCK,SHAPE,EMPTY,SOLID,LIQUID;
-        static final java.lang.reflect.Constructor<?> BLOCK_POS;
-        static {
-            try {
-                var server=Class.forName("net.minecraft.server.MinecraftServer");var level=Class.forName("net.minecraft.server.level.ServerLevel");
-                var player=Class.forName("net.minecraft.server.level.ServerPlayer");var config=Class.forName(player.getName()+"$RespawnConfig");
-                var data=Class.forName("net.minecraft.world.level.storage.LevelData$RespawnData");var key=Class.forName("net.minecraft.resources.ResourceKey");
-                var pos=Class.forName("net.minecraft.core.BlockPos");var getter=Class.forName("net.minecraft.world.level.BlockGetter");
-                var state=Class.forName("net.minecraft.world.level.block.state.BlockState");var shape=Class.forName("net.minecraft.world.phys.shapes.VoxelShape");
-                SERVER=server.getMethod("getServer");CONFIG=player.getMethod("getRespawnConfig");DATA=config.getMethod("respawnData");
-                DIMENSION=data.getMethod("dimension");POS=data.getMethod("pos");OVERWORLD=server.getMethod("overworld");LEVEL=server.getMethod("getLevel",key);
-                SPAWN=level.getMethod("getRespawnData");WORLD=level.getMethod("getWorld");X=pos.getMethod("getX");Y=pos.getMethod("getY");Z=pos.getMethod("getZ");
-                BLOCK_POS=pos.getConstructor(int.class,int.class,int.class);BLOCK=level.getMethod("getBlockState",pos);
-                SHAPE=state.getMethod("getCollisionShape",getter,pos);EMPTY=shape.getMethod("isEmpty");SOLID=state.getMethod("isSolid");LIQUID=state.getMethod("liquid");
-            }catch(ReflectiveOperationException error){throw new IllegalStateException("Missing original-style respawn bindings",error);}
+        static Destination target(Player player) {
+            MinecraftServer server = MinecraftServer.getServer();
+            ServerPlayer nativePlayer = (ServerPlayer) CraftEntityProxy.INSTANCE.getEntity(player);
+            ServerPlayer.RespawnConfig cfg = nativePlayer.getRespawnConfig();
+            LevelData.RespawnData data = cfg == null ? null : cfg.respawnData();
+            ServerLevel level = data == null ? server.overworld() : server.getLevel(data.dimension());
+            if (level == null) {
+                return null;
+            }
+            BlockPos pos = (data == null ? level.getRespawnData() : data).pos();
+            return new Destination(level.getWorld(), new Pos(pos.getX(), pos.getY(), pos.getZ()));
         }
-        static Destination target(Player player){
-            try {
-                var server=SERVER.invoke(null);var cfg=CONFIG.invoke(CraftEntityProxy.INSTANCE.getEntity(player));
-                var data=cfg==null?null:DATA.invoke(cfg);var level=data==null?OVERWORLD.invoke(server):LEVEL.invoke(server,DIMENSION.invoke(data));
-                if(level==null)return null;
-                var pos=POS.invoke(data==null?SPAWN.invoke(level):data);
-                return new Destination((World)WORLD.invoke(level),new Pos((int)X.invoke(pos),(int)Y.invoke(pos),(int)Z.invoke(pos)));
-            }catch(ReflectiveOperationException error){throw new IllegalStateException("Cannot read raw player respawn point",error);}
-        }
-        static boolean safe(World world,Pos p){
-            try {
-                var level=CraftWorldProxy.INSTANCE.getWorld(world);var feet=BLOCK_POS.newInstance(p.x,p.y,p.z);
-                var head=BLOCK_POS.newInstance(p.x,p.y+1,p.z);var floor=BLOCK_POS.newInstance(p.x,p.y-1,p.z);
-                if(!(boolean)EMPTY.invoke(SHAPE.invoke(BLOCK.invoke(level,feet),level,feet))||
-                        !(boolean)EMPTY.invoke(SHAPE.invoke(BLOCK.invoke(level,head),level,head)))return false;
-                var below=BLOCK.invoke(level,floor);return (boolean)SOLID.invoke(below)||(boolean)LIQUID.invoke(below);
-            }catch(ReflectiveOperationException error){throw new IllegalStateException("Cannot inspect original-style respawn geometry",error);}
+
+        static boolean safe(World world, Pos p) {
+            ServerLevel level = (ServerLevel) CraftWorldProxy.INSTANCE.getWorld(world);
+            BlockPos feet = new BlockPos(p.x, p.y, p.z);
+            BlockPos head = new BlockPos(p.x, p.y + 1, p.z);
+            BlockPos floor = new BlockPos(p.x, p.y - 1, p.z);
+            if (!level.getBlockState(feet).getCollisionShape(level, feet).isEmpty()
+                    || !level.getBlockState(head).getCollisionShape(level, head).isEmpty()) {
+                return false;
+            }
+            BlockState below = level.getBlockState(floor);
+            return below.isSolid() || below.liquid();
         }
     }
 }

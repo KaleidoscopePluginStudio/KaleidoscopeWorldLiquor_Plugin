@@ -23,7 +23,8 @@ public final class WorldLiquorRules {
     public static boolean sourceCrop(String id) {
         return switch(id){
             case "kaleidoscope_grilling:canola_crop","kaleidoscope_grilling:onion_crop","kaleidoscope_grilling:sweet_potato_crop","kaleidoscope_grilling:houttuynia_crop",
-                    "kaleidoscopecookery:tomato_crop","kaleidoscopecookery:lettuce_crop","kaleidoscopecookery:chili_crop","kaleidoscopecookery:rice_crop"->true;
+                    "kaleidoscopecookery:tomato_crop","kaleidoscopecookery:lettuce_crop","kaleidoscopecookery:chili_crop","kaleidoscopecookery:rice_crop",
+                    "kaleidoscope_chinesefood:eggplant_crop","kaleidoscope_nether:poisonous_fruit","kaleidoscope_end:ender_mint","kaleidoscope_tavern:grape_crop"->true;
             default->false;
         };
     }

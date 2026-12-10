@@ -1,5 +1,8 @@
 package ict.minesunshineone.tavern.effect;
 
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.momirealms.craftengine.libraries.bytebuddy.ByteBuddy;
 import net.momirealms.craftengine.libraries.bytebuddy.agent.ByteBuddyAgent;
 import net.momirealms.craftengine.libraries.bytebuddy.agent.builder.*;
@@ -31,17 +34,32 @@ public final class NativeReverseGravity implements AutoCloseable {
     @SuppressWarnings("unchecked") NativeReverseGravity(ClassLoader pluginLoader,BiFunction<Object,Object,Object> handler) {
         this.handler=handler;
         try {
-            Class<?> entity=Class.forName(ENTITY),living=Class.forName(LIVING),vec=Class.forName("net.minecraft.world.phys.Vec3");
-            if(entity.getDeclaredField("uuid").getType()!=UUID.class||entity.getMethod("getEyePosition",float.class).getReturnType()!=vec||living.getDeclaredMethod("calculateFallDamage",double.class,float.class).getReturnType()!=int.class)throw new IllegalStateException("Reverse gravity native signatures changed");
-            if(living.getDeclaredMethod("tick").getReturnType()!=void.class||living.getDeclaredMethod("travel",vec).getReturnType()!=void.class||living.getDeclaredMethod("jumpFromGround").getReturnType()!=void.class)throw new IllegalStateException("Reverse gravity tick/travel/jump signatures changed");
-            Class<?> connection=Class.forName(CONNECTION), player=Class.forName(PLAYER.replace('/','.'));
-            if(connection.getDeclaredField("player").getType()!=player||connection.getDeclaredMethod("handlePlayerPositionChange",double.class,double.class,double.class,float.class,float.class,boolean.class,boolean.class).getReturnType()!=void.class)
+            // Only non-public ByteBuddy/ASM hook targets need runtime reflection checks; public NMS members are verified at compile time.
+            if (Entity.class.getDeclaredField("uuid").getType() != UUID.class
+                    || LivingEntity.class.getDeclaredMethod("calculateFallDamage", double.class, float.class).getReturnType() != int.class) {
+                throw new IllegalStateException("Reverse gravity native signatures changed");
+            }
+            if (ServerGamePacketListenerImpl.class.getDeclaredMethod("handlePlayerPositionChange",
+                    double.class, double.class, double.class, float.class, float.class, boolean.class, boolean.class).getReturnType() != void.class) {
                 throw new IllegalStateException("Reverse gravity movement classification signature changed");
-            Class<?> bridge;try{bridge=Class.forName(BRIDGE,false,entity.getClassLoader());}
-            catch(ClassNotFoundException absent){var locator=ict.minesunshineone.kaleidoscope.util.BridgeBytecode.locator(pluginLoader);bridge=new ByteBuddy().redefine(TypePool.Default.of(locator).describe(BRIDGE).resolve(),locator).make().load(entity.getClassLoader(),ClassLoadingStrategy.Default.INJECTION).getLoaded();}
-            handlers=(ConcurrentMap<UUID,BiFunction<Object,Object,Object>>)bridge.getField("handlers").get(null);installed=(AtomicBoolean)bridge.getField("installed").get(null);
-            if(!handlers.isEmpty())throw new IllegalStateException("Reverse gravity callbacks are already active");
-        }catch(ReflectiveOperationException error){throw new IllegalStateException("Cannot bind reverse gravity",error);}
+            }
+            ClassLoader serverLoader = Entity.class.getClassLoader();
+            Class<?> bridge;
+            try {
+                bridge = Class.forName(BRIDGE, false, serverLoader);
+            } catch (ClassNotFoundException absent) {
+                var locator = ict.minesunshineone.kaleidoscope.util.BridgeBytecode.locator(pluginLoader);
+                bridge = new ByteBuddy().redefine(TypePool.Default.of(locator).describe(BRIDGE).resolve(), locator)
+                        .make().load(serverLoader, ClassLoadingStrategy.Default.INJECTION).getLoaded();
+            }
+            handlers = (ConcurrentMap<UUID, BiFunction<Object, Object, Object>>) bridge.getField("handlers").get(null);
+            installed = (AtomicBoolean) bridge.getField("installed").get(null);
+            if (!handlers.isEmpty()) {
+                throw new IllegalStateException("Reverse gravity callbacks are already active");
+            }
+        } catch (ReflectiveOperationException error) {
+            throw new IllegalStateException("Cannot bind reverse gravity", error);
+        }
         Instrumentation agent;try{agent=ByteBuddyAgent.getInstrumentation();}catch(IllegalStateException absent){agent=ByteBuddyAgent.install();}instrumentation=agent;
         if(!installed.compareAndSet(false,true))throw new IllegalStateException("Reverse gravity transformer is already installed");
         var failure=new AtomicReference<Throwable>();Set<String> applied=ConcurrentHashMap.newKeySet();

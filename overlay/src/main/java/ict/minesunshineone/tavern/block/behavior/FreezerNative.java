@@ -1,5 +1,8 @@
 package ict.minesunshineone.tavern.block.behavior;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.state.BlockState;
 import net.momirealms.craftengine.bukkit.util.LocationUtils;
 import net.momirealms.craftengine.bukkit.util.BlockStateUtils;
 import net.momirealms.craftengine.bukkit.api.CraftEngineBlocks;
@@ -7,16 +10,13 @@ import net.momirealms.craftengine.bukkit.api.event.CraftEngineReloadEvent;
 import net.momirealms.craftengine.core.block.*;
 import net.momirealms.craftengine.core.util.Direction;
 import net.momirealms.craftengine.proxy.minecraft.world.level.BlockGetterProxy;
-import net.momirealms.craftengine.proxy.minecraft.world.level.block.state.BlockStateProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.level.block.state.BlockBehaviourProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.phys.AABBProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.phys.shapes.ShapesProxy;
 import org.bukkit.event.*;
-import java.lang.reflect.Method;
 import java.util.*;
 
 public final class FreezerNative implements Listener,AutoCloseable {
-    private static final Method CONDUCTOR=conductor();
     private record Shape(Object shape) implements BlockShape {
         @Override public Object getShape(Object block,Object state,Object level,Object pos,Object context) { return shape; }
         @Override public Object getCollisionShape(Object block,Object state,Object level,Object pos,Object context) { return shape; }
@@ -45,11 +45,8 @@ public final class FreezerNative implements Listener,AutoCloseable {
         bindings.clear();
     }
     public static boolean blocked(Object level,Object pos) {
-        Object above=LocationUtils.above(pos), state=BlockGetterProxy.INSTANCE.getBlockState(level,above);
-        try { return (boolean)CONDUCTOR.invoke(state,level,above); } catch (ReflectiveOperationException error) { throw new IllegalStateException(error); }
-    }
-    private static Method conductor() {
-        try { return BlockStateProxy.CLASS.getMethod("isRedstoneConductor",Class.forName("net.minecraft.world.level.BlockGetter"),Class.forName("net.minecraft.core.BlockPos")); }
-        catch (ReflectiveOperationException error) { throw new IllegalStateException("Missing native freezer conductor predicate",error); }
+        Object above = LocationUtils.above(pos);
+        BlockState state = (BlockState) BlockGetterProxy.INSTANCE.getBlockState(level, above);
+        return state.isRedstoneConductor((BlockGetter) level, (BlockPos) above);
     }
 }

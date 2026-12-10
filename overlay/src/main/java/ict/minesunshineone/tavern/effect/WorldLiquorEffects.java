@@ -19,6 +19,9 @@ import org.bukkit.block.data.BlockData;
 import net.momirealms.craftengine.bukkit.util.BlockStateUtils;
 import net.momirealms.craftengine.bukkit.block.behavior.CropBlockBehavior;
 import net.momirealms.craftengine.core.util.Key;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import net.momirealms.craftengine.proxy.bukkit.craftbukkit.entity.CraftEntityProxy;
 import net.momirealms.craftengine.proxy.bukkit.craftbukkit.CraftWorldProxy;
 
@@ -33,31 +36,6 @@ final class WorldLiquorEffects implements Listener {
             EXPLOSION=TagKey.create(RegistryKey.DAMAGE_TYPE,net.kyori.adventure.key.Key.key("minecraft:is_explosion"));
     private static final List<Key> LOOT_TAGS=java.util.stream.Stream.of("minecraft:crops","c:ores","minecraft:coal_ores","minecraft:copper_ores",
             "minecraft:iron_ores","minecraft:gold_ores","minecraft:redstone_ores","minecraft:lapis_ores","minecraft:diamond_ores","minecraft:emerald_ores").map(Key::of).toList();
-    private static final class Native {
-        static final java.lang.reflect.Method CRIT=critical();
-        private static java.lang.reflect.Method critical() {
-            try { return Class.forName("net.minecraft.world.entity.player.Player").getMethod("crit",Class.forName("net.minecraft.world.entity.Entity")); }
-            catch (ReflectiveOperationException error) { throw new IllegalStateException("Missing native critical-hit animation",error); }
-        }
-    }
-    private static final class CocktailNative {
-        static final java.lang.reflect.Method EXPLODE,KILL_CREDIT,BUKKIT_ENTITY,ADD_PARTICLE;
-        static final Object TNT,CRIT_PARTICLE;
-        static {
-            try {
-                var level=Class.forName("net.minecraft.world.level.Level");
-                var actor=Class.forName("net.minecraft.world.entity.Entity");
-                var living=Class.forName("net.minecraft.world.entity.LivingEntity");
-                var mode=Class.forName("net.minecraft.world.level.Level$ExplosionInteraction");
-                var particle=Class.forName("net.minecraft.core.particles.ParticleOptions");
-                EXPLODE=level.getMethod("explode",actor,double.class,double.class,double.class,float.class,boolean.class,mode);
-                TNT=mode.getField("TNT").get(null);
-                KILL_CREDIT=living.getMethod("getKillCredit");BUKKIT_ENTITY=actor.getMethod("getBukkitEntity");
-                ADD_PARTICLE=level.getMethod("addParticle",particle,double.class,double.class,double.class,double.class,double.class,double.class);
-                CRIT_PARTICLE=Class.forName("net.minecraft.core.particles.ParticleTypes").getField("CRIT").get(null);
-            } catch (ReflectiveOperationException e) { throw new IllegalStateException("Missing World Liquor cocktail bindings",e); }
-        }
-    }
 
     private final TavernEffects effects;
     WorldLiquorEffects(AddonPlugin plugin,TavernEffects effects) {
@@ -88,32 +66,31 @@ final class WorldLiquorEffects implements Listener {
     }
 
     static void explode(LivingEntity entity,int amplifier) {
-        var at=entity.getLocation();
-        try {
-            CocktailNative.EXPLODE.invoke(CraftWorldProxy.INSTANCE.getWorld(at.getWorld()),CraftEntityProxy.INSTANCE.getEntity(entity),
-                    at.getX(),at.getY(),at.getZ(),WorldLiquorRules.explosionPower(amplifier),false,CocktailNative.TNT);
-        } catch(ReflectiveOperationException error) { throw new IllegalStateException("Cannot execute the World Liquor TNT-mode explosion",error); }
-    }
-
-    private static LivingEntity killCredit(LivingEntity target) {
-        try {
-            var raw=CocktailNative.KILL_CREDIT.invoke(CraftEntityProxy.INSTANCE.getEntity(target));
-            return raw!=null&&CocktailNative.BUKKIT_ENTITY.invoke(raw) instanceof LivingEntity credited&&Bukkit.isOwnedByCurrentRegion(credited)?credited:null;
-        } catch(ReflectiveOperationException error) { throw new IllegalStateException("Cannot read original-style kill credit",error); }
+        Location at = entity.getLocation();
+        Level level = (Level) CraftWorldProxy.INSTANCE.getWorld(at.getWorld());
+        net.minecraft.world.entity.Entity actor = (net.minecraft.world.entity.Entity) CraftEntityProxy.INSTANCE.getEntity(entity);
+        level.explode(actor, at.getX(), at.getY(), at.getZ(), WorldLiquorRules.explosionPower(amplifier), false, Level.ExplosionInteraction.TNT);
     }
 
     private static void doubleDamageFeedback(LivingEntity credited,LivingEntity target) {
-        var world=credited.getWorld();
-        world.playSound(credited.getLocation(),Sound.ENTITY_PLAYER_ATTACK_CRIT,SoundCategory.PLAYERS,1f,1.5f);
-        try {
-            if(credited instanceof Player player) {
-                Native.CRIT.invoke(CraftEntityProxy.INSTANCE.getEntity(player),CraftEntityProxy.INSTANCE.getEntity(target));
-            } else {
-                var at=target.getLocation();var random=ThreadLocalRandom.current();var level=CraftWorldProxy.INSTANCE.getWorld(world);
-                for(int i=0;i<5;i++)CocktailNative.ADD_PARTICLE.invoke(level,CocktailNative.CRIT_PARTICLE,
-                        at.getX()+random.nextDouble(-1,1),at.getY()+target.getHeight()/2,at.getZ()+random.nextDouble(-1,1),0d,-.1d,0d);
+        World world = credited.getWorld();
+        world.playSound(credited.getLocation(), Sound.ENTITY_PLAYER_ATTACK_CRIT, SoundCategory.PLAYERS, 1f, 1.5f);
+        if (credited instanceof Player player) {
+            ((net.minecraft.world.entity.player.Player) CraftEntityProxy.INSTANCE.getEntity(player))
+                    .crit((net.minecraft.world.entity.Entity) CraftEntityProxy.INSTANCE.getEntity(target));
+        } else {
+            Location at = target.getLocation();
+            ThreadLocalRandom random = ThreadLocalRandom.current();
+            ServerLevel level = (ServerLevel) CraftWorldProxy.INSTANCE.getWorld(world);
+            for (int i = 0; i < 5; i++) {
+                level.sendParticles(
+                        ParticleTypes.CRIT,
+                        at.getX() + random.nextDouble(-1, 1),
+                        at.getY() + target.getHeight() / 2,
+                        at.getZ() + random.nextDouble(-1, 1),
+                        0, 0d, -0.1d, 0d, 1d);
             }
-        } catch(ReflectiveOperationException error) { throw new IllegalStateException("Cannot send double damage feedback",error); }
+        }
     }
 
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
@@ -121,11 +98,12 @@ final class WorldLiquorEffects implements Listener {
     public void damage(EntityDamageEvent event) {
         if (!(event.getEntity() instanceof LivingEntity target) || !Bukkit.isOwnedByCurrentRegion(target)) return;
         Entity direct=event.getDamageSource().getDirectEntity();
+        Entity causing=event.getDamageSource().getCausingEntity();
         LivingEntity attacker=event instanceof EntityDamageByEntityEvent && direct instanceof LivingEntity living && Bukkit.isOwnedByCurrentRegion(living)?living:null;
         int critical=attacker==null?-1:level(attacker,PREFIX+"ground_crit");
         boolean elbow=attacker!=null && level(attacker,"smc:elbow_strike")>=0;
         int tequila=level(target,PREFIX+"tequila");
-        LivingEntity credited=killCredit(target);
+        LivingEntity credited=causing instanceof LivingEntity living && Bukkit.isOwnedByCurrentRegion(living)?living:null;
         int doubleDamage=credited==null?-1:level(credited,DOUBLE_DAMAGE);
         if (critical<0 && !elbow && tequila<0 && doubleDamage<0) return;
         if (elbow)
@@ -137,17 +115,17 @@ final class WorldLiquorEffects implements Listener {
             if (critical>=0 && attacker instanceof Player player && event.getDamageSource().getCausingEntity()==attacker
                     && melee(event) && !nativeCritical(player) && ThreadLocalRandom.current().nextDouble()<WorldLiquorRules.criticalChance(critical)) {
                 damage=WorldLiquorRules.criticalDamage((float)damage);
-                try { Native.CRIT.invoke(CraftEntityProxy.INSTANCE.getEntity(player),CraftEntityProxy.INSTANCE.getEntity(target)); }
-                catch (ReflectiveOperationException error) { throw new IllegalStateException("Cannot send the native critical-hit animation",error); }
+                ((net.minecraft.world.entity.player.Player) CraftEntityProxy.INSTANCE.getEntity(player))
+                        .crit((net.minecraft.world.entity.Entity) CraftEntityProxy.INSTANCE.getEntity(target));
             }
-        }
-        if (tequila>=0) {
-            var maxHealth=target.getAttribute(Attribute.MAX_HEALTH);
-            if (maxHealth!=null) damage=Math.min(damage,WorldLiquorRules.damageCap((float)maxHealth.getValue(),tequila));
         }
         if (doubleDamage>=0 && ThreadLocalRandom.current().nextFloat()<WorldLiquorRules.doubleDamageChance(doubleDamage)) {
             damage=WorldLiquorRules.doubleDamage((float)damage);
             doubleDamageFeedback(credited,target);
+        }
+        if (tequila>=0) {
+            var maxHealth=target.getAttribute(Attribute.MAX_HEALTH);
+            if (maxHealth!=null) damage=Math.min(damage,WorldLiquorRules.damageCap((float)maxHealth.getValue(),tequila));
         }
         if (damage==before) return;
         var modifier=event.isApplicable(EntityDamageEvent.DamageModifier.MAGIC)?EntityDamageEvent.DamageModifier.MAGIC:EntityDamageEvent.DamageModifier.BASE;

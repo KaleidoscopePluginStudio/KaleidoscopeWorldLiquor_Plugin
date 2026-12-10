@@ -7,10 +7,13 @@ import net.minecraft.network.protocol.common.custom.DiscardedPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.CollisionGetter;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
 import net.momirealms.craftengine.proxy.bukkit.craftbukkit.entity.CraftEntityProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityProxy;
-import net.momirealms.craftengine.proxy.minecraft.world.phys.*;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -21,7 +24,6 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.plugin.messaging.PluginMessageListener;
 import org.bukkit.potion.PotionEffectType;
 import java.nio.ByteBuffer;
-import java.lang.invoke.*;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -44,19 +46,12 @@ final class ReverseGravity implements Listener, PluginMessageListener, AutoClose
     private final AddonPlugin plugin;
     private final TavernEffects effects;
     private final NativeReverseGravity nativeHook;
-    private final MethodHandle motion,ground,noCollision;
     private final Set<UUID> failed=ConcurrentHashMap.newKeySet();
     private final AtomicBoolean bindingFailed=new AtomicBoolean();
     private volatile boolean closed;
     ReverseGravity(AddonPlugin plugin,TavernEffects effects) {
         this.plugin=plugin;this.effects=effects;
         tracked = new TrackedLivingEffect(plugin, "reverse_gravity_prediction/gated_v1");
-        try {
-            var lookup=MethodHandles.publicLookup();var entity=Class.forName("net.minecraft.world.entity.Entity");
-            motion=lookup.unreflect(entity.getMethod("getDeltaMovement")).asType(MethodType.methodType(Object.class,Object.class));
-            ground=lookup.unreflect(entity.getMethod("setOnGround",boolean.class)).asType(MethodType.methodType(void.class,Object.class,boolean.class));
-            noCollision=lookup.unreflect(Class.forName("net.minecraft.world.level.CollisionGetter").getMethod("noCollision",Class.forName("net.minecraft.world.phys.AABB"))).asType(MethodType.methodType(boolean.class,Object.class,Object.class));
-        }catch(ReflectiveOperationException error){throw new IllegalStateException("Cannot bind source reverse-gravity motion/collision",error);}
         nativeHook=new NativeReverseGravity(plugin.getClass().getClassLoader(),this::handle);
     }
     void start() {
@@ -126,18 +121,22 @@ final class ReverseGravity implements Listener, PluginMessageListener, AutoClose
         Object fallback=phase instanceof String?Boolean.FALSE:phase;Player player=null;
         if(closed||bindingFailed.get()||!plugin.isEnabled())return fallback;
         try {
+            Entity nativeEntity = (Entity) actor;
             var raw=EntityProxy.INSTANCE.getBukkitEntity(actor);
             if(!(raw instanceof Player human)||!Bukkit.isOwnedByCurrentRegion(human)||!human.isValid()||!predicts(human)||effects.worldLiquorLevel(human,EFFECT)<0)return fallback;player=human;
             if(!(phase instanceof String stage)) {
-                double y=Vec3Proxy.INSTANCE.getY(phase),offset=ReverseGravityRules.eyeOffset((float)player.getHeight(),(float)player.getEyeHeight());
-                return Double.isFinite(y)&&Double.isFinite(offset)?Vec3Proxy.INSTANCE.newInstance(Vec3Proxy.INSTANCE.getX(phase),y+offset,Vec3Proxy.INSTANCE.getZ(phase)):phase;
+                Vec3 eye = (Vec3) phase;
+                double y = eye.y;
+                double offset = ReverseGravityRules.eyeOffset((float) player.getHeight(), (float) player.getEyeHeight());
+                return Double.isFinite(y) && Double.isFinite(offset) ? new Vec3(eye.x, y + offset, eye.z) : phase;
             }
             if(stage.equals("fall")||stage.equals("jump"))return Boolean.TRUE;
             if(stage.equals("floating_motion"))return !player.isFlying()&&!player.isInWater()&&!player.isInLava()
                     &&!player.hasPotionEffect(PotionEffectType.LEVITATION);
-            if(stage.equals("ceiling_support"))return ceilingSupport(player).orElse(false);
-            if(stage.equals("tail")){ceiling(player,actor);return Boolean.FALSE;}
-            Object original=(Object)motion.invokeExact(actor);double x=Vec3Proxy.INSTANCE.getX(original),y=Vec3Proxy.INSTANCE.getY(original),z=Vec3Proxy.INSTANCE.getZ(original);
+            if(stage.equals("ceiling_support"))return Boolean.TRUE.equals(ceilingSupport(player));
+            if(stage.equals("tail")){ceiling(player,nativeEntity);return Boolean.FALSE;}
+            Vec3 original = nativeEntity.getDeltaMovement();
+            double x = original.x, y = original.y, z = original.z;
             if(!Double.isFinite(x)||!Double.isFinite(y)||!Double.isFinite(z))return Boolean.FALSE;
             var levitation=player.getPotionEffect(PotionEffectType.LEVITATION);
             if(stage.equals("head")) {
@@ -155,16 +154,19 @@ final class ReverseGravity implements Listener, PluginMessageListener, AutoClose
             return fallback;
         }
     }
-    private void ceiling(Player player,Object actor)throws Throwable {
-        var supported=ceilingSupport(player);
-        if(supported.isPresent())ground.invokeExact(actor,supported.get().booleanValue());
+    private void ceiling(Player player,Entity actor) {
+        Boolean supported = ceilingSupport(player);
+        if (supported != null) {
+            actor.setOnGround(supported);
+        }
     }
-    private Optional<Boolean> ceilingSupport(Player player)throws Throwable {
-        var box=player.getBoundingBox();var chunks=ReverseGravityRules.collisionChunks(box.getMinX(),box.getMinZ(),box.getMaxX(),box.getMaxZ());if(chunks==null)return Optional.empty();
+    private Boolean ceilingSupport(Player player) {
+        var box=player.getBoundingBox();var chunks=ReverseGravityRules.collisionChunks(box.getMinX(),box.getMinZ(),box.getMaxX(),box.getMaxZ());if(chunks==null)return null;
         var world=player.getWorld();
-        for(int x=chunks.minX();x<=chunks.maxX();x++)for(int z=chunks.minZ();z<=chunks.maxZ();z++)if(!world.isChunkLoaded(x,z)||!Bukkit.isOwnedByCurrentRegion(world,x,z))return Optional.empty();
-        Object shifted=AABBProxy.INSTANCE.newInstance(box.getMinX(),box.getMinY()+.1,box.getMinZ(),box.getMaxX(),box.getMaxY()+.1,box.getMaxZ());Object level=BukkitAdaptor.adapt(world).minecraftWorld();
-        return Optional.of(!(boolean)noCollision.invokeExact(level,shifted));
+        for(int x=chunks.minX();x<=chunks.maxX();x++)for(int z=chunks.minZ();z<=chunks.maxZ();z++)if(!world.isChunkLoaded(x,z)||!Bukkit.isOwnedByCurrentRegion(world,x,z))return null;
+        AABB shifted = new AABB(box.getMinX(), box.getMinY() + 0.1, box.getMinZ(), box.getMaxX(), box.getMaxY() + 0.1, box.getMaxZ());
+        CollisionGetter level = (CollisionGetter) BukkitAdaptor.adapt(world).minecraftWorld();
+        return !level.noCollision(shifted);
     }
     @Override public void close() {
         closed=true;HandlerList.unregisterAll(this);
