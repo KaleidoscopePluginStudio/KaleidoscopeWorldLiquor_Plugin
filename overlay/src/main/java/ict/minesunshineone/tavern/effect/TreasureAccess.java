@@ -12,13 +12,18 @@ final class TreasureAccess {
     private TreasureAccess() { }
 
     static List<BlockPos> scan(World world, int cx, int cz, BlockPos center) {
-        Set<BlockPos> result = new LinkedHashSet<>(WorldLiquorEffectBridge.INSTANCE.scanChunkLootBlocks(world, cx, cz, center));
-        for (BlockPos pos : TreasureTargetRegistry.instance().collect(world, ChunkPos.asLong(cx, cz))) {
+        List<BlockPos> nativeBlocks = WorldLiquorEffectBridge.INSTANCE.scanChunkLootBlocks(world, cx, cz, center);
+        Collection<BlockPos> custom = TreasureTargetRegistry.instance().collect(world, ChunkPos.asLong(cx, cz));
+        if (custom.isEmpty()) {
+            return nativeBlocks;
+        }
+        Set<BlockPos> result = new LinkedHashSet<>(nativeBlocks);
+        for (BlockPos pos : custom) {
             if ((pos.x() >> 4) == cx && (pos.z() >> 4) == cz && within(center, pos)) {
                 result.add(pos);
             }
         }
-        return List.copyOf(result);
+        return result.isEmpty() ? List.of() : new ArrayList<>(result);
     }
 
     static boolean within(BlockPos player, BlockPos block) {

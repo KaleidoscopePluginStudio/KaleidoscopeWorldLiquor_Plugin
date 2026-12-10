@@ -18,22 +18,25 @@ final class FrostWalker implements AutoCloseable {
     static final class Window {
         int minX,maxX,minZ,maxZ,cursor;
         boolean initialized;
-        List<Long> next(int x,int z,int radius) {
+        int next(int x,int z,int radius,long[] out) {
             int a=(x-radius)>>4,b=(x+radius)>>4,c=(z-radius)>>4,d=(z+radius)>>4;
             if(!initialized || a!=minX || b!=maxX || c!=minZ || d!=maxZ) { minX=a;maxX=b;minZ=c;maxZ=d;cursor=0;initialized=true; }
-            long center=key(x>>4,z>>4); List<Long> result=new ArrayList<>(4); result.add(center);
+            long center=key(x>>4,z>>4); int count=0; out[count++]=center;
             int width=maxX-minX+1,total=width*(maxZ-minZ+1);
-            for(int scanned=0;scanned<total && result.size()<4;scanned++) {
+            for(int scanned=0;scanned<total && count<4;scanned++) {
                 int index=cursor; cursor=(cursor+1)%total;
-                long chunk=key(minX+index%width,minZ+index/width); if(chunk!=center) result.add(chunk);
+                long chunk=key(minX+index%width,minZ+index/width); if(chunk!=center) out[count++]=chunk;
             }
-            return result;
+            return count;
         }
+        boolean spansMultipleTicks() { return initialized && (maxX-minX+1)*(maxZ-minZ+1)>4; }
     }
     private static final class Row {
         volatile Frame latest;
         final Set<Long> queued=ConcurrentHashMap.newKeySet();
         final Window window=new Window();
+        final long[] chunkKeys=new long[4];
+        int stationaryTicks;
     }
     private final AddonPlugin plugin;
     private final TavernEffects effects;
@@ -43,16 +46,28 @@ final class FrostWalker implements AutoCloseable {
     FrostWalker(AddonPlugin plugin,TavernEffects effects) { this.plugin=plugin;this.effects=effects; }
     void tick(Player player,int amplifier) {
         if(closed || !player.isOnGround()) { clear(player.getUniqueId()); return; }
-        var location=player.getLocation(); World world=location.getWorld(); int y=location.getBlockY()-1;
+        World world=player.getWorld();
+        int bx=(int)Math.floor(player.getX()),y=(int)Math.floor(player.getY())-1,bz=(int)Math.floor(player.getZ());
         if(y<world.getMinHeight() || y+1>=world.getMaxHeight()) { clear(player.getUniqueId()); return; }
+        int radius=3+amplifier;
         Row row=rows.computeIfAbsent(player.getUniqueId(),id->new Row());
         Frame frame=row.latest;
-        if(frame==null || frame.player!=player || frame.world!=world || frame.x!=location.getBlockX() || frame.y!=y || frame.z!=location.getBlockZ() || frame.radius!=3+amplifier)
-            row.latest=frame=new Frame(player,world,location.getBlockX(),y,location.getBlockZ(),3+amplifier);
+        boolean moved=frame==null || frame.player!=player || frame.world!=world || frame.x!=bx || frame.y!=y || frame.z!=bz || frame.radius!=radius;
+        if(moved) {
+            row.latest=frame=new Frame(player,world,bx,y,bz,radius);
+            row.stationaryTicks=0;
+        } else if(!row.window.spansMultipleTicks() && ++row.stationaryTicks<10) {
+            return;
+        } else {
+            row.stationaryTicks=0;
+        }
         if(closed) { row.latest=null;rows.remove(player.getUniqueId(),row);return; }
         // All upstream frost profiles use amplifier zero; four chunks cover that entire disk in one tick.
         // shortcut: larger custom radii sweep chunks over time; use a water-change index if large radii become normal gameplay.
-        for(long key:row.window.next(frame.x,frame.z,frame.radius)) {
+        long[] keys=row.chunkKeys;
+        int count=row.window.next(frame.x,frame.z,frame.radius,keys);
+        for(int i=0;i<count;i++) {
+            long key=keys[i];
             int cx=(int)(key>>32),cz=(int)key;
             if(!world.isChunkLoaded(cx,cz)) continue;
             if(Bukkit.isOwnedByCurrentRegion(world,cx,cz)) freeze(row,world,cx,cz);

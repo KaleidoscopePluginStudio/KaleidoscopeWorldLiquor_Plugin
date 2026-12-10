@@ -27,7 +27,8 @@ public final class FreezerBehavior extends BukkitBlockBehavior implements Entity
     @Override public void initControllerId(int id) { }
     @Override public BlockEntityController createBlockEntityController(BlockEntity entity) { return new FreezerController(entity,plugin); }
     public static FreezerController controller(org.bukkit.World world,BlockPos pos) {
-        if (!world.isChunkLoaded(pos.x()>>4,pos.z()>>4) || !Bukkit.isOwnedByCurrentRegion(new Location(world,pos.x(),pos.y(),pos.z()))) return null;
+        int cx=pos.x()>>4,cz=pos.z()>>4;
+        if (!world.isChunkLoaded(cx,cz) || !Bukkit.isOwnedByCurrentRegion(world,cx,cz)) return null;
         var storage=BukkitAdaptor.adapt(world).storageWorld(); var entity=storage==null?null:storage.getBlockEntityAtIfLoaded(pos);
         return entity==null?null:entity.controller.get(FreezerController.class,0);
     }

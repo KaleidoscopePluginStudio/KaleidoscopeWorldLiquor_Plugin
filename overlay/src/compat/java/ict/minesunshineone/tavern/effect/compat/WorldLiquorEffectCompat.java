@@ -12,7 +12,7 @@ import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
-import java.util.LinkedHashSet;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -85,7 +85,7 @@ public final class WorldLiquorEffectCompat implements WorldLiquorEffectBridge {
     private static final String PLAYER_INTERNAL = "net/minecraft/server/level/ServerPlayer";
 
     private static final Field SHARED_FLAGS_FIELD = declaredField(net.minecraft.world.entity.Entity.class, "DATA_SHARED_FLAGS_ID");
-    private static final Field BRUSH_LOOT_FIELD = declaredField(BrushableBlockEntity.class, "lootTable");
+    private static final MethodHandle BRUSH_LOOT_GETTER = brushLootGetter();
     private static final Class<?> MINECART_CONTAINER = EntityClassResolver.resolve(
             "net.minecraft.world.entity.vehicle.minecart.AbstractMinecartContainer",
             "net.minecraft.world.entity.vehicle.AbstractMinecartContainer");
@@ -319,6 +319,7 @@ public final class WorldLiquorEffectCompat implements WorldLiquorEffectBridge {
         boolean usePositionChangeMethod;
         ConcurrentMap<UUID, BiFunction<Object, Object, Object>> handlers;
         AtomicBoolean installed;
+        Field activeField;
         try {
             if (net.minecraft.world.entity.Entity.class.getDeclaredField("uuid").getType() != UUID.class) {
                 throw new IllegalStateException("Reverse gravity Entity.uuid field changed");
@@ -358,9 +359,11 @@ public final class WorldLiquorEffectCompat implements WorldLiquorEffectBridge {
             }
             handlers = (ConcurrentMap<UUID, BiFunction<Object, Object, Object>>) bridge.getField("handlers").get(null);
             installed = (AtomicBoolean) bridge.getField("installed").get(null);
+            activeField = bridge.getField("active");
             if (!handlers.isEmpty()) {
                 throw new IllegalStateException("Reverse gravity callbacks are already active");
             }
+            setBridgeActive(activeField, false);
         } catch (ReflectiveOperationException error) {
             throw new IllegalStateException("Cannot bind reverse gravity", error);
         }
@@ -404,19 +407,25 @@ public final class WorldLiquorEffectCompat implements WorldLiquorEffectBridge {
 
             @Override
             public void active(UUID id, boolean value) {
-                if (value && !this.closed) {
-                    handlers.put(id, handler);
-                    if (this.closed) {
+                synchronized (handlers) {
+                    if (value && !this.closed) {
+                        handlers.put(id, handler);
+                        if (this.closed) {
+                            handlers.remove(id, handler);
+                        }
+                    } else {
                         handlers.remove(id, handler);
                     }
-                } else {
-                    handlers.remove(id, handler);
+                    setBridgeActive(activeField, !handlers.isEmpty());
                 }
             }
 
             @Override
             public void disableAll() {
-                handlers.entrySet().removeIf(entry -> entry.getValue() == handler);
+                synchronized (handlers) {
+                    handlers.entrySet().removeIf(entry -> entry.getValue() == handler);
+                    setBridgeActive(activeField, !handlers.isEmpty());
+                }
             }
 
             @Override
@@ -539,26 +548,32 @@ public final class WorldLiquorEffectCompat implements WorldLiquorEffectBridge {
     public static final class TickAdvice {
         @Advice.OnMethodEnter
         public static void enter(@Advice.This Object actor, @Advice.FieldValue("uuid") UUID id) {
-            ReverseGravityBridge.run(id, actor, "head");
+            if (ReverseGravityBridge.active) {
+                ReverseGravityBridge.run(id, actor, "head");
+            }
         }
 
         @Advice.OnMethodExit
         public static void exit(@Advice.This Object actor, @Advice.FieldValue("uuid") UUID id) {
-            ReverseGravityBridge.run(id, actor, "tail");
+            if (ReverseGravityBridge.active) {
+                ReverseGravityBridge.run(id, actor, "tail");
+            }
         }
     }
 
     public static final class TravelAdvice {
         @Advice.OnMethodExit
         public static void exit(@Advice.This Object actor, @Advice.FieldValue("uuid") UUID id) {
-            ReverseGravityBridge.run(id, actor, "travel");
+            if (ReverseGravityBridge.active) {
+                ReverseGravityBridge.run(id, actor, "travel");
+            }
         }
     }
 
     public static final class FallAdvice {
         @Advice.OnMethodEnter(skipOn = Advice.OnNonDefaultValue.class)
         public static boolean enter(@Advice.This Object actor, @Advice.FieldValue("uuid") UUID id) {
-            return ReverseGravityBridge.run(id, actor, "fall");
+            return ReverseGravityBridge.active && ReverseGravityBridge.run(id, actor, "fall");
         }
 
         @Advice.OnMethodExit
@@ -574,7 +589,9 @@ public final class WorldLiquorEffectCompat implements WorldLiquorEffectBridge {
         public static void exit(@Advice.This Object actor,
                                 @Advice.FieldValue("uuid") UUID id,
                                 @Advice.Return(readOnly = false, typing = Assigner.Typing.DYNAMIC) Object eye) {
-            eye = ReverseGravityBridge.eye(id, actor, eye);
+            if (ReverseGravityBridge.active) {
+                eye = ReverseGravityBridge.eye(id, actor, eye);
+            }
         }
     }
 
@@ -596,26 +613,36 @@ public final class WorldLiquorEffectCompat implements WorldLiquorEffectBridge {
     public List<BlockPos> scanChunkLootBlocks(World world, int cx, int cz, BlockPos center) {
         ServerLevel level = (ServerLevel) BukkitAdaptor.adapt(world).minecraftWorld();
         LevelChunk chunk = level.getChunkSource().getChunkNow(cx, cz);
-        if (chunk == null) {
+        if (chunk == null || chunk.getBlockEntities().isEmpty()) {
             return List.of();
         }
-        Set<BlockPos> result = new LinkedHashSet<>();
+        List<BlockPos> result = null;
         for (BlockEntity entity : chunk.getBlockEntities().values()) {
             if (entity.isRemoved()) {
                 continue;
             }
-            BlockPos pos = LocationUtils.fromBlockPos(entity.getBlockPos());
-            if (!WorldLiquorRules.treasure(center, pos)) {
+            Object loot;
+            if (entity instanceof RandomizableContainerBlockEntity random) {
+                loot = random.getLootTable();
+            } else if (entity instanceof DecoratedPotBlockEntity pot) {
+                loot = pot.getLootTable();
+            } else if (entity instanceof BrushableBlockEntity brush) {
+                loot = readBrushLoot(brush);
+            } else {
                 continue;
             }
-            Object loot = entity instanceof RandomizableContainerBlockEntity random ? random.getLootTable()
-                    : entity instanceof DecoratedPotBlockEntity pot ? pot.getLootTable()
-                    : entity instanceof BrushableBlockEntity brush ? readField(BRUSH_LOOT_FIELD, brush) : null;
-            if (loot != null) {
+            if (loot == null) {
+                continue;
+            }
+            BlockPos pos = LocationUtils.fromBlockPos(entity.getBlockPos());
+            if (WorldLiquorRules.treasure(center, pos)) {
+                if (result == null) {
+                    result = new ArrayList<>();
+                }
                 result.add(pos);
             }
         }
-        return List.copyOf(result);
+        return result == null ? List.of() : result;
     }
 
     @Override
@@ -713,11 +740,33 @@ public final class WorldLiquorEffectCompat implements WorldLiquorEffectBridge {
         }
     }
 
-    private static Object readField(Field field, Object target) {
+    private static MethodHandle brushLootGetter() {
         try {
-            return field.get(target);
-        } catch (IllegalAccessException error) {
+            Field field = BrushableBlockEntity.class.getDeclaredField("lootTable");
+            field.setAccessible(true);
+            return MethodHandles.lookup().unreflectGetter(field)
+                    .asType(MethodType.methodType(Object.class, BrushableBlockEntity.class));
+        } catch (ReflectiveOperationException error) {
             throw new IllegalStateException(error);
+        }
+    }
+
+    private static Object readBrushLoot(BrushableBlockEntity brush) {
+        try {
+            return BRUSH_LOOT_GETTER.invokeExact(brush);
+        } catch (Throwable error) {
+            if (error instanceof Error err) {
+                throw err;
+            }
+            throw new IllegalStateException("Cannot inspect brushable loot table", error);
+        }
+    }
+
+    private static void setBridgeActive(Field activeField, boolean value) {
+        try {
+            activeField.setBoolean(null, value);
+        } catch (IllegalAccessException error) {
+            throw new IllegalStateException("Cannot toggle reverse gravity bridge state", error);
         }
     }
 

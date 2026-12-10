@@ -40,17 +40,35 @@ public final class FreezerController extends BlockEntityController {
     private final FreezerContents contents;
     private final Object container;
     private final Inventory inventory;
+    private final int chunkX, chunkZ;
     private boolean matchDirty=true, renderDirty=true, suppressDrops, powered, initialized, delivering;
     private long recipeVersion=-1, revision;
     private int lastSignal=-1, saveCounter;
     private FreezerRecipe matched;
+    private org.bukkit.World cachedWorld;
+    private Location cachedLocation;
     public FreezerController(BlockEntity entity, KaleidoscopeTavernPlugin plugin) {
-        super(entity); this.plugin=plugin; contents=new FreezerContents(plugin,entity.pos);
+        super(entity); this.plugin=plugin; this.chunkX=entity.pos.x()>>4; this.chunkZ=entity.pos.z()>>4; contents=new FreezerContents(plugin,entity.pos);
         container=CraftEngine.instance().platform().createContainer(new Container()); inventory=CraftInventoryProxy.INSTANCE.newInstance(container);
     }
-    private org.bukkit.World world() { return (org.bukkit.World)blockEntity.world.world().platformWorld(); }
-    public Location location() { return new Location(world(),blockEntity.pos.x()+.5,blockEntity.pos.y()+.5,blockEntity.pos.z()+.5); }
-    private boolean sourceOwned() { return plugin.isEnabled() && blockEntity.world != null && blockEntity.isValid() && world().isChunkLoaded(blockEntity.pos.x()>>4,blockEntity.pos.z()>>4) && Bukkit.isOwnedByCurrentRegion(location())&&blockEntity.world.getBlockEntityAtIfLoaded(blockEntity.pos,false)==blockEntity&&blockEntity.world.getBlockStateAtIfLoaded(blockEntity.pos)==blockEntity.blockState; }
+    private org.bukkit.World world() {
+        org.bukkit.World current=(org.bukkit.World)blockEntity.world.world().platformWorld();
+        if (cachedWorld!=current) { cachedWorld=current; cachedLocation=null; }
+        return current;
+    }
+    public Location location() {
+        org.bukkit.World current=world();
+        if (cachedLocation==null) cachedLocation=new Location(current,blockEntity.pos.x()+.5,blockEntity.pos.y()+.5,blockEntity.pos.z()+.5);
+        return cachedLocation;
+    }
+    private boolean sourceOwned() {
+        if (!plugin.isEnabled() || blockEntity.world == null || !blockEntity.isValid()) return false;
+        org.bukkit.World current=world();
+        return current.isChunkLoaded(chunkX,chunkZ)
+                && Bukkit.isOwnedByCurrentRegion(current,chunkX,chunkZ)
+                && blockEntity.world.getBlockEntityAtIfLoaded(blockEntity.pos,false)==blockEntity
+                && blockEntity.world.getBlockStateAtIfLoaded(blockEntity.pos)==blockEntity.blockState;
+    }
     public boolean owned() { return !delivering && sourceOwned(); }
     private Object level() { return blockEntity.world.world().minecraftWorld(); }
     private Object pos() { return LocationUtils.toBlockPos(blockEntity.pos); }
@@ -171,6 +189,7 @@ public final class FreezerController extends BlockEntityController {
         return createTickerHelper((BlockEntityTicker<FreezerController>)(level,pos,block,controller)->controller.tick());
     }
     private void tick() {
+        if (!state.working() && !matchDirty && !renderDirty && matched==null && recipeVersion==plugin.freezerRecipes().version()) return;
         if (!owned()) return;
         if (recipeVersion!=plugin.freezerRecipes().version()) { recipeVersion=plugin.freezerRecipes().version(); matchDirty=true; renderDirty=true; contents.invalidate(); }
         if (state.working()) {

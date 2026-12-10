@@ -69,7 +69,8 @@ public final class TapController extends WorkstationController {
                 &&!CraftEngine.instance().isReloading()&&CraftEngineBlocks.getCustomBlockState(location().getBlock())==current;
     }
     private boolean owned(BlockPos pos) {
-        return world().isChunkLoaded(pos.x() >> 4, pos.z() >> 4) && Bukkit.isOwnedByCurrentRegion(new Location(world(), pos.x(), pos.y(), pos.z()));
+        int cx = pos.x() >> 4, cz = pos.z() >> 4;
+        return world().isChunkLoaded(cx, cz) && Bukkit.isOwnedByCurrentRegion(world(), cx, cz);
     }
     private BarrelController barrel(BlockPos attached, ImmutableBlockState state) {
         if (state.get(state.<Direction>getProperty("facing"), Direction.NORTH) != facing()) return null;

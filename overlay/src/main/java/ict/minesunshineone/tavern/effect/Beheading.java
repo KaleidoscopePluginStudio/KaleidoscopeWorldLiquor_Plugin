@@ -26,7 +26,7 @@ import java.util.function.Consumer;
 /** One cancellable hit; failed/blocked strikes never leave a persistent head-drop marker. */
 public final class Beheading extends RetainingSectionParser implements Listener,AutoCloseable {
     public static final String EFFECT="kaleidoscope_world_liquor:beheading";
-    private record Rule(Set<String> bosses,List<NamespacedKey> tags) { }
+    private record Rule(Set<String> bosses,EnumSet<EntityType> bossTypes) { }
     private static final class Attempt {
         final EntityDamageByEntityEvent event;
         final Object source;
@@ -56,15 +56,16 @@ public final class Beheading extends RetainingSectionParser implements Listener,
     @Override protected void parseSection(Pack pack,Path path,Key id,ConfigSection section) {
 
         if(!id.asString().equals(EFFECT)) throw new IllegalArgumentException("Unknown beheading rule: "+id);
-        Set<String> bosses=new HashSet<>();List<NamespacedKey> tags=new ArrayList<>();
+        Set<String> bosses=new HashSet<>();EnumSet<EntityType> bossTypes=EnumSet.noneOf(EntityType.class);
         for(String value:section.getStringList("bosses")) {
             if(value.startsWith("#")) {
                 var key=NamespacedKey.fromString(value.substring(1));
-                if(key==null || Bukkit.getTag("entity_types",key,EntityType.class)==null) throw new IllegalArgumentException("Unknown beheading boss tag: "+value);
-                tags.add(key);
+                Tag<EntityType> tag=key==null?null:Bukkit.getTag("entity_types",key,EntityType.class);
+                if(tag==null) throw new IllegalArgumentException("Unknown beheading boss tag: "+value);
+                bossTypes.addAll(tag.getValues());
             } else bosses.add(Key.of(value).asString());
         }
-        pending=new Rule(Set.copyOf(bosses),List.copyOf(tags));
+        pending=new Rule(Set.copyOf(bosses),bossTypes);
     }
     @Override public void postProcess() {
         if(!failed) rule=pending;
@@ -80,11 +81,11 @@ public final class Beheading extends RetainingSectionParser implements Listener,
         Rule snapshot=rule;
         if(closed || !plugin.isEnabled() || snapshot==null || CraftEngine.instance().isReloading()
                 || !(event.getEntity() instanceof LivingEntity target) || !Bukkit.isOwnedByCurrentRegion(target) || target.isDead()
-                || !(event.getDamageSource().getDirectEntity() instanceof LivingEntity attacker) || attempts.containsKey(target.getUniqueId())) return;
+                || !(event.getDamageSource().getDirectEntity() instanceof LivingEntity attacker) || (!attempts.isEmpty() && attempts.containsKey(target.getUniqueId()))) return;
         int amplifier=effects.worldLiquorLevel(attacker,EFFECT); if(amplifier<0) return;
+        if(snapshot.bossTypes.contains(target.getType())) return;
         String id=CraftEngine.instance().entityManager().getEntityId(BukkitAdaptor.adapt(target)).asString();
         if(snapshot.bosses.contains(id)) return;
-        for(var key:snapshot.tags) { var tag=Bukkit.getTag("entity_types",key,EntityType.class); if(tag!=null && tag.isTagged(target.getType())) return; }
         if(ThreadLocalRandom.current().nextDouble()>=WorldLiquorRules.beheadChance(amplifier)) return;
         var attempt=new Attempt(event); attempts.put(target.getUniqueId(),attempt);
         if(closed || !plugin.isEnabled()) {attempts.remove(target.getUniqueId(),attempt);return;}

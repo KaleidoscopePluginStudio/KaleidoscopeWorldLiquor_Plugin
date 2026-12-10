@@ -25,22 +25,27 @@ final class WorldLiquorMotion implements Listener,AutoCloseable {
     private final FrostWalker frost;
     private final AutoCloseable tickSubscription;
     private final Map<UUID,State> states=new ConcurrentHashMap<>();
+    private final Set<UUID> activeInputUsers=ConcurrentHashMap.newKeySet();
     private volatile boolean closed;
     WorldLiquorMotion(AddonPlugin plugin,TavernEffects effects) {
         this.plugin=plugin;this.effects=effects; MovementNative.validate(); frost=new FrostWalker(plugin,effects);
         plugin.getServer().getPluginManager().registerEvents(this,plugin);
-        tickSubscription = ClientTickCompat.register(plugin, this::input);
+        tickSubscription = ClientTickCompat.register(plugin, () -> !closed && !activeInputUsers.isEmpty(), this::input);
     }
     void tick(LivingEntity entity) {
         if(closed || !(entity instanceof Player player)) return;
         int amplifier=effects.worldLiquorLevel(player,FROST); if(amplifier>=0) frost.tick(player,amplifier);
+        if(effects.worldLiquorLevel(player,MULTI)>=0 || effects.worldLiquorLevel(player,BOAT)>=0) activeInputUsers.add(player.getUniqueId());
     }
     void changed(LivingEntity entity) {
-        if(effects.worldLiquorLevel(entity,FROST)<0) frost.clear(entity.getUniqueId());
-        State state=states.get(entity.getUniqueId()); if(state!=null && effects.worldLiquorLevel(entity,MULTI)<0) state.jumps.reset();
-        if(effects.worldLiquorLevel(entity,MULTI)<0 && effects.worldLiquorLevel(entity,BOAT)<0) states.remove(entity.getUniqueId());
+        UUID id=entity.getUniqueId();
+        if(effects.worldLiquorLevel(entity,FROST)<0) frost.clear(id);
+        int multi=effects.worldLiquorLevel(entity,MULTI),boat=effects.worldLiquorLevel(entity,BOAT);
+        State state=states.get(id); if(state!=null && multi<0) state.jumps.reset();
+        if(multi<0 && boat<0) { states.remove(id); activeInputUsers.remove(id); }
+        else if(entity instanceof Player) activeInputUsers.add(id);
     }
-    void departed(UUID id) { states.remove(id); frost.clear(id); }
+    void departed(UUID id) { states.remove(id); activeInputUsers.remove(id); frost.clear(id); }
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
     public void teleport(PlayerTeleportEvent event) { departed(event.getPlayer().getUniqueId()); }
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
@@ -49,8 +54,9 @@ final class WorldLiquorMotion implements Listener,AutoCloseable {
                 && Bukkit.isOwnedByCurrentRegion(actor) && effects.has(actor.getUniqueId(),MULTI)) event.setCancelled(true);
     }
     private void input(Player player) {
-        if(closed || !plugin.isEnabled() || !Bukkit.isOwnedByCurrentRegion(player)) return;
-        int jump=effects.worldLiquorLevel(player,MULTI),boat=effects.worldLiquorLevel(player,BOAT); if(jump<0 && boat<0) return;
+        if(closed || activeInputUsers.isEmpty() || !activeInputUsers.contains(player.getUniqueId()) || !plugin.isEnabled() || !Bukkit.isOwnedByCurrentRegion(player)) return;
+        int jump=effects.worldLiquorLevel(player,MULTI),boat=effects.worldLiquorLevel(player,BOAT);
+        if(jump<0 && boat<0) { activeInputUsers.remove(player.getUniqueId()); return; }
         boolean localJump=jump>=0 && effects.predictsLiquorMotion(player);
         if(localJump && boat<0) {states.remove(player.getUniqueId());return;}
         State state=states.computeIfAbsent(player.getUniqueId(),id->new State()); boolean moved=MovementNative.moved(player);
@@ -88,6 +94,6 @@ final class WorldLiquorMotion implements Listener,AutoCloseable {
     @Override public void close() {
         closed=true;
         try { tickSubscription.close(); } catch (Exception ignored) { }
-        states.clear();frost.close();
+        states.clear();activeInputUsers.clear();frost.close();
     }
 }

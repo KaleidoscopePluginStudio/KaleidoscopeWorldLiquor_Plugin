@@ -26,38 +26,63 @@ import java.util.concurrent.atomic.*;
 final class TreasureSense implements Listener,AutoCloseable {
     static final String EFFECT="kaleidoscope_world_liquor:treasure_sense";
     private static final Key OUTLINE=Key.of("show:kaleidoscope_tavern/world_liquor/treasure_outline");
+    private static final int STATIONARY_RESCAN_TICKS = 40;
     private final class Session {
         final Player player;
         final net.momirealms.craftengine.core.entity.player.Player user;
         final AtomicLong version=new AtomicLong();
         final AtomicBoolean scanning=new AtomicBoolean();
         final Map<BlockPos,Integer> markers=new HashMap<>();
+        final long[] chunkKeys=new long[25];
         volatile boolean closed;
         UUID world;
-        boolean begun;int last;
+        boolean begun;int last,lastChunkX,lastChunkZ;
         Session(Player player,net.momirealms.craftengine.core.entity.player.Player user) {this.player=player;this.user=user;}
-        synchronized void display(Set<BlockPos> blocks) {
-            Item model=outline;if(closed || TreasureSense.this.closed || model==null || user.encoderState()!=ConnectionState.PLAY) return;
-            List<Object> packets=new ArrayList<>();IntArrayList removed=new IntArrayList();
-            markers.entrySet().removeIf(entry->{if(blocks.contains(entry.getKey())) return false;removed.add(entry.getValue());return true;});
-            if(!removed.isEmpty()) packets.add(ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(removed));
-            for(BlockPos block:blocks) if(!markers.containsKey(block)) {
-                int id=EntityUtils.ENTITY_COUNTER.incrementAndGet();markers.put(block,id);
-                packets.add(ClientboundAddEntityPacketProxy.INSTANCE.newInstance(id,UUID.randomUUID(),block.x()+.5,block.y()+.5,block.z()+.5,0,0,EntityTypesProxy.ITEM_DISPLAY,0,Vec3Proxy.ZERO,0));
-                List<Object> data=new ArrayList<>();data.add(EntityFlagPackets.value((byte)0x40));
-                DisplayData.ItemDisplayData.ItemStack.addEntityData(model.minecraftItem(),data);
-                DisplayData.ItemDisplayData.ItemTransform.addEntityData((byte)0,data);
-                DisplayData.GlowColorOverride.addEntityData(0xFFD700,data);
-                DisplayData.BrightnessOverride.addEntityData((15<<4)|(15<<20),data);
-                packets.add(ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(id,data));
+        void display(Set<BlockPos> blocks) {
+            List<Object> packets=null;
+            synchronized(this) {
+                Item model=outline;if(closed || TreasureSense.this.closed || model==null || user.encoderState()!=ConnectionState.PLAY) return;
+                IntArrayList removed=null;
+                for(Iterator<Map.Entry<BlockPos,Integer>> it=markers.entrySet().iterator();it.hasNext();) {
+                    Map.Entry<BlockPos,Integer> entry=it.next();
+                    if(!blocks.contains(entry.getKey())) {
+                        if(removed==null) removed=new IntArrayList();
+                        removed.add(entry.getValue().intValue());
+                        it.remove();
+                    }
+                }
+                if(removed!=null) {
+                    packets=new ArrayList<>();
+                    packets.add(ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(removed));
+                }
+                for(BlockPos block:blocks) if(!markers.containsKey(block)) {
+                    int id=EntityUtils.ENTITY_COUNTER.incrementAndGet();markers.put(block,id);
+                    if(packets==null) packets=new ArrayList<>();
+                    packets.add(ClientboundAddEntityPacketProxy.INSTANCE.newInstance(id,UUID.randomUUID(),block.x()+.5,block.y()+.5,block.z()+.5,0,0,EntityTypesProxy.ITEM_DISPLAY,0,Vec3Proxy.ZERO,0));
+                    List<Object> data=new ArrayList<>(5);data.add(EntityFlagPackets.value((byte)0x40));
+                    DisplayData.ItemDisplayData.ItemStack.addEntityData(model.minecraftItem(),data);
+                    DisplayData.ItemDisplayData.ItemTransform.addEntityData((byte)0,data);
+                    DisplayData.GlowColorOverride.addEntityData(0xFFD700,data);
+                    DisplayData.BrightnessOverride.addEntityData((15<<4)|(15<<20),data);
+                    packets.add(ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(id,data));
+                }
             }
-            if(!packets.isEmpty()) user.sendPackets(packets,false);
+            if(packets!=null && !closed && !TreasureSense.this.closed && user.isOnline() && user.encoderState()==ConnectionState.PLAY) user.sendPackets(packets,false);
         }
-        synchronized void reset() {
-            version.incrementAndGet();IntArrayList ids=new IntArrayList(markers.values());markers.clear();
-            if(!ids.isEmpty() && user.isOnline() && user.encoderState()==ConnectionState.PLAY) user.sendPacket(ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(ids),false);
+        void reset() {
+            IntArrayList ids=null;
+            synchronized(this) {
+                version.incrementAndGet();
+                if(!markers.isEmpty()) {ids=new IntArrayList(markers.values());markers.clear();}
+                begun=false;
+            }
+            if(ids!=null && user.isOnline() && user.encoderState()==ConnectionState.PLAY) user.sendPacket(ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(ids),false);
         }
-        synchronized void align(UUID current) {if(!current.equals(world)) {reset();world=current;begun=false;}}
+        void align(UUID current) {
+            boolean mismatch;
+            synchronized(this) { mismatch=!current.equals(world); if(mismatch) world=current; }
+            if(mismatch) reset();
+        }
         void close() {closed=true;reset();}
     }
     private final AddonPlugin plugin;
@@ -80,35 +105,44 @@ final class TreasureSense implements Listener,AutoCloseable {
             Session fresh=new Session(player,user),old=sessions.put(player.getUniqueId(),fresh);if(old!=null) old.close();row=fresh;
         }
         if(closed) {clear(player);return;}
-        row.align(player.getWorld().getUID());
-        if(row.user.encoderState()!=ConnectionState.PLAY) {row.reset();row.begun=false;return;}
-        if(row.begun && tick-row.last<20 || !row.scanning.compareAndSet(false,true)) return;
-        row.begun=true;row.last=tick;scan(row);
+        World world=player.getWorld();
+        row.align(world.getUID());
+        if(row.user.encoderState()!=ConnectionState.PLAY) {row.reset();return;}
+        int bx=(int)Math.floor(player.getX()),by=(int)Math.floor(player.getY()),bz=(int)Math.floor(player.getZ());
+        int cx=bx>>4,cz=bz>>4;
+        boolean chunkChanged=!row.begun || cx!=row.lastChunkX || cz!=row.lastChunkZ;
+        if(!chunkChanged && tick-row.last<STATIONARY_RESCAN_TICKS) return;
+        if(!row.scanning.compareAndSet(false,true)) return;
+        row.begun=true;row.last=tick;row.lastChunkX=cx;row.lastChunkZ=cz;scan(row,world,bx,by,bz);
     }
-    private void scan(Session row) {
-        var location=row.player.getLocation();World world=location.getWorld();BlockPos center=new BlockPos(location.getBlockX(),location.getBlockY(),location.getBlockZ());
-        long version=row.version.incrementAndGet();Set<BlockPos> found=ConcurrentHashMap.newKeySet();List<int[]> chunks=new ArrayList<>();
-        for(int x=(center.x()-24)>>4;x<=(center.x()+24)>>4;x++) for(int z=(center.z()-24)>>4;z<=(center.z()+24)>>4;z++) if(world.isChunkLoaded(x,z)) chunks.add(new int[]{x,z});
-        if(chunks.isEmpty()) {row.display(Set.of());row.scanning.set(false);return;}
-        AtomicInteger remaining=new AtomicInteger(chunks.size());AtomicBoolean failed=new AtomicBoolean();
+    private void scan(Session row,World world,int bx,int by,int bz) {
+        BlockPos center=new BlockPos(bx,by,bz);
+        long version=row.version.incrementAndGet();
+        long[] keys=row.chunkKeys;int chunkCount=0;
+        for(int x=(bx-24)>>4;x<=(bx+24)>>4;x++) for(int z=(bz-24)>>4;z<=(bz+24)>>4;z++) if(world.isChunkLoaded(x,z)) keys[chunkCount++]=(((long)x)<<32)|(z&0xffffffffL);
+        if(chunkCount==0) {row.display(Set.of());row.scanning.set(false);return;}
+        Set<BlockPos> found=ConcurrentHashMap.newKeySet();
+        AtomicInteger remaining=new AtomicInteger(chunkCount);AtomicBoolean failed=new AtomicBoolean();
         Runnable finish=()->{
             if(remaining.decrementAndGet()!=0) return;
             try {row.player.getScheduler().run(plugin,task->{
                 try {
                     if(closed || row.closed || failed.get() || row.version.get()!=version || !effects.has(row.player.getUniqueId(),EFFECT) || row.player.getWorld()!=world) return;
-                    var at=row.player.getLocation();BlockPos current=new BlockPos(at.getBlockX(),at.getBlockY(),at.getBlockZ());found.removeIf(block->!TreasureAccess.within(current,block));row.display(found);
+                    BlockPos current=new BlockPos((int)Math.floor(row.player.getX()),(int)Math.floor(row.player.getY()),(int)Math.floor(row.player.getZ()));
+                    found.removeIf(block->!TreasureAccess.within(current,block));row.display(found);
                 } finally {row.scanning.set(false);}
             },()->row.scanning.set(false));}catch(org.bukkit.plugin.IllegalPluginAccessException disabled){row.scanning.set(false);}
         };
-        for(int[] chunk:chunks) {
+        for(int i=0;i<chunkCount;i++) {
+            int cx=(int)(keys[i]>>32),cz=(int)keys[i];
             Runnable work=()->{
                 try {
-                    if(!closed && !row.closed && row.version.get()==version && world.isChunkLoaded(chunk[0],chunk[1]) && Bukkit.isOwnedByCurrentRegion(world,chunk[0],chunk[1])) found.addAll(TreasureAccess.scan(world,chunk[0],chunk[1],center));
+                    if(!closed && !row.closed && row.version.get()==version && world.isChunkLoaded(cx,cz) && Bukkit.isOwnedByCurrentRegion(world,cx,cz)) found.addAll(TreasureAccess.scan(world,cx,cz,center));
                 } catch(RuntimeException error) {failed.set(true);if(reported.compareAndSet(false,true)) plugin.getLogger().log(java.util.logging.Level.WARNING,"Treasure scan failed; previous markers retained",error);}
                 finally {finish.run();}
             };
-            if(Bukkit.isOwnedByCurrentRegion(world,chunk[0],chunk[1])) work.run();
-            else try {Bukkit.getRegionScheduler().execute(plugin,world,chunk[0],chunk[1],work);}catch(org.bukkit.plugin.IllegalPluginAccessException disabled){failed.set(true);finish.run();}
+            if(Bukkit.isOwnedByCurrentRegion(world,cx,cz)) work.run();
+            else try {Bukkit.getRegionScheduler().execute(plugin,world,cx,cz,work);}catch(org.bukkit.plugin.IllegalPluginAccessException disabled){failed.set(true);finish.run();}
         }
     }
     void changed(LivingEntity actor) {if(!effects.has(actor.getUniqueId(),EFFECT)) clear(actor);}
