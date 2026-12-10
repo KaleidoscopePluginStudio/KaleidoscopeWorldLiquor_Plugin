@@ -24,7 +24,6 @@ import ict.minesunshineone.tavern.block.behavior.PressingTubEvents;
 import ict.minesunshineone.tavern.block.dispenser.PressingTubDispenser;
 import ict.minesunshineone.tavern.block.behavior.TapBehavior;
 import ict.minesunshineone.tavern.recipe.TapSources;
-import net.momirealms.craftengine.core.plugin.CraftEngine;
 import ict.minesunshineone.tavern.block.behavior.BarrelBehavior;
 import ict.minesunshineone.tavern.block.behavior.BarrelEvents;
 import net.momirealms.craftengine.core.block.behavior.BlockBehaviors;
@@ -206,7 +205,7 @@ public final class KaleidoscopeTavernPlugin extends AddonPlugin {
         net.momirealms.craftengine.core.entity.furniture.behavior.FurnitureBehaviors.register(Key.of("kaleidoscope_tavern:chalkboard"),(definition,section)->chalkboards.template(definition));
         net.momirealms.craftengine.core.loot.entry.LootEntryContainers.register(Key.of("kaleidoscope_tavern:chalkboard_group"),ict.minesunshineone.tavern.block.entity.Chalkboards.Drops::new);
         getServer().getPluginManager().registerEvents(chalkboards,this);
-        cabinetItems=new ict.minesunshineone.tavern.recipe.CabinetItems(this);CraftEngine.instance().packManager().registerConfigSectionParser(cabinetItems);
+        cabinetItems=new ict.minesunshineone.tavern.recipe.CabinetItems(this);registerManagedParser(cabinetItems);
         BlockBehaviors.register(Key.of("kaleidoscope_tavern:bar_cabinet"),(block,section)->new ict.minesunshineone.tavern.block.behavior.BarCabinetBehavior(block,this,section));
         BlockBehaviors.register(Key.of("kaleidoscope_tavern:cellar_cabinet"),(block,section)->new ict.minesunshineone.tavern.block.behavior.CellarCabinetBehavior(block,this,section));
         circularRackParticles=new ict.minesunshineone.tavern.block.entity.CircularRackParticles(this);getServer().getPluginManager().registerEvents(circularRackParticles,this);
@@ -232,7 +231,7 @@ public final class KaleidoscopeTavernPlugin extends AddonPlugin {
         stoolNative=new ict.minesunshineone.tavern.block.behavior.StoolNative();getServer().getPluginManager().registerEvents(stoolNative,this);
         brewAccelerator=new ict.minesunshineone.tavern.item.BrewAccelerator(this);
         freezerRecipes = new ict.minesunshineone.tavern.recipe.FreezerRecipes(this);
-        CraftEngine.instance().packManager().registerConfigSectionParser(freezerRecipes);
+        registerManagedParser(freezerRecipes);
         BlockBehaviors.register(Key.of("kaleidoscope_tavern:freezer"), (block, section) -> new ict.minesunshineone.tavern.block.behavior.FreezerBehavior(block,this));
         getServer().getPluginManager().registerEvents(new ict.minesunshineone.tavern.block.behavior.FreezerEvents(),this);
         freezerNative = new ict.minesunshineone.tavern.block.behavior.FreezerNative();
@@ -249,7 +248,7 @@ public final class KaleidoscopeTavernPlugin extends AddonPlugin {
         getServer().getPluginManager().registerEvents(paintingClientShapes, this);
         shapeUnload=new net.kaleidoscope.lib.block.NativeShapeUnload(()->{if(lightMining!=null)lightMining.suspend();},cabinetNative::close,stoolNative::close,freezerNative::close,grapeShapes::close,paintingShapes::close);
         grapeWorldgen = new ict.minesunshineone.tavern.worldgen.WildVineWorldgen(this);
-        CraftEngine.instance().packManager().registerConfigSectionParser(grapeWorldgen);
+        registerManagedParser(grapeWorldgen);
         getServer().getPluginManager().registerEvents(grapeWorldgen, this);
         grapeWorldgen.install();
         BlockBehaviors.register(Key.of("kaleidoscope_tavern:string_lights"), (block, section) -> new ict.minesunshineone.tavern.block.behavior.StringLightsBehavior(block));
@@ -276,9 +275,9 @@ public final class KaleidoscopeTavernPlugin extends AddonPlugin {
         pressingTubDispenser = new PressingTubDispenser(this);
         effects = new TavernEffects(this);
         beheading = new ict.minesunshineone.tavern.effect.Beheading(this,effects);
-        CraftEngine.instance().packManager().registerConfigSectionParser(beheading);
+        registerManagedParser(beheading);
         luckLoot = new ict.minesunshineone.tavern.loot.LuckLoot(this,effects);
-        CraftEngine.instance().packManager().registerConfigSectionParser(luckLoot);
+        registerManagedParser(luckLoot);
         luckLoot.install();
         effects.start();
         barrelRecipes = new BarrelRecipes(this);
@@ -286,11 +285,11 @@ public final class KaleidoscopeTavernPlugin extends AddonPlugin {
         cocktailIngredients = new CocktailIngredients(this);
         pressingRecipes = new PressingRecipes(this);
         tapSources = new TapSources(this);
-        CraftEngine.instance().packManager().registerConfigSectionParser(barrelRecipes);
-        CraftEngine.instance().packManager().registerConfigSectionParser(barrelFluids);
-        CraftEngine.instance().packManager().registerConfigSectionParser(cocktailIngredients);
-        CraftEngine.instance().packManager().registerConfigSectionParser(pressingRecipes);
-        CraftEngine.instance().packManager().registerConfigSectionParser(tapSources);
+        registerManagedParser(barrelRecipes);
+        registerManagedParser(barrelFluids);
+        registerManagedParser(cocktailIngredients);
+        registerManagedParser(pressingRecipes);
+        registerManagedParser(tapSources);
         drinkTooltips=new DrinkTooltips(this);
         shakerListener = new ShakerListener(this);
         drinkReturns = new ict.minesunshineone.tavern.item.DrinkReturns(this);
@@ -311,6 +310,9 @@ public final class KaleidoscopeTavernPlugin extends AddonPlugin {
              var freezer=freezerNative;var items=cabinetItems;var worn=wornLights;var chalk=chalkboards;var tips=drinkTooltips;var mining=lightMining;var incense=incenseParticles;var text=textBoards) {
             try{connectionUpdates.forEach(behavior->behavior.clearPending(false));}finally{connectionUpdates.clear();}
             // Every scope must close even when an earlier native reset fails.
-        } finally {super.onDisable();}
+        } finally {
+            ict.minesunshineone.tavern.compat.ItemLabels.clearTemplates();
+            super.onDisable();
+        }
     }
 }

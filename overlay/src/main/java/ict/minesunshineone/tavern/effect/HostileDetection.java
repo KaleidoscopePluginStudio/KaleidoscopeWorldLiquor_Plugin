@@ -18,9 +18,10 @@ import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/** Tracking events index enemies and loot carts; Netty reads immutable region snapshots only. */
+/** On-demand enemy/loot-cart tracking; Netty handlers and Folia tasks attach only for active effect holders. */
 final class HostileDetection implements Listener,AutoCloseable {
     static final String EFFECT="kaleidoscope_world_liquor:hostile_detection",HANDLER="kaleidoscope_tavern_hostile";
+    private static final int SEED_CHUNK_RADIUS = 3;
     record Point(UUID world,double x,double y,double z) {
         boolean sees(Point target) { if(target==null || !world.equals(target.world)) return false;double dx=x-target.x,dy=y-target.y,dz=z-target.z;return dx*dx+dy*dy+dz*dz<=1024; }
     }
@@ -34,6 +35,7 @@ final class HostileDetection implements Listener,AutoCloseable {
         final Map<Integer,Seen> seen=new ConcurrentHashMap<>();
         final GoldTeams teams=new GoldTeams();
         final AtomicBoolean hooking=new AtomicBoolean();
+        final AtomicBoolean seeded=new AtomicBoolean();
         final ChannelOutboundHandlerAdapter handler;
         volatile Point point;
         volatile Box treasure;
@@ -118,22 +120,14 @@ final class HostileDetection implements Listener,AutoCloseable {
     private volatile boolean closed;
     HostileDetection(AddonPlugin plugin,TavernEffects effects) { this.plugin=plugin;this.effects=effects;plugin.getServer().getPluginManager().registerEvents(this,plugin); }
     void start() {
-        for(var player:Bukkit.getOnlinePlayers()) player.getScheduler().run(plugin,task->attach(viewer(player)),null);
-        for(World world:Bukkit.getWorlds()) for(var chunk:world.getLoadedChunks()) {
-            int x=chunk.getX(),z=chunk.getZ();
-            Bukkit.getRegionScheduler().execute(plugin,world,x,z,()->{
-                if(closed || !world.isChunkLoaded(x,z)) return;
-                for(Entity entity:world.getChunkAt(x,z).getEntities()) if(Bukkit.isOwnedByCurrentRegion(entity) && eligible(entity))
-                    for(var player:entity.getTrackedBy()) track(player,entity);
-            });
-        }
+        // On-demand activation: attach Netty handlers and track entities only when a player activates the effect.
     }
     private Viewer viewer(org.bukkit.entity.Player player) {
         UUID id=player.getUniqueId();
         for(;;) {
-            Viewer old=viewers.get(id);if(old!=null && old.player==player) {if(closed) dispose(old);return old;}
+            Viewer old=viewers.get(id);if(old!=null && old.player==player && !old.disposed) {if(closed) dispose(old);return old;}
             Viewer next=new Viewer(player);
-            if(old==null?viewers.putIfAbsent(id,next)==null:viewers.replace(id,old,next)) { if(old!=null) dispose(old);if(closed) dispose(next);return next; }
+            if(old==null?viewers.putIfAbsent(id,next)==null:viewers.replace(id,old,next)) { if(old!=null && !old.disposed) dispose(old);if(closed) dispose(next);return next; }
         }
     }
     private boolean attach(Viewer viewer) {
@@ -153,33 +147,69 @@ final class HostileDetection implements Listener,AutoCloseable {
         return true;
     }
     private static boolean eligible(Entity entity) {return entity instanceof Mob && EntityFlagPackets.enemy(entity) || entity instanceof org.bukkit.entity.Minecart && TreasureAccess.cart(entity);}
-    private void track(org.bukkit.entity.Player player,Entity entity) {
-        if(closed || !eligible(entity)) return;
-        Viewer viewer=viewer(player);attach(viewer);
+    private void track(Viewer viewer,Entity entity) {
+        if(closed || viewer.disposed || viewers.get(viewer.id)!=viewer || !eligible(entity)) return;
+        attach(viewer);
         Target target=targets.computeIfAbsent(entity.getUniqueId(),id->new Target(entity));
-        Seen seen=target.viewers.compute(viewer.id,(id,old)->old!=null && old.viewer==viewer?old:new Seen(viewer,target));
-        Seen previous=viewer.seen.put(target.networkId,seen);
+        if(target.disposed) {
+            targets.remove(target.id,target);
+            target=targets.computeIfAbsent(entity.getUniqueId(),id->new Target(entity));
+            if(target.disposed) return;
+        }
+        Target activeTarget=target;
+        Seen seen=activeTarget.viewers.compute(viewer.id,(id,old)->old!=null && old.viewer==viewer?old:new Seen(viewer,activeTarget));
+        Seen previous=viewer.seen.put(activeTarget.networkId,seen);
         if(previous!=null && previous!=seen) previous.target.viewers.remove(viewer.id,previous);
-        if(closed || viewer.disposed || target.disposed) {untrack(seen);return;}
-        target.kick();
+        if(closed || viewer.disposed || viewers.get(viewer.id)!=viewer || activeTarget.disposed) {untrack(seen);return;}
+        activeTarget.kick();
+    }
+    private void seedNearby(Viewer viewer) {
+        if(closed || viewer.disposed || !plugin.isEnabled()) return;
+        Location at=viewer.player.getLocation();
+        World world=at.getWorld();
+        int centerX=at.getBlockX()>>4,centerZ=at.getBlockZ()>>4;
+        for(int cx=centerX-SEED_CHUNK_RADIUS;cx<=centerX+SEED_CHUNK_RADIUS;cx++) {
+            for(int cz=centerZ-SEED_CHUNK_RADIUS;cz<=centerZ+SEED_CHUNK_RADIUS;cz++) {
+                if(!world.isChunkLoaded(cx,cz)) continue;
+                int x=cx,z=cz;
+                Runnable scan=()->{
+                    if(closed || viewer.disposed || viewers.get(viewer.id)!=viewer || !world.isChunkLoaded(x,z)) return;
+                    for(Entity entity:world.getChunkAt(x,z).getEntities()) {
+                        if(Bukkit.isOwnedByCurrentRegion(entity) && eligible(entity) && entity.getTrackedBy().contains(viewer.player)) {
+                            track(viewer,entity);
+                        }
+                    }
+                };
+                if(Bukkit.isOwnedByCurrentRegion(world,x,z)) scan.run();
+                else {
+                    try { Bukkit.getRegionScheduler().execute(plugin,world,x,z,scan); }
+                    catch(org.bukkit.plugin.IllegalPluginAccessException ignored) { }
+                }
+            }
+        }
     }
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
     public void track(PlayerTrackEntityEvent event) {
-        Entity mob=event.getEntity();if(!eligible(mob)) return;
+        if(closed || viewers.isEmpty()) return;
         Viewer viewer=viewers.get(event.getPlayer().getUniqueId());
-        if(viewer!=null && viewer.player==event.getPlayer()) {Seen previous=viewer.seen.get(mob.getEntityId());if(previous!=null) untrack(previous);}
-        track(event.getPlayer(),mob);
+        if(viewer==null || viewer.disposed || viewer.player!=event.getPlayer()) return;
+        Entity mob=event.getEntity();if(!eligible(mob)) return;
+        Seen previous=viewer.seen.get(mob.getEntityId());if(previous!=null) untrack(previous);
+        track(viewer,mob);
     }
     @EventHandler(priority=EventPriority.MONITOR)
     public void untrack(PlayerUntrackEntityEvent event) {
+        if(viewers.isEmpty()) return;
         Viewer viewer=viewers.get(event.getPlayer().getUniqueId());if(viewer==null || viewer.player!=event.getPlayer()) return;
         Seen seen=viewer.seen.get(event.getEntity().getEntityId());if(seen!=null && seen.target.id.equals(event.getEntity().getUniqueId())) untrack(seen);
     }
-    @EventHandler(priority=EventPriority.MONITOR) public void join(PlayerJoinEvent event) {attach(viewer(event.getPlayer()));}
     @EventHandler(priority=EventPriority.MONITOR) public void removed(EntityRemoveFromWorldEvent event) {
+        if(targets.isEmpty()) return;
         Target target=targets.get(event.getEntity().getUniqueId());if(target!=null && target.entity==event.getEntity()) retire(target);
     }
-    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void teleport(PlayerTeleportEvent event) {deactivate(event.getPlayer());}
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void teleport(PlayerTeleportEvent event) {
+        if(!viewers.isEmpty()) deactivate(event.getPlayer());
+    }
     private void update(Target target) {
         if(closed || target.disposed) {retire(target);return;}
         if(!Bukkit.isOwnedByCurrentRegion(target.entity)) return;
@@ -190,7 +220,10 @@ final class HostileDetection implements Listener,AutoCloseable {
             if(seen.viewer.disposed || !tracked.contains(seen.viewer.player)) {untrack(seen);continue;}
             if(seen.wanted()!=seen.layer || seen.treasure()!=seen.gold) seen.refresh();
         }
-        if(!active(target) && target.task!=null) {target.task.cancel();target.task=null;}
+        if(!active(target)) {
+            if(target.task!=null) {target.task.cancel();target.task=null;}
+            if(target.viewers.isEmpty()) retire(target);
+        }
     }
     private static boolean active(Target target) {for(Seen seen:target.viewers.values()) if(!seen.viewer.disposed && seen.viewer.context!=null && (target.enemy && seen.viewer.point!=null || target.cart && seen.viewer.treasure!=null)) return true;return false;}
     void changed(LivingEntity entity) {
@@ -199,10 +232,17 @@ final class HostileDetection implements Listener,AutoCloseable {
     }
     void tick(LivingEntity entity) {
         if(closed || !(entity instanceof org.bukkit.entity.Player player) || !effects.has(player.getUniqueId(),EFFECT) && !effects.has(player.getUniqueId(),TreasureSense.EFFECT)) return;
-        Viewer viewer=viewer(player); if(viewer.point==null && viewer.treasure==null) activate(player);else {position(viewer,player);attach(viewer);}
+        Viewer viewer=viewers.get(player.getUniqueId());
+        if(viewer==null || viewer.disposed || viewer.player!=player || (viewer.point==null && viewer.treasure==null)) activate(player);
+        else {position(viewer,player);attach(viewer);}
     }
     private void activate(org.bukkit.entity.Player player) {
-        Viewer viewer=viewer(player);if(!attach(viewer)) return;position(viewer,player);
+        Player user=BukkitAdaptor.adapt(player);
+        if(user==null || user.isFakePlayer() || user.nettyChannel()==null) return;
+        Viewer viewer=viewer(player);
+        if(!attach(viewer)) return;
+        position(viewer,player);
+        if(viewer.seeded.compareAndSet(false,true)) seedNearby(viewer);
         for(Seen seen:viewer.seen.values()) seen.target.kick();
     }
     private static Point point(org.bukkit.entity.Player player) {var location=player.getLocation();return new Point(location.getWorld().getUID(),location.getX(),location.getY(),location.getZ());}
@@ -215,14 +255,17 @@ final class HostileDetection implements Listener,AutoCloseable {
     }
     private void deactivate(org.bukkit.entity.Player player) {
         Viewer viewer=viewers.get(player.getUniqueId());if(viewer==null || viewer.player!=player) return;
-        viewer.point=null;viewer.treasure=null;for(Seen seen:viewer.seen.values()) if(seen.layer || seen.gold) seen.refresh();
+        dispose(viewer);
     }
     void departed(LivingEntity entity) {Viewer viewer=viewers.get(entity.getUniqueId());if(viewer!=null && viewer.player==entity) dispose(viewer);}
     private void untrack(Seen seen) {
         seen.viewer.seen.remove(seen.target.networkId,seen);seen.target.viewers.remove(seen.viewer.id,seen);
-        if(seen.target.cart) execute(seen.viewer,()->{if(seen.viewer.context!=null && playing(seen.viewer)) {syncGold(seen,false,seen.viewer.context);seen.viewer.context.flush();}});
-        // Recheck on the entity owner; another region may add a viewer while the last one leaves.
-        if(seen.target.viewers.isEmpty()) seen.target.kick();
+        if(seen.target.cart && !seen.viewer.disposed) execute(seen.viewer,()->{if(seen.viewer.context!=null && playing(seen.viewer)) {syncGold(seen,false,seen.viewer.context);seen.viewer.context.flush();}});
+        // Recheck on the entity owner when a tick task is running; otherwise drop empty targets without kicking.
+        if(seen.target.viewers.isEmpty()) {
+            if(seen.target.task!=null) seen.target.kick();
+            else targets.remove(seen.target.id,seen.target);
+        }
     }
     private void retire(Target target) {
         target.disposed=true;targets.remove(target.id,target);if(target.task!=null) {target.task.cancel();target.task=null;}
