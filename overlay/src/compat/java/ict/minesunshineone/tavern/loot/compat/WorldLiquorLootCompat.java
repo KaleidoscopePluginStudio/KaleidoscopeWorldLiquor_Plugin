@@ -15,7 +15,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.momirealms.craftengine.core.util.VersionHelper;
 import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityProxy;
+import net.momirealms.craftengine.proxy.minecraft.world.entity.LivingEntityProxy;
 import org.bukkit.entity.LivingEntity;
 
 /**
@@ -88,7 +90,12 @@ public final class WorldLiquorLootCompat implements WorldLiquorLootBridge {
 
     @Override
     public Object lastHurtByPlayer(Object nativeEntity) {
-        return nativeEntity instanceof net.minecraft.world.entity.LivingEntity living ? living.getLastHurtByPlayer() : null;
+        if (!(nativeEntity instanceof net.minecraft.world.entity.LivingEntity)) {
+            return null;
+        }
+        return VersionHelper.isOrAbove1_21_5
+                ? LivingEntityProxy.INSTANCE.getLastHurtByPlayer(nativeEntity)
+                : LivingEntityProxy.INSTANCE.getLastHurtByPlayerField(nativeEntity);
     }
 
     @Override
