@@ -43,7 +43,9 @@ public final class BrewAccelerator implements Listener {
     public void cooldown(PlayerInteractEvent event) {
         Player player=event.getPlayer();ItemStack book=event.getItem();
         if(!plugin.isEnabled() || event.getHand()!=EquipmentSlot.HAND || event.getAction()!=Action.RIGHT_CLICK_BLOCK
-                || !Bukkit.isOwnedByCurrentRegion(player) || !matches(book) || BukkitAdaptor.adapt(player).isFakePlayer()) return;
+                || !Bukkit.isOwnedByCurrentRegion(player) || !matches(book)) return;
+        var actor=BukkitAdaptor.adapt(player);
+        if(actor==null || actor.isFakePlayer()) return;
         if(cooling(player,book)) {event.setUseInteractedBlock(Event.Result.DENY);event.setUseItemInHand(Event.Result.DENY);}
     }
     public boolean use(Player player,BarrelController barrel,Location clicked) {

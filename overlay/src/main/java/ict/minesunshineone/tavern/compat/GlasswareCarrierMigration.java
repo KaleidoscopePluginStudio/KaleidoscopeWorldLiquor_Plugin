@@ -1,6 +1,7 @@
 package ict.minesunshineone.tavern.compat;
 
 import ict.minesunshineone.tavern.block.WorldLiquorGlassware;
+import net.kaleidoscope.lib.util.AtomicFiles;
 import org.yaml.snakeyaml.nodes.MappingNode;
 import org.yaml.snakeyaml.nodes.ScalarNode;
 
@@ -96,7 +97,7 @@ public final class GlasswareCarrierMigration {
         try {
             Files.writeString(temp, content, StandardCharsets.UTF_8);
             if (!Arrays.equals(before, Files.readAllBytes(file))) throw new IOException("Glassware configuration changed during migration");
-            Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            AtomicFiles.moveReplace(temp, file);
         } finally { Files.deleteIfExists(temp); }
     }
 }

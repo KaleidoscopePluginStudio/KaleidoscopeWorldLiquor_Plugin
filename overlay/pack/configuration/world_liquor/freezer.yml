@@ -25,23 +25,41 @@ items:
       lore:
         - <dark_gray><italic><lang:item.kaleidoscope_twilight.liangshan_ice_cone.tooltip>
       components:
-        minecraft:food:
-          nutrition: 5
-          saturation: 4.0
-          can_always_eat: true
-        minecraft:consumable:
-          consume_seconds: 1.6
-          animation: eat
-          on_consume_effects:
-            - type: minecraft:apply_effects
-              effects:
-                - id: minecraft:fire_resistance
+        $$>=1.21.2:
+          minecraft:food:
+            nutrition: 5
+            saturation: 4.0
+            can_always_eat: true
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: eat
+            on_consume_effects:
+              - type: minecraft:apply_effects
+                effects:
+                  - id: minecraft:fire_resistance
+                    duration: 9600
+                    amplifier: 0
+                  - id: minecraft:speed
+                    duration: 9600
+                    amplifier: 0
+                probability: 1.0
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 5
+            saturation: 4.0
+            can_always_eat: true
+            eat_seconds: 1.6
+            effects:
+              - effect:
+                  id: minecraft:fire_resistance
                   duration: 9600
                   amplifier: 0
-                - id: minecraft:speed
+                probability: 1.0
+              - effect:
+                  id: minecraft:speed
                   duration: 9600
                   amplifier: 0
-              probability: 1.0
+                probability: 1.0
         minecraft:max_stack_size: 64
     events:
       - on: consume
@@ -57,23 +75,41 @@ items:
       lore:
         - <dark_gray><italic><lang:item.kaleidoscope_twilight.kita_stuffed_crisp.tooltip>
       components:
-        minecraft:food:
-          nutrition: 5
-          saturation: 4.0
-          can_always_eat: true
-        minecraft:consumable:
-          consume_seconds: 1.6
-          animation: eat
-          on_consume_effects:
-            - type: minecraft:apply_effects
-              effects:
-                - id: minecraft:luck
+        $$>=1.21.2:
+          minecraft:food:
+            nutrition: 5
+            saturation: 4.0
+            can_always_eat: true
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: eat
+            on_consume_effects:
+              - type: minecraft:apply_effects
+                effects:
+                  - id: minecraft:luck
+                    duration: 9600
+                    amplifier: 0
+                  - id: minecraft:saturation
+                    duration: 9600
+                    amplifier: 0
+                probability: 1.0
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 5
+            saturation: 4.0
+            can_always_eat: true
+            eat_seconds: 1.6
+            effects:
+              - effect:
+                  id: minecraft:luck
                   duration: 9600
                   amplifier: 0
-                - id: minecraft:saturation
+                probability: 1.0
+              - effect:
+                  id: minecraft:saturation
                   duration: 9600
                   amplifier: 0
-              probability: 1.0
+                probability: 1.0
         minecraft:max_stack_size: 64
     events:
       - on: consume
@@ -89,27 +125,49 @@ items:
       lore:
         - <dark_gray><italic><lang:item.kaleidoscope_twilight.pochi_pudding.tooltip>
       components:
-        minecraft:food:
-          nutrition: 5
-          saturation: 4.0
-          can_always_eat: true
-        minecraft:consumable:
-          consume_seconds: 1.6
-          animation: eat
-          on_consume_effects:
-            - type: minecraft:apply_effects
-              effects:
-                - id: minecraft:regeneration
+        $$>=1.21.2:
+          minecraft:food:
+            nutrition: 5
+            saturation: 4.0
+            can_always_eat: true
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: eat
+            on_consume_effects:
+              - type: minecraft:apply_effects
+                effects:
+                  - id: minecraft:regeneration
+                    duration: 9600
+                    amplifier: 0
+                  - id: minecraft:luck
+                    duration: 9600
+                    amplifier: 0
+                probability: 1.0
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 5
+            saturation: 4.0
+            can_always_eat: true
+            eat_seconds: 1.6
+            using_converts_to:
+              id: minecraft:bowl
+              count: 1
+            effects:
+              - effect:
+                  id: minecraft:regeneration
                   duration: 9600
                   amplifier: 0
-                - id: minecraft:luck
+                probability: 1.0
+              - effect:
+                  id: minecraft:luck
                   duration: 9600
                   amplifier: 0
-              probability: 1.0
+                probability: 1.0
         minecraft:max_stack_size: 64
-      use_remainder:
-        id: minecraft:bowl
-        count: 1
+      $$>=1.21.2:
+        use_remainder:
+          id: minecraft:bowl
+          count: 1
     events:
       - on: consume
         functions:
@@ -124,20 +182,33 @@ items:
       lore:
         - <dark_gray><italic><lang:item.kaleidoscope_twilight.magic_crispy_corner.tooltip>
       components:
-        minecraft:food:
-          nutrition: 5
-          saturation: 4.0
-          can_always_eat: true
-        minecraft:consumable:
-          consume_seconds: 1.6
-          animation: eat
-          on_consume_effects:
-            - type: minecraft:apply_effects
-              effects:
-                - id: minecraft:haste
+        $$>=1.21.2:
+          minecraft:food:
+            nutrition: 5
+            saturation: 4.0
+            can_always_eat: true
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: eat
+            on_consume_effects:
+              - type: minecraft:apply_effects
+                effects:
+                  - id: minecraft:haste
+                    duration: 9600
+                    amplifier: 0
+                probability: 1.0
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 5
+            saturation: 4.0
+            can_always_eat: true
+            eat_seconds: 1.6
+            effects:
+              - effect:
+                  id: minecraft:haste
                   duration: 9600
                   amplifier: 0
-              probability: 1.0
+                probability: 1.0
         minecraft:max_stack_size: 64
     events:
       - on: consume

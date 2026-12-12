@@ -4,14 +4,22 @@ items:
     data:
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.around_the_world>
       components:
-        minecraft:consumable:
-          consume_seconds: 1.6
-          animation: drink
-          sound: minecraft:entity.generic.drink
-          has_consume_particles: false
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            sound: minecraft:entity.generic.drink
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
         minecraft:max_stack_size: 16
-      use_remainder:
-        id: kaleidoscope_tavern:empty_glassware
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_glassware
     model: kaleidoscope_world_liquor:item/around_the_world
     behavior:
       type: kaleidoscope_tavern:drink
@@ -39,14 +47,22 @@ items:
     data:
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.gin_tonic>
       components:
-        minecraft:consumable:
-          consume_seconds: 1.6
-          animation: drink
-          sound: minecraft:entity.generic.drink
-          has_consume_particles: false
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            sound: minecraft:entity.generic.drink
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
         minecraft:max_stack_size: 16
-      use_remainder:
-        id: kaleidoscope_tavern:empty_glassware
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_glassware
     model: kaleidoscope_world_liquor:item/gin_tonic
     behavior:
       type: kaleidoscope_tavern:drink
@@ -74,14 +90,22 @@ items:
     data:
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.jerk>
       components:
-        minecraft:consumable:
-          consume_seconds: 1.6
-          animation: drink
-          sound: minecraft:entity.generic.drink
-          has_consume_particles: false
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            sound: minecraft:entity.generic.drink
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
         minecraft:max_stack_size: 16
-      use_remainder:
-        id: kaleidoscope_tavern:empty_glassware
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_glassware
     model: kaleidoscope_world_liquor:item/jerk
     behavior:
       type: kaleidoscope_tavern:drink
@@ -109,14 +133,22 @@ items:
     data:
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.long_island_iced_tea>
       components:
-        minecraft:consumable:
-          consume_seconds: 1.6
-          animation: drink
-          sound: minecraft:entity.generic.drink
-          has_consume_particles: false
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            sound: minecraft:entity.generic.drink
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
         minecraft:max_stack_size: 16
-      use_remainder:
-        id: kaleidoscope_tavern:empty_glassware
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_glassware
     model: kaleidoscope_world_liquor:item/long_island_iced_tea
     behavior:
       type: kaleidoscope_tavern:drink
@@ -144,14 +176,22 @@ items:
     data:
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.pine_colada>
       components:
-        minecraft:consumable:
-          consume_seconds: 1.6
-          animation: drink
-          sound: minecraft:entity.generic.drink
-          has_consume_particles: false
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            sound: minecraft:entity.generic.drink
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
         minecraft:max_stack_size: 16
-      use_remainder:
-        id: kaleidoscope_tavern:empty_glassware
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_glassware
     model: kaleidoscope_world_liquor:item/pine_colada
     behavior:
       type: kaleidoscope_tavern:drink
@@ -179,14 +219,22 @@ items:
     data:
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.shrimp_cocktail>
       components:
-        minecraft:consumable:
-          consume_seconds: 1.6
-          animation: drink
-          sound: minecraft:entity.generic.drink
-          has_consume_particles: false
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 1.6
+            animation: drink
+            sound: minecraft:entity.generic.drink
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0.0
+            can_always_eat: true
+            eat_seconds: 1.6
         minecraft:max_stack_size: 16
-      use_remainder:
-        id: kaleidoscope_tavern:empty_glassware
+      $$>=1.21.2:
+        use_remainder:
+          id: kaleidoscope_tavern:empty_glassware
     model: kaleidoscope_world_liquor:item/shrimp_cocktail
     behavior:
       type: kaleidoscope_tavern:drink

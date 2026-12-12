@@ -1,5 +1,6 @@
 package ict.minesunshineone.tavern.compat;
 
+import net.kaleidoscope.lib.util.AtomicFiles;
 import org.yaml.snakeyaml.DumperOptions;
 import org.yaml.snakeyaml.nodes.*;
 import java.io.*;
@@ -27,6 +28,32 @@ public final class FallbackProviders {
         if(!parked.startsWith(root.resolve("inactive-fallback-assets")))throw new IOException("Invalid fallback asset path");
         if(!Files.isRegularFile(parked))return false;
         inside(root.toRealPath(),parked);return true;
+    }
+
+    /** Remove freshly extracted default assets when a parked copy already exists, preserving operator files. */
+    public static void reconcileParkedAssets(Path pack,InputStream bundle)throws IOException {
+        if(bundle==null||!Files.isDirectory(pack))return;
+        Path root=pack.toRealPath();
+        Path parkedRoot=root.resolve("inactive-fallback-assets");
+        if(!Files.isDirectory(parkedRoot))return;
+        try(var zip=new java.util.zip.ZipInputStream(bundle)){
+            java.util.zip.ZipEntry entry;
+            while((entry=zip.getNextEntry())!=null){
+                if(entry.isDirectory())continue;
+                String name=entry.getName();
+                if(!name.startsWith("resourcepack/assets/smc/")&&!name.startsWith("resourcepack/assets/kaleidoscope_twilight/"))continue;
+                Path relative=Path.of(name.substring("resourcepack/".length()));
+                Path parked=parkedRoot.resolve(relative).normalize();
+                Path live=root.resolve(name).normalize();
+                if(!parked.startsWith(parkedRoot)||!live.startsWith(root))throw new IOException("Invalid fallback asset path");
+                if(!Files.isRegularFile(parked)||!Files.isRegularFile(live))continue;
+                inside(root,parked);inside(root,live);
+                byte[] bundled=zip.readNBytes(8_388_609);
+                if(bundled.length<=8_388_608&&Arrays.equals(Files.readAllBytes(live),bundled)){
+                    Files.delete(live);
+                }
+            }
+        }
     }
 
     public static int apply(Path pack)throws IOException {
@@ -202,7 +229,7 @@ public final class FallbackProviders {
         try {
             Files.writeString(temporary,update.after,StandardCharsets.UTF_8);
             if(!Arrays.equals(Files.readAllBytes(file),update.before))throw new IOException("Fallback configuration changed during selection");
-            Files.move(temporary,file,StandardCopyOption.REPLACE_EXISTING,StandardCopyOption.ATOMIC_MOVE);
+            AtomicFiles.moveReplace(temporary,file);
         } finally {Files.deleteIfExists(temporary);}
     }
 }
