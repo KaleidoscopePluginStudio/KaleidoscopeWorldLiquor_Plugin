@@ -3,6 +3,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>冰柜
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_world_liquor:item/freezer
     behavior:
       type: block_item
@@ -823,7 +825,7 @@ kaleidoscope_tavern:freezer_recipes:
       - minecraft:snowball
     result: kaleidoscope_twilight:kita_stuffed_crisp
     count: 1
-    ticks: 1800
+    ticks: 1200
     texture: kaleidoscope_world_liquor:block/snow
     carriers: []
   kaleidoscope_world_liquor:liangshan_ice_cone:
@@ -833,7 +835,7 @@ kaleidoscope_tavern:freezer_recipes:
       - minecraft:blue_dye
     result: kaleidoscope_twilight:liangshan_ice_cone
     count: 1
-    ticks: 1800
+    ticks: 1200
     texture: kaleidoscope_world_liquor:block/snow
     carriers: []
   kaleidoscope_world_liquor:pochi_pudding:
@@ -843,16 +845,16 @@ kaleidoscope_tavern:freezer_recipes:
       - minecraft:slime_ball
     result: kaleidoscope_twilight:pochi_pudding
     count: 1
-    ticks: 1800
+    ticks: 1200
     texture: kaleidoscope_world_liquor:block/snow
     carriers:
       - minecraft:bowl
-  kaleidoscope_world_liquor:magma_block:
+  kaleidoscope_world_liquor:obsidian:
     fluid: minecraft:lava
     amount: 1000
     ingredients: []
-    result: minecraft:magma_block
-    count: 3
+    result: minecraft:obsidian
+    count: 1
     ticks: 1800
-    texture: kaleidoscope_world_liquor:block/magma
+    texture: minecraft:block/obsidian
     carriers: []

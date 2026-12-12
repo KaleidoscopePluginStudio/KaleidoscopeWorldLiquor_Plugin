@@ -3,6 +3,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.around_the_world>
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -46,6 +48,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.gin_tonic>
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -89,6 +93,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.jerk>
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -132,6 +138,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.long_island_iced_tea>
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -175,6 +183,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.pine_colada>
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -218,6 +228,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.shrimp_cocktail>
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
       components:
         $$>=1.21.2:
           minecraft:consumable:

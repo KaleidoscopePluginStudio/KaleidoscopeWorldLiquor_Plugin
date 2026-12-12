@@ -152,6 +152,15 @@ kaleidoscope_tavern:recipes:
     result: kaleidoscope_tavern:godfather
     count: 1
     ticks: 100
+  kaleidoscope_world_liquor:shaker/grasshopper1:
+    station: shaker
+    ingredients:
+      - '#kaleidoscope_tavern:cocktail_ingredient_green'
+      - '#kaleidoscope_tavern:cocktail_ingredient_yellow'
+      - '#kaleidoscope_tavern:cocktail_ingredient_aqua'
+    result: kaleidoscope_tavern:grasshopper
+    count: 1
+    ticks: 100
   kaleidoscope_world_liquor:shaker/screwdriver1:
     station: shaker
     ingredients:
@@ -166,8 +175,17 @@ kaleidoscope_tavern:recipes:
     ingredients:
       - '#kaleidoscope_tavern:cocktail_ingredient_dark_blue'
       - '#kaleidoscope_tavern:cocktail_ingredient_aqua'
-      - '#kaleidoscope_tavern:cocktail_ingredient_red'
+      - '#kaleidoscope_tavern:cocktail_ingredient_light_purple'
     result: kaleidoscope_tavern:sculk_special
+    count: 1
+    ticks: 100
+  kaleidoscope_world_liquor:shaker/white_lady1:
+    station: shaker
+    ingredients:
+      - '#kaleidoscope_tavern:cocktail_ingredient_white'
+      - '#kaleidoscope_tavern:cocktail_ingredient_aqua'
+      - '#kaleidoscope_tavern:cocktail_ingredient_yellow'
+    result: kaleidoscope_tavern:white_lady
     count: 1
     ticks: 100
   kaleidoscope_world_liquor:shaker/around_the_world:
@@ -212,6 +230,15 @@ kaleidoscope_tavern:recipes:
       - kaleidoscope_world_liquor:cola
       - '#kaleidoscope_tavern:cocktail_ingredient_dark_red'
       - '#kaleidoscope_tavern:cocktail_ingredient_green'
+    result: kaleidoscope_world_liquor:long_island_iced_tea
+    count: 1
+    ticks: 100
+  kaleidoscope_world_liquor:shaker/long_island_iced_tea1:
+    station: shaker
+    ingredients:
+      - kaleidoscope_world_liquor:cola
+      - '#kaleidoscope_tavern:cocktail_ingredient_red'
+      - '#kaleidoscope_tavern:cocktail_ingredient_white'
     result: kaleidoscope_world_liquor:long_island_iced_tea
     count: 1
     ticks: 100

@@ -5,6 +5,9 @@ import ict.minesunshineone.tavern.block.entity.StoolController;
 import ict.minesunshineone.tavern.item.StoolSeats;
 import net.momirealms.craftengine.bukkit.block.behavior.WaterloggedBlockBehavior;
 import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
+import net.momirealms.craftengine.bukkit.util.BlockStateUtils;
+import net.momirealms.craftengine.proxy.minecraft.world.level.LevelAccessorProxy;
+import net.momirealms.craftengine.proxy.minecraft.world.level.material.FluidsProxy;
 import net.momirealms.craftengine.core.block.*;
 import net.momirealms.craftengine.core.block.behavior.EntityBlock;
 import net.momirealms.craftengine.core.block.entity.*;
@@ -57,6 +60,16 @@ public class StoolBehavior extends WaterloggedBlockBehavior implements EntityBlo
         // states registered for old saves, but do not create a new wet fixed chair.
         var next=fixedWorldLiquorChair?state.with(state.<String>getProperty("waterlogged"),"false"):super.updateStateForPlacement(context,state);
         return next.with(next.<Direction>getProperty("facing"),context.getHorizontalDirection().opposite());
+    }
+    @Override public Object updateShape(Object block, Object[] args) {
+        if (!fixedWorldLiquorChair) return super.updateShape(block, args);
+        // These chairs use a legacy string flag, not CE's Boolean waterloggedProperty.
+        // Existing wet saves still need a fluid tick when an adjacent block changes.
+        var state = BlockStateUtils.getOptionalCustomBlockState(args[0]).orElse(null);
+        if (state != null && "true".equals(state.get(state.<String>getProperty("waterlogged")))) {
+            LevelAccessorProxy.INSTANCE.scheduleTick$1(args[updateShape$level], args[updateShape$blockPos], FluidsProxy.WATER, 5);
+        }
+        return args[0];
     }
     @Override public boolean canPlaceLiquid(Object block,Object[] args) {
         return !fixedWorldLiquorChair&&super.canPlaceLiquid(block,args);

@@ -3,6 +3,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.sandwich_board>
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/allium_sandwich_board
     behavior:
       type: kaleidoscope_tavern:sandwich_board
@@ -36,6 +38,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.sandwich_board>
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/azure_bluet_sandwich_board
     behavior:
       type: kaleidoscope_tavern:sandwich_board
@@ -69,6 +73,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>酒柜
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/bar_cabinet
     behavior:
       type: block_item
@@ -77,6 +83,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>吧台
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/bar_counter
     behavior:
       type: block_item
@@ -85,6 +93,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.sandwich_board>
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/base_sandwich_board
     behavior:
       type: kaleidoscope_tavern:sandwich_board
@@ -118,6 +128,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>铃铛垂灯
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/bell_pendant_lamp
     behavior:
       type: block_item
@@ -126,6 +138,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>黑色高脚凳
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/black_bar_stool
     behavior:
       type: block_item
@@ -134,6 +148,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>黑色沙发
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/black_sofa
     behavior:
       type: block_item
@@ -142,6 +158,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>蓝色高脚凳
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/blue_bar_stool
     behavior:
       type: block_item
@@ -150,6 +168,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>蓝色垂灯
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/blue_pendant_lamp
     behavior:
       type: block_item
@@ -158,6 +178,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>蓝色沙发
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/blue_sofa
     behavior:
       type: block_item
@@ -166,6 +188,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>棕色高脚凳
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/brown_bar_stool
     behavior:
       type: block_item
@@ -174,6 +198,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>棕色沙发
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/brown_sofa
     behavior:
       type: block_item
@@ -182,6 +208,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>蝴蝶香薰
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/butterfly_incense
     behavior:
       type: block_item
@@ -190,6 +218,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>荆芥香薰
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/catnip_incense
     behavior:
       type: block_item
@@ -198,6 +228,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>窖藏酒柜
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/cellar_cabinet
     behavior:
       type: block_item
@@ -206,6 +238,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>黑板
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/chalkboard
     behavior:
       type: furniture_item
@@ -324,6 +358,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>圆周酒架
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/circular_rack
     behavior:
       type: block_item
@@ -332,6 +368,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.sandwich_board>
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/cornflower_sandwich_board
     behavior:
       type: kaleidoscope_tavern:sandwich_board
@@ -368,6 +406,7 @@ items:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.painting>
       lore:
         - <!i><gray><lang:tooltip.kaleidoscope_tavern.cr019_painting>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
       type: furniture_item
       rules:
@@ -399,7 +438,7 @@ items:
                   - 0
                   - 0
                   - 1
-                translation: 0,0.5,0
+                position: 0,0.5,0
             hitboxes:
               - type: interaction
                 position: 0,0,0
@@ -420,7 +459,7 @@ items:
                   - 0
                   - 0
                   - 0.707106781
-                translation: 0,0,-0.5
+                position: 0,0,0.5
             hitboxes:
               - type: interaction
                 position: 0,-0.4375,0.4375
@@ -441,7 +480,7 @@ items:
                   - 0
                   - 0
                   - 0
-                translation: 0,-0.5,0
+                position: 0,-0.5,0
             hitboxes:
               - type: interaction
                 position: 0,-0.0625,0
@@ -462,6 +501,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>青色高脚凳
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/cyan_bar_stool
     behavior:
       type: block_item
@@ -470,6 +511,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>青色沙发
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/cyan_sofa
     behavior:
       type: block_item
@@ -481,6 +524,7 @@ items:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.painting>
       lore:
         - <!i><gray><lang:tooltip.kaleidoscope_tavern.david_painting>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
       type: furniture_item
       rules:
@@ -512,7 +556,7 @@ items:
                   - 0
                   - 0
                   - 1
-                translation: 0,0.5,0
+                position: 0,0.5,0
             hitboxes:
               - type: interaction
                 position: 0,0,0
@@ -533,7 +577,7 @@ items:
                   - 0
                   - 0
                   - 0.707106781
-                translation: 0,0,-0.5
+                position: 0,0,0.5
             hitboxes:
               - type: interaction
                 position: 0,-0.4375,0.4375
@@ -554,7 +598,7 @@ items:
                   - 0
                   - 0
                   - 0
-                translation: 0,-0.5,0
+                position: 0,-0.5,0
             hitboxes:
               - type: interaction
                 position: 0,-0.0625,0
@@ -578,6 +622,7 @@ items:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.painting>
       lore:
         - <!i><gray><lang:tooltip.kaleidoscope_tavern.father_painting>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
       type: furniture_item
       rules:
@@ -609,7 +654,7 @@ items:
                   - 0
                   - 0
                   - 1
-                translation: 0,0.5,0
+                position: 0,0.5,0
             hitboxes:
               - type: interaction
                 position: 0,0,0
@@ -630,7 +675,7 @@ items:
                   - 0
                   - 0
                   - 0.707106781
-                translation: 0,0,-0.5
+                position: 0,0,0.5
             hitboxes:
               - type: interaction
                 position: 0,-0.4375,0.4375
@@ -651,7 +696,7 @@ items:
                   - 0
                   - 0
                   - 0
-                translation: 0,-0.5,0
+                position: 0,-0.5,0
             hitboxes:
               - type: interaction
                 position: 0,-0.0625,0
@@ -672,6 +717,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>萤火虫香薰
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/firefly_incense
     behavior:
       type: block_item
@@ -680,6 +727,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>银杏香薰
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/ginkgo_incense
     behavior:
       type: block_item
@@ -691,6 +740,7 @@ items:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.painting>
       lore:
         - <!i><gray><lang:tooltip.kaleidoscope_tavern.girl_with_pearl_earring_painting>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
       type: furniture_item
       rules:
@@ -722,7 +772,7 @@ items:
                   - 0
                   - 0
                   - 1
-                translation: 0,0.5,0
+                position: 0,0.5,0
             hitboxes:
               - type: interaction
                 position: 0,0,0
@@ -743,7 +793,7 @@ items:
                   - 0
                   - 0
                   - 0.707106781
-                translation: 0,0,-0.5
+                position: 0,0,0.5
             hitboxes:
               - type: interaction
                 position: 0,-0.4375,0.4375
@@ -764,7 +814,7 @@ items:
                   - 0
                   - 0
                   - 0
-                translation: 0,-0.5,0
+                position: 0,-0.5,0
             hitboxes:
               - type: interaction
                 position: 0,-0.0625,0
@@ -785,6 +835,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>酒柜（玻璃窗）
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/glass_bar_cabinet
     behavior:
       type: block_item
@@ -793,6 +845,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>酒杯架
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/glassware_holder
     behavior:
       type: block_item
@@ -801,6 +855,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.sandwich_board>
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/grass_sandwich_board
     behavior:
       type: kaleidoscope_tavern:sandwich_board
@@ -834,6 +890,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>灰色高脚凳
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/gray_bar_stool
     behavior:
       type: block_item
@@ -842,6 +900,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>灰色沙发
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/gray_sofa
     behavior:
       type: block_item
@@ -853,6 +913,7 @@ items:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.painting>
       lore:
         - <!i><gray><lang:tooltip.kaleidoscope_tavern.great_wave_painting>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
       type: furniture_item
       rules:
@@ -884,7 +945,7 @@ items:
                   - 0
                   - 0
                   - 1
-                translation: 0,0.5,0
+                position: 0,0.5,0
             hitboxes:
               - type: interaction
                 position: 0,0,0
@@ -905,7 +966,7 @@ items:
                   - 0
                   - 0
                   - 0.707106781
-                translation: 0,0,-0.5
+                position: 0,0,0.5
             hitboxes:
               - type: interaction
                 position: 0,-0.4375,0.4375
@@ -926,7 +987,7 @@ items:
                   - 0
                   - 0
                   - 0
-                translation: 0,-0.5,0
+                position: 0,-0.5,0
             hitboxes:
               - type: interaction
                 position: 0,-0.0625,0
@@ -947,6 +1008,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>绿色高脚凳
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/green_bar_stool
     behavior:
       type: block_item
@@ -955,6 +1018,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>绿色沙发
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/green_sofa
     behavior:
       type: block_item
@@ -963,6 +1028,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>单体酒架
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/holder
     behavior:
       type: block_item
@@ -971,6 +1038,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>淡蓝色高脚凳
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/light_blue_bar_stool
     behavior:
       type: block_item
@@ -979,6 +1048,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>淡蓝色沙发
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/light_blue_sofa
     behavior:
       type: block_item
@@ -987,6 +1058,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>淡灰色高脚凳
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/light_gray_bar_stool
     behavior:
       type: block_item
@@ -995,6 +1068,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>淡灰色沙发
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/light_gray_sofa
     behavior:
       type: block_item
@@ -1003,6 +1078,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>黄绿色高脚凳
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/lime_bar_stool
     behavior:
       type: block_item
@@ -1011,6 +1088,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>黄绿色沙发
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/lime_sofa
     behavior:
       type: block_item
@@ -1019,6 +1098,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>品红色高脚凳
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/magenta_bar_stool
     behavior:
       type: block_item
@@ -1027,6 +1108,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>品红色沙发
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/magenta_sofa
     behavior:
       type: block_item
@@ -1038,6 +1121,7 @@ items:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.painting>
       lore:
         - <!i><gray><lang:tooltip.kaleidoscope_tavern.master_marisa_painting>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
       type: furniture_item
       rules:
@@ -1069,7 +1153,7 @@ items:
                   - 0
                   - 0
                   - 1
-                translation: 0,0.5,0
+                position: 0,0.5,0
             hitboxes:
               - type: interaction
                 position: 0,0,0
@@ -1090,7 +1174,7 @@ items:
                   - 0
                   - 0
                   - 0.707106781
-                translation: 0,0,-0.5
+                position: 0,0,0.5
             hitboxes:
               - type: interaction
                 position: 0,-0.4375,0.4375
@@ -1111,7 +1195,7 @@ items:
                   - 0
                   - 0
                   - 0
-                translation: 0,-0.5,0
+                position: 0,-0.5,0
             hitboxes:
               - type: interaction
                 position: 0,-0.0625,0
@@ -1135,6 +1219,7 @@ items:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.painting>
       lore:
         - <!i><gray><lang:tooltip.kaleidoscope_tavern.mona_lisa_painting>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
       type: furniture_item
       rules:
@@ -1166,7 +1251,7 @@ items:
                   - 0
                   - 0
                   - 1
-                translation: 0,0.5,0
+                position: 0,0.5,0
             hitboxes:
               - type: interaction
                 position: 0,0,0
@@ -1187,7 +1272,7 @@ items:
                   - 0
                   - 0
                   - 0.707106781
-                translation: 0,0,-0.5
+                position: 0,0,0.5
             hitboxes:
               - type: interaction
                 position: 0,-0.4375,0.4375
@@ -1208,7 +1293,7 @@ items:
                   - 0
                   - 0
                   - 0
-                translation: 0,-0.5,0
+                position: 0,-0.5,0
             hitboxes:
               - type: interaction
                 position: 0,-0.0625,0
@@ -1232,6 +1317,7 @@ items:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.painting>
       lore:
         - <!i><gray><lang:tooltip.kaleidoscope_tavern.mondrian_painting>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
       type: furniture_item
       rules:
@@ -1263,7 +1349,7 @@ items:
                   - 0
                   - 0
                   - 1
-                translation: 0,0.5,0
+                position: 0,0.5,0
             hitboxes:
               - type: interaction
                 position: 0,0,0
@@ -1284,7 +1370,7 @@ items:
                   - 0
                   - 0
                   - 0.707106781
-                translation: 0,0,-0.5
+                position: 0,0,0.5
             hitboxes:
               - type: interaction
                 position: 0,-0.4375,0.4375
@@ -1305,7 +1391,7 @@ items:
                   - 0
                   - 0
                   - 0
-                translation: 0,-0.5,0
+                position: 0,-0.5,0
             hitboxes:
               - type: interaction
                 position: 0,-0.0625,0
@@ -1326,6 +1412,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>橙色高脚凳
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/orange_bar_stool
     behavior:
       type: block_item
@@ -1334,6 +1422,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>橙色沙发
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/orange_sofa
     behavior:
       type: block_item
@@ -1342,6 +1432,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.sandwich_board>
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/orchid_sandwich_board
     behavior:
       type: kaleidoscope_tavern:sandwich_board
@@ -1375,6 +1467,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.sandwich_board>
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/peony_sandwich_board
     behavior:
       type: kaleidoscope_tavern:sandwich_board
@@ -1408,6 +1502,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>松木香薰
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/pine_incense
     behavior:
       type: block_item
@@ -1416,6 +1512,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>粉红色高脚凳
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/pink_bar_stool
     behavior:
       type: block_item
@@ -1424,6 +1522,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.sandwich_board>
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/pink_petals_sandwich_board
     behavior:
       type: kaleidoscope_tavern:sandwich_board
@@ -1457,6 +1557,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>粉红色沙发
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/pink_sofa
     behavior:
       type: block_item
@@ -1465,6 +1567,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.sandwich_board>
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/pitcher_plant_sandwich_board
     behavior:
       type: kaleidoscope_tavern:sandwich_board
@@ -1498,6 +1602,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.sandwich_board>
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/poppy_sandwich_board
     behavior:
       type: kaleidoscope_tavern:sandwich_board
@@ -1531,6 +1637,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>紫色高脚凳
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/purple_bar_stool
     behavior:
       type: block_item
@@ -1539,6 +1647,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>紫色沙发
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/purple_sofa
     behavior:
       type: block_item
@@ -1547,6 +1657,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>红色高脚凳
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/red_bar_stool
     behavior:
       type: block_item
@@ -1555,6 +1667,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>红色沙发
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/red_sofa
     behavior:
       type: block_item
@@ -1563,6 +1677,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>樱花香薰
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/sakura_incense
     behavior:
       type: block_item
@@ -1571,6 +1687,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>雪香薰
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/snow_incense
     behavior:
       type: block_item
@@ -1582,6 +1700,7 @@ items:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.painting>
       lore:
         - <!i><gray><lang:tooltip.kaleidoscope_tavern.son_of_man_painting>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
       type: furniture_item
       rules:
@@ -1613,7 +1732,7 @@ items:
                   - 0
                   - 0
                   - 1
-                translation: 0,0.5,0
+                position: 0,0.5,0
             hitboxes:
               - type: interaction
                 position: 0,0,0
@@ -1634,7 +1753,7 @@ items:
                   - 0
                   - 0
                   - 0.707106781
-                translation: 0,0,-0.5
+                position: 0,0,0.5
             hitboxes:
               - type: interaction
                 position: 0,-0.4375,0.4375
@@ -1655,7 +1774,7 @@ items:
                   - 0
                   - 0
                   - 0
-                translation: 0,-0.5,0
+                position: 0,-0.5,0
             hitboxes:
               - type: interaction
                 position: 0,-0.0625,0
@@ -1676,6 +1795,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>孢子香薰
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/spore_incense
     behavior:
       type: block_item
@@ -1687,6 +1808,7 @@ items:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.painting>
       lore:
         - <!i><gray><lang:tooltip.kaleidoscope_tavern.starry_night_painting>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
       type: furniture_item
       rules:
@@ -1718,7 +1840,7 @@ items:
                   - 0
                   - 0
                   - 1
-                translation: 0,0.5,0
+                position: 0,0.5,0
             hitboxes:
               - type: interaction
                 position: 0,0,0
@@ -1739,7 +1861,7 @@ items:
                   - 0
                   - 0
                   - 0.707106781
-                translation: 0,0,-0.5
+                position: 0,0,0.5
             hitboxes:
               - type: interaction
                 position: 0,-0.4375,0.4375
@@ -1760,7 +1882,7 @@ items:
                   - 0
                   - 0
                   - 0
-                translation: 0,-0.5,0
+                position: 0,-0.5,0
             hitboxes:
               - type: interaction
                 position: 0,-0.0625,0
@@ -1781,14 +1903,26 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>人字梯
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
+      components:
+        $$>=26.3:
+          minecraft:cooking_fuel:
+            burn_time: 1800
+            speed_multiplier: 1.0
     model: kaleidoscope_tavern:item/stepladder
     behavior:
       type: block_item
       block: kaleidoscope_tavern:stepladder
+    settings:
+      $$<26.3:
+        fuel_time: 1800
   kaleidoscope_tavern:sunflower_sandwich_board:
     material: minecraft:paper
     data:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.sandwich_board>
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/sunflower_sandwich_board
     behavior:
       type: kaleidoscope_tavern:sandwich_board
@@ -1822,6 +1956,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>桌子
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/table
     behavior:
       type: block_item
@@ -1833,6 +1969,7 @@ items:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.painting>
       lore:
         - <!i><gray><lang:tooltip.kaleidoscope_tavern.tartaric_acid_painting>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
       type: furniture_item
       rules:
@@ -1864,7 +2001,7 @@ items:
                   - 0
                   - 0
                   - 1
-                translation: 0,0.5,0
+                position: 0,0.5,0
             hitboxes:
               - type: interaction
                 position: 0,0,0
@@ -1885,7 +2022,7 @@ items:
                   - 0
                   - 0
                   - 0.707106781
-                translation: 0,0,-0.5
+                position: 0,0,0.5
             hitboxes:
               - type: interaction
                 position: 0,-0.4375,0.4375
@@ -1906,7 +2043,7 @@ items:
                   - 0
                   - 0
                   - 0
-                translation: 0,-0.5,0
+                position: 0,-0.5,0
             hitboxes:
               - type: interaction
                 position: 0,-0.0625,0
@@ -1927,6 +2064,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>倾斜酒架
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/tilted_rack
     behavior:
       type: block_item
@@ -1935,6 +2074,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.sandwich_board>
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/torchflower_sandwich_board
     behavior:
       type: kaleidoscope_tavern:sandwich_board
@@ -1968,6 +2109,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.sandwich_board>
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/tulip_sandwich_board
     behavior:
       type: kaleidoscope_tavern:sandwich_board
@@ -2004,6 +2147,7 @@ items:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.painting>
       lore:
         - <!i><gray><lang:tooltip.kaleidoscope_tavern.unknown_painting>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
       type: furniture_item
       rules:
@@ -2035,7 +2179,7 @@ items:
                   - 0
                   - 0
                   - 1
-                translation: 0,0.5,0
+                position: 0,0.5,0
             hitboxes:
               - type: interaction
                 position: 0,0,0
@@ -2056,7 +2200,7 @@ items:
                   - 0
                   - 0
                   - 0.707106781
-                translation: 0,0,-0.5
+                position: 0,0,0.5
             hitboxes:
               - type: interaction
                 position: 0,-0.4375,0.4375
@@ -2077,7 +2221,7 @@ items:
                   - 0
                   - 0
                   - 0
-                translation: 0,-0.5,0
+                position: 0,-0.5,0
             hitboxes:
               - type: interaction
                 position: 0,-0.0625,0
@@ -2101,6 +2245,7 @@ items:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.painting>
       lore:
         - <!i><gray><lang:tooltip.kaleidoscope_tavern.van_gogh_self_portrait_painting>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
       type: furniture_item
       rules:
@@ -2132,7 +2277,7 @@ items:
                   - 0
                   - 0
                   - 1
-                translation: 0,0.5,0
+                position: 0,0.5,0
             hitboxes:
               - type: interaction
                 position: 0,0,0
@@ -2153,7 +2298,7 @@ items:
                   - 0
                   - 0
                   - 0.707106781
-                translation: 0,0,-0.5
+                position: 0,0,0.5
             hitboxes:
               - type: interaction
                 position: 0,-0.4375,0.4375
@@ -2174,7 +2319,7 @@ items:
                   - 0
                   - 0
                   - 0
-                translation: 0,-0.5,0
+                position: 0,-0.5,0
             hitboxes:
               - type: interaction
                 position: 0,-0.0625,0
@@ -2195,6 +2340,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>白色高脚凳
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/white_bar_stool
     behavior:
       type: block_item
@@ -2203,6 +2350,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>白色沙发
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/white_sofa
     behavior:
       type: block_item
@@ -2211,6 +2360,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.sandwich_board>
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/wither_rose_sandwich_board
     behavior:
       type: kaleidoscope_tavern:sandwich_board
@@ -2244,6 +2395,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>黄色高脚凳
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/yellow_bar_stool
     behavior:
       type: block_item
@@ -2252,6 +2405,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>黄色垂灯
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/yellow_pendant_lamp
     behavior:
       type: block_item
@@ -2260,6 +2415,8 @@ items:
     material: minecraft:paper
     data:
       item_name: <!i><white>黄色沙发
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_tavern:item/yellow_sofa
     behavior:
       type: block_item
@@ -2271,6 +2428,7 @@ items:
       item_name: <!i><white><lang:block.kaleidoscope_tavern.painting>
       lore:
         - <!i><gray><lang:tooltip.kaleidoscope_tavern.ysbb_painting>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
       type: furniture_item
       rules:
@@ -2302,7 +2460,7 @@ items:
                   - 0
                   - 0
                   - 1
-                translation: 0,0.5,0
+                position: 0,0.5,0
             hitboxes:
               - type: interaction
                 position: 0,0,0
@@ -2323,7 +2481,7 @@ items:
                   - 0
                   - 0
                   - 0.707106781
-                translation: 0,0,-0.5
+                position: 0,0,0.5
             hitboxes:
               - type: interaction
                 position: 0,-0.4375,0.4375
@@ -2344,7 +2502,7 @@ items:
                   - 0
                   - 0
                   - 0
-                translation: 0,-0.5,0
+                position: 0,-0.5,0
             hitboxes:
               - type: interaction
                 position: 0,-0.0625,0
@@ -2364,6 +2522,8 @@ items:
 blocks:
   kaleidoscope_tavern:bar_cabinet:
     settings:
+      can_occlude: false
+      light_block: 0
       item: kaleidoscope_tavern:bar_cabinet
       hardness: 2.5
       resistance: 2.5
@@ -2403,81 +2563,101 @@ blocks:
           default: single
       appearances:
         facing=east,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/left
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/bar_cabinet/left
+            yaw: 270
         facing=east,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/middle
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/bar_cabinet/middle
+            yaw: 270
         facing=east,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/right
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/bar_cabinet/right
+            yaw: 270
         facing=east,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/single
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/bar_cabinet/single
+            yaw: 270
         facing=north,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/left
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/bar_cabinet/left
+            yaw: 180
         facing=north,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/middle
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/bar_cabinet/middle
+            yaw: 180
         facing=north,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/right
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/bar_cabinet/right
+            yaw: 180
         facing=north,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/single
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/bar_cabinet/single
+            yaw: 180
         facing=south,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/left
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/bar_cabinet/left
+            yaw: 0
         facing=south,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/middle
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/bar_cabinet/middle
+            yaw: 0
         facing=south,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/right
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/bar_cabinet/right
+            yaw: 0
         facing=south,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/single
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/bar_cabinet/single
+            yaw: 0
         facing=west,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/left
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/bar_cabinet/left
+            yaw: 90
         facing=west,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/middle
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/bar_cabinet/middle
+            yaw: 90
         facing=west,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/right
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/bar_cabinet/right
+            yaw: 90
         facing=west,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/bar_cabinet/single
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/bar_cabinet/single
+            yaw: 90
       variants:
         facing=east,position=left:
           appearance: facing=east,position=left
@@ -2519,6 +2699,8 @@ blocks:
               item: kaleidoscope_tavern:bar_cabinet
   kaleidoscope_tavern:glass_bar_cabinet:
     settings:
+      can_occlude: false
+      light_block: 0
       item: kaleidoscope_tavern:glass_bar_cabinet
       hardness: 2.5
       resistance: 2.5
@@ -2558,81 +2740,101 @@ blocks:
           default: single
       appearances:
         facing=east,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/left
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/glass_bar_cabinet/left
+            yaw: 270
         facing=east,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/middle
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/glass_bar_cabinet/middle
+            yaw: 270
         facing=east,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/right
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/glass_bar_cabinet/right
+            yaw: 270
         facing=east,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/single
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/glass_bar_cabinet/single
+            yaw: 270
         facing=north,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/left
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/glass_bar_cabinet/left
+            yaw: 180
         facing=north,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/middle
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/glass_bar_cabinet/middle
+            yaw: 180
         facing=north,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/right
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/glass_bar_cabinet/right
+            yaw: 180
         facing=north,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/single
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/glass_bar_cabinet/single
+            yaw: 180
         facing=south,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/left
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/glass_bar_cabinet/left
+            yaw: 0
         facing=south,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/middle
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/glass_bar_cabinet/middle
+            yaw: 0
         facing=south,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/right
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/glass_bar_cabinet/right
+            yaw: 0
         facing=south,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/single
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/glass_bar_cabinet/single
+            yaw: 0
         facing=west,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/left
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/glass_bar_cabinet/left
+            yaw: 90
         facing=west,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/middle
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/glass_bar_cabinet/middle
+            yaw: 90
         facing=west,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/right
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/glass_bar_cabinet/right
+            yaw: 90
         facing=west,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/glass_bar_cabinet/single
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/glass_bar_cabinet/single
+            yaw: 90
       variants:
         facing=east,position=left:
           appearance: facing=east,position=left
@@ -2674,6 +2876,8 @@ blocks:
               item: kaleidoscope_tavern:glass_bar_cabinet
   kaleidoscope_tavern:cellar_cabinet:
     settings:
+      can_occlude: false
+      light_block: 0
       item: kaleidoscope_tavern:cellar_cabinet
       hardness: 2.5
       resistance: 2.5
@@ -2716,157 +2920,197 @@ blocks:
           default: false
       appearances:
         facing=east,position=left,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/left
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/left
+            yaw: 270
         facing=east,position=left,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/left
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/left
+            yaw: 270
         facing=east,position=middle,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/middle
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/middle
+            yaw: 270
         facing=east,position=middle,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/middle
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/middle
+            yaw: 270
         facing=east,position=right,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/right
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/right
+            yaw: 270
         facing=east,position=right,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/right
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/right
+            yaw: 270
         facing=east,position=single,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/single
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/single
+            yaw: 270
         facing=east,position=single,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/single
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/single
+            yaw: 270
         facing=north,position=left,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/left
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/left
+            yaw: 180
         facing=north,position=left,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/left
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/left
+            yaw: 180
         facing=north,position=middle,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/middle
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/middle
+            yaw: 180
         facing=north,position=middle,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/middle
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/middle
+            yaw: 180
         facing=north,position=right,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/right
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/right
+            yaw: 180
         facing=north,position=right,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/right
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/right
+            yaw: 180
         facing=north,position=single,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/single
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/single
+            yaw: 180
         facing=north,position=single,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/single
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/single
+            yaw: 180
         facing=south,position=left,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/left
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/left
+            yaw: 0
         facing=south,position=left,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/left
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/left
+            yaw: 0
         facing=south,position=middle,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/middle
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/middle
+            yaw: 0
         facing=south,position=middle,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/middle
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/middle
+            yaw: 0
         facing=south,position=right,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/right
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/right
+            yaw: 0
         facing=south,position=right,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/right
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/right
+            yaw: 0
         facing=south,position=single,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/single
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/single
+            yaw: 0
         facing=south,position=single,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/single
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/single
+            yaw: 0
         facing=west,position=left,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/left
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/left
+            yaw: 90
         facing=west,position=left,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/left
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/left
+            yaw: 90
         facing=west,position=middle,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/middle
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/middle
+            yaw: 90
         facing=west,position=middle,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/middle
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/middle
+            yaw: 90
         facing=west,position=right,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/right
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/right
+            yaw: 90
         facing=west,position=right,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/right
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/right
+            yaw: 90
         facing=west,position=single,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/single
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/single
+            yaw: 90
         facing=west,position=single,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/brew/cellar_cabinet/single
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/brew/cellar_cabinet/single
+            yaw: 90
       variants:
         facing=east,position=left,powered=false:
           appearance: facing=east,position=left,powered=false
@@ -2980,56 +3224,53 @@ blocks:
           default: false
       appearances:
         facing=east,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/white
-            y: 90
-        facing=east,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/white/base
-            yaw: 90
-        facing=north,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/white
-        facing=north,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/white/base
-            yaw: 0
-        facing=south,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/white
-            y: 180
-        facing=south,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/white/base
-            yaw: 180
-        facing=west,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/white
-            y: 270
-        facing=west,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/bar_stool/white/base
             yaw: 270
+        facing=east,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/white/base
+            yaw: 270
+        facing=north,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/white/base
+            yaw: 180
+        facing=north,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/white/base
+            yaw: 180
+        facing=south,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/white/base
+            yaw: 0
+        facing=south,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/white/base
+            yaw: 0
+        facing=west,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/white/base
+            yaw: 90
+        facing=west,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/white/base
+            yaw: 90
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -3105,56 +3346,53 @@ blocks:
           default: false
       appearances:
         facing=east,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/orange
-            y: 90
-        facing=east,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/orange/base
-            yaw: 90
-        facing=north,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/orange
-        facing=north,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/orange/base
-            yaw: 0
-        facing=south,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/orange
-            y: 180
-        facing=south,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/orange/base
-            yaw: 180
-        facing=west,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/orange
-            y: 270
-        facing=west,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/bar_stool/orange/base
             yaw: 270
+        facing=east,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/orange/base
+            yaw: 270
+        facing=north,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/orange/base
+            yaw: 180
+        facing=north,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/orange/base
+            yaw: 180
+        facing=south,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/orange/base
+            yaw: 0
+        facing=south,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/orange/base
+            yaw: 0
+        facing=west,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/orange/base
+            yaw: 90
+        facing=west,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/orange/base
+            yaw: 90
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -3230,56 +3468,53 @@ blocks:
           default: false
       appearances:
         facing=east,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/magenta
-            y: 90
-        facing=east,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/magenta/base
-            yaw: 90
-        facing=north,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/magenta
-        facing=north,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/magenta/base
-            yaw: 0
-        facing=south,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/magenta
-            y: 180
-        facing=south,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/magenta/base
-            yaw: 180
-        facing=west,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/magenta
-            y: 270
-        facing=west,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/bar_stool/magenta/base
             yaw: 270
+        facing=east,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/magenta/base
+            yaw: 270
+        facing=north,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/magenta/base
+            yaw: 180
+        facing=north,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/magenta/base
+            yaw: 180
+        facing=south,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/magenta/base
+            yaw: 0
+        facing=south,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/magenta/base
+            yaw: 0
+        facing=west,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/magenta/base
+            yaw: 90
+        facing=west,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/magenta/base
+            yaw: 90
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -3355,56 +3590,53 @@ blocks:
           default: false
       appearances:
         facing=east,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/light_blue
-            y: 90
-        facing=east,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/light_blue/base
-            yaw: 90
-        facing=north,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/light_blue
-        facing=north,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/light_blue/base
-            yaw: 0
-        facing=south,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/light_blue
-            y: 180
-        facing=south,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/light_blue/base
-            yaw: 180
-        facing=west,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/light_blue
-            y: 270
-        facing=west,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/bar_stool/light_blue/base
             yaw: 270
+        facing=east,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/light_blue/base
+            yaw: 270
+        facing=north,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/light_blue/base
+            yaw: 180
+        facing=north,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/light_blue/base
+            yaw: 180
+        facing=south,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/light_blue/base
+            yaw: 0
+        facing=south,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/light_blue/base
+            yaw: 0
+        facing=west,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/light_blue/base
+            yaw: 90
+        facing=west,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/light_blue/base
+            yaw: 90
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -3480,56 +3712,53 @@ blocks:
           default: false
       appearances:
         facing=east,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/yellow
-            y: 90
-        facing=east,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/yellow/base
-            yaw: 90
-        facing=north,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/yellow
-        facing=north,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/yellow/base
-            yaw: 0
-        facing=south,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/yellow
-            y: 180
-        facing=south,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/yellow/base
-            yaw: 180
-        facing=west,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/yellow
-            y: 270
-        facing=west,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/bar_stool/yellow/base
             yaw: 270
+        facing=east,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/yellow/base
+            yaw: 270
+        facing=north,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/yellow/base
+            yaw: 180
+        facing=north,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/yellow/base
+            yaw: 180
+        facing=south,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/yellow/base
+            yaw: 0
+        facing=south,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/yellow/base
+            yaw: 0
+        facing=west,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/yellow/base
+            yaw: 90
+        facing=west,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/yellow/base
+            yaw: 90
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -3605,56 +3834,53 @@ blocks:
           default: false
       appearances:
         facing=east,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/lime
-            y: 90
-        facing=east,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/lime/base
-            yaw: 90
-        facing=north,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/lime
-        facing=north,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/lime/base
-            yaw: 0
-        facing=south,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/lime
-            y: 180
-        facing=south,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/lime/base
-            yaw: 180
-        facing=west,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/lime
-            y: 270
-        facing=west,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/bar_stool/lime/base
             yaw: 270
+        facing=east,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/lime/base
+            yaw: 270
+        facing=north,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/lime/base
+            yaw: 180
+        facing=north,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/lime/base
+            yaw: 180
+        facing=south,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/lime/base
+            yaw: 0
+        facing=south,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/lime/base
+            yaw: 0
+        facing=west,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/lime/base
+            yaw: 90
+        facing=west,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/lime/base
+            yaw: 90
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -3730,56 +3956,53 @@ blocks:
           default: false
       appearances:
         facing=east,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/pink
-            y: 90
-        facing=east,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/pink/base
-            yaw: 90
-        facing=north,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/pink
-        facing=north,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/pink/base
-            yaw: 0
-        facing=south,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/pink
-            y: 180
-        facing=south,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/pink/base
-            yaw: 180
-        facing=west,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/pink
-            y: 270
-        facing=west,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/bar_stool/pink/base
             yaw: 270
+        facing=east,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/pink/base
+            yaw: 270
+        facing=north,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/pink/base
+            yaw: 180
+        facing=north,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/pink/base
+            yaw: 180
+        facing=south,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/pink/base
+            yaw: 0
+        facing=south,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/pink/base
+            yaw: 0
+        facing=west,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/pink/base
+            yaw: 90
+        facing=west,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/pink/base
+            yaw: 90
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -3855,56 +4078,53 @@ blocks:
           default: false
       appearances:
         facing=east,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/gray
-            y: 90
-        facing=east,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/gray/base
-            yaw: 90
-        facing=north,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/gray
-        facing=north,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/gray/base
-            yaw: 0
-        facing=south,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/gray
-            y: 180
-        facing=south,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/gray/base
-            yaw: 180
-        facing=west,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/gray
-            y: 270
-        facing=west,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/bar_stool/gray/base
             yaw: 270
+        facing=east,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/gray/base
+            yaw: 270
+        facing=north,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/gray/base
+            yaw: 180
+        facing=north,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/gray/base
+            yaw: 180
+        facing=south,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/gray/base
+            yaw: 0
+        facing=south,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/gray/base
+            yaw: 0
+        facing=west,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/gray/base
+            yaw: 90
+        facing=west,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/gray/base
+            yaw: 90
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -3980,56 +4200,53 @@ blocks:
           default: false
       appearances:
         facing=east,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/light_gray
-            y: 90
-        facing=east,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/light_gray/base
-            yaw: 90
-        facing=north,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/light_gray
-        facing=north,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/light_gray/base
-            yaw: 0
-        facing=south,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/light_gray
-            y: 180
-        facing=south,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/light_gray/base
-            yaw: 180
-        facing=west,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/light_gray
-            y: 270
-        facing=west,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/bar_stool/light_gray/base
             yaw: 270
+        facing=east,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/light_gray/base
+            yaw: 270
+        facing=north,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/light_gray/base
+            yaw: 180
+        facing=north,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/light_gray/base
+            yaw: 180
+        facing=south,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/light_gray/base
+            yaw: 0
+        facing=south,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/light_gray/base
+            yaw: 0
+        facing=west,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/light_gray/base
+            yaw: 90
+        facing=west,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/light_gray/base
+            yaw: 90
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -4105,56 +4322,53 @@ blocks:
           default: false
       appearances:
         facing=east,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/cyan
-            y: 90
-        facing=east,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/cyan/base
-            yaw: 90
-        facing=north,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/cyan
-        facing=north,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/cyan/base
-            yaw: 0
-        facing=south,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/cyan
-            y: 180
-        facing=south,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/cyan/base
-            yaw: 180
-        facing=west,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/cyan
-            y: 270
-        facing=west,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/bar_stool/cyan/base
             yaw: 270
+        facing=east,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/cyan/base
+            yaw: 270
+        facing=north,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/cyan/base
+            yaw: 180
+        facing=north,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/cyan/base
+            yaw: 180
+        facing=south,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/cyan/base
+            yaw: 0
+        facing=south,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/cyan/base
+            yaw: 0
+        facing=west,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/cyan/base
+            yaw: 90
+        facing=west,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/cyan/base
+            yaw: 90
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -4230,56 +4444,53 @@ blocks:
           default: false
       appearances:
         facing=east,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/purple
-            y: 90
-        facing=east,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/purple/base
-            yaw: 90
-        facing=north,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/purple
-        facing=north,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/purple/base
-            yaw: 0
-        facing=south,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/purple
-            y: 180
-        facing=south,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/purple/base
-            yaw: 180
-        facing=west,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/purple
-            y: 270
-        facing=west,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/bar_stool/purple/base
             yaw: 270
+        facing=east,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/purple/base
+            yaw: 270
+        facing=north,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/purple/base
+            yaw: 180
+        facing=north,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/purple/base
+            yaw: 180
+        facing=south,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/purple/base
+            yaw: 0
+        facing=south,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/purple/base
+            yaw: 0
+        facing=west,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/purple/base
+            yaw: 90
+        facing=west,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/purple/base
+            yaw: 90
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -4355,56 +4566,53 @@ blocks:
           default: false
       appearances:
         facing=east,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/blue
-            y: 90
-        facing=east,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/blue/base
-            yaw: 90
-        facing=north,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/blue
-        facing=north,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/blue/base
-            yaw: 0
-        facing=south,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/blue
-            y: 180
-        facing=south,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/blue/base
-            yaw: 180
-        facing=west,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/blue
-            y: 270
-        facing=west,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/bar_stool/blue/base
             yaw: 270
+        facing=east,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/blue/base
+            yaw: 270
+        facing=north,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/blue/base
+            yaw: 180
+        facing=north,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/blue/base
+            yaw: 180
+        facing=south,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/blue/base
+            yaw: 0
+        facing=south,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/blue/base
+            yaw: 0
+        facing=west,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/blue/base
+            yaw: 90
+        facing=west,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/blue/base
+            yaw: 90
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -4480,56 +4688,53 @@ blocks:
           default: false
       appearances:
         facing=east,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/brown
-            y: 90
-        facing=east,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/brown/base
-            yaw: 90
-        facing=north,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/brown
-        facing=north,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/brown/base
-            yaw: 0
-        facing=south,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/brown
-            y: 180
-        facing=south,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/brown/base
-            yaw: 180
-        facing=west,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/brown
-            y: 270
-        facing=west,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/bar_stool/brown/base
             yaw: 270
+        facing=east,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/brown/base
+            yaw: 270
+        facing=north,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/brown/base
+            yaw: 180
+        facing=north,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/brown/base
+            yaw: 180
+        facing=south,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/brown/base
+            yaw: 0
+        facing=south,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/brown/base
+            yaw: 0
+        facing=west,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/brown/base
+            yaw: 90
+        facing=west,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/brown/base
+            yaw: 90
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -4605,56 +4810,53 @@ blocks:
           default: false
       appearances:
         facing=east,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/green
-            y: 90
-        facing=east,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/green/base
-            yaw: 90
-        facing=north,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/green
-        facing=north,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/green/base
-            yaw: 0
-        facing=south,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/green
-            y: 180
-        facing=south,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/green/base
-            yaw: 180
-        facing=west,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/green
-            y: 270
-        facing=west,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/bar_stool/green/base
             yaw: 270
+        facing=east,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/green/base
+            yaw: 270
+        facing=north,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/green/base
+            yaw: 180
+        facing=north,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/green/base
+            yaw: 180
+        facing=south,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/green/base
+            yaw: 0
+        facing=south,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/green/base
+            yaw: 0
+        facing=west,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/green/base
+            yaw: 90
+        facing=west,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/green/base
+            yaw: 90
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -4730,56 +4932,53 @@ blocks:
           default: false
       appearances:
         facing=east,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/red
-            y: 90
-        facing=east,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/red/base
-            yaw: 90
-        facing=north,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/red
-        facing=north,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/red/base
-            yaw: 0
-        facing=south,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/red
-            y: 180
-        facing=south,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/red/base
-            yaw: 180
-        facing=west,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/red
-            y: 270
-        facing=west,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/bar_stool/red/base
             yaw: 270
+        facing=east,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/red/base
+            yaw: 270
+        facing=north,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/red/base
+            yaw: 180
+        facing=north,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/red/base
+            yaw: 180
+        facing=south,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/red/base
+            yaw: 0
+        facing=south,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/red/base
+            yaw: 0
+        facing=west,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/red/base
+            yaw: 90
+        facing=west,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/red/base
+            yaw: 90
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -4855,56 +5054,53 @@ blocks:
           default: false
       appearances:
         facing=east,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/black
-            y: 90
-        facing=east,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/black/base
-            yaw: 90
-        facing=north,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/black
-        facing=north,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/black/base
-            yaw: 0
-        facing=south,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/black
-            y: 180
-        facing=south,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/bar_stool/black/base
-            yaw: 180
-        facing=west,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/black
-            y: 270
-        facing=west,waterlogged=true:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/bar_stool/black/base
             yaw: 270
+        facing=east,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/black/base
+            yaw: 270
+        facing=north,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/black/base
+            yaw: 180
+        facing=north,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/black/base
+            yaw: 180
+        facing=south,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/black/base
+            yaw: 0
+        facing=south,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/black/base
+            yaw: 0
+        facing=west,waterlogged=false:
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/black/base
+            yaw: 90
+        facing=west,waterlogged=true:
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/black/base
+            yaw: 90
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -4968,24 +5164,29 @@ blocks:
           default: north
       appearances:
         facing=east:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/glassware_holder
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/glassware_holder
+            yaw: 270
         facing=north:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/glassware_holder
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/glassware_holder
+            yaw: 180
         facing=south:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/glassware_holder
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/glassware_holder
+            yaw: 0
         facing=west:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/glassware_holder
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/glassware_holder
+            yaw: 90
       variants:
         facing=east:
           appearance: facing=east
@@ -5040,43 +5241,53 @@ blocks:
           default: false
       appearances:
         facing=east,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/holder
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/holder
+            yaw: 270
         facing=east,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/holder
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/holder
+            yaw: 270
         facing=north,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/holder
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/holder
+            yaw: 180
         facing=north,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/holder
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/holder
+            yaw: 180
         facing=south,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/holder
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/holder
+            yaw: 0
         facing=south,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/holder
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/holder
+            yaw: 0
         facing=west,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/holder
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/holder
+            yaw: 90
         facing=west,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/holder
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/holder
+            yaw: 90
       variants:
         facing=east,powered=false:
           appearance: facing=east,powered=false
@@ -5139,43 +5350,53 @@ blocks:
           default: false
       appearances:
         facing=east,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/tilted_rack
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/tilted_rack
+            yaw: 270
         facing=east,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/tilted_rack
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/tilted_rack
+            yaw: 270
         facing=north,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/tilted_rack
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/tilted_rack
+            yaw: 180
         facing=north,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/tilted_rack
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/tilted_rack
+            yaw: 180
         facing=south,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/tilted_rack
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/tilted_rack
+            yaw: 0
         facing=south,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/tilted_rack
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/tilted_rack
+            yaw: 0
         facing=west,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/tilted_rack
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/tilted_rack
+            yaw: 90
         facing=west,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/tilted_rack
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/tilted_rack
+            yaw: 90
       variants:
         facing=east,powered=false:
           appearance: facing=east,powered=false
@@ -5238,43 +5459,53 @@ blocks:
           default: false
       appearances:
         facing=east,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/circular_rack
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/circular_rack
+            yaw: 270
         facing=east,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/circular_rack
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/circular_rack
+            yaw: 270
         facing=north,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/circular_rack
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/circular_rack
+            yaw: 180
         facing=north,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/circular_rack
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/circular_rack
+            yaw: 180
         facing=south,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/circular_rack
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/circular_rack
+            yaw: 0
         facing=south,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/circular_rack
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/circular_rack
+            yaw: 0
         facing=west,powered=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/circular_rack
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/circular_rack
+            yaw: 90
         facing=west,powered=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/circular_rack
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/circular_rack
+            yaw: 90
       variants:
         facing=east,powered=false:
           appearance: facing=east,powered=false
@@ -5355,9 +5586,7 @@ blocks:
           state: minecraft:barrier
           transparent: true
         wet:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
           transparent: true
       variants:
         connection=left,facing=east,waterlogged=false:
@@ -5567,9 +5796,7 @@ blocks:
           state: minecraft:barrier
           transparent: true
         wet:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
           transparent: true
       variants:
         connection=left,facing=east,waterlogged=false:
@@ -5779,9 +6006,7 @@ blocks:
           state: minecraft:barrier
           transparent: true
         wet:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
           transparent: true
       variants:
         connection=left,facing=east,waterlogged=false:
@@ -5991,9 +6216,7 @@ blocks:
           state: minecraft:barrier
           transparent: true
         wet:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
           transparent: true
       variants:
         connection=left,facing=east,waterlogged=false:
@@ -6203,9 +6426,7 @@ blocks:
           state: minecraft:barrier
           transparent: true
         wet:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
           transparent: true
       variants:
         connection=left,facing=east,waterlogged=false:
@@ -6415,9 +6636,7 @@ blocks:
           state: minecraft:barrier
           transparent: true
         wet:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
           transparent: true
       variants:
         connection=left,facing=east,waterlogged=false:
@@ -6627,9 +6846,7 @@ blocks:
           state: minecraft:barrier
           transparent: true
         wet:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
           transparent: true
       variants:
         connection=left,facing=east,waterlogged=false:
@@ -6839,9 +7056,7 @@ blocks:
           state: minecraft:barrier
           transparent: true
         wet:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
           transparent: true
       variants:
         connection=left,facing=east,waterlogged=false:
@@ -7051,9 +7266,7 @@ blocks:
           state: minecraft:barrier
           transparent: true
         wet:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
           transparent: true
       variants:
         connection=left,facing=east,waterlogged=false:
@@ -7263,9 +7476,7 @@ blocks:
           state: minecraft:barrier
           transparent: true
         wet:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
           transparent: true
       variants:
         connection=left,facing=east,waterlogged=false:
@@ -7475,9 +7686,7 @@ blocks:
           state: minecraft:barrier
           transparent: true
         wet:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
           transparent: true
       variants:
         connection=left,facing=east,waterlogged=false:
@@ -7687,9 +7896,7 @@ blocks:
           state: minecraft:barrier
           transparent: true
         wet:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
           transparent: true
       variants:
         connection=left,facing=east,waterlogged=false:
@@ -7899,9 +8106,7 @@ blocks:
           state: minecraft:barrier
           transparent: true
         wet:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
           transparent: true
       variants:
         connection=left,facing=east,waterlogged=false:
@@ -8111,9 +8316,7 @@ blocks:
           state: minecraft:barrier
           transparent: true
         wet:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
           transparent: true
       variants:
         connection=left,facing=east,waterlogged=false:
@@ -8323,9 +8526,7 @@ blocks:
           state: minecraft:barrier
           transparent: true
         wet:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
           transparent: true
       variants:
         connection=left,facing=east,waterlogged=false:
@@ -8535,9 +8736,7 @@ blocks:
           state: minecraft:barrier
           transparent: true
         wet:
-          state:
-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
           transparent: true
       variants:
         connection=left,facing=east,waterlogged=false:
@@ -8937,81 +9136,101 @@ blocks:
           default: false
       appearances:
         facing=east,half=lower,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/bottom
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/stepladder/bottom
+            yaw: 270
         facing=east,half=lower,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/bottom
-            y: 90
-          state: minecraft:nether_brick_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/stepladder/bottom
+            yaw: 270
         facing=east,half=upper,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/top
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/stepladder/top
+            yaw: 270
         facing=east,half=upper,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/top
-            y: 90
-          state: minecraft:quartz_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/stepladder/top
+            yaw: 270
         facing=north,half=lower,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/bottom
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/stepladder/bottom
+            yaw: 180
         facing=north,half=lower,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/bottom
-          state: minecraft:red_sandstone_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/stepladder/bottom
+            yaw: 180
         facing=north,half=upper,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/top
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/stepladder/top
+            yaw: 180
         facing=north,half=upper,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/top
-          state: minecraft:cut_red_sandstone_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/stepladder/top
+            yaw: 180
         facing=south,half=lower,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/bottom
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/stepladder/bottom
+            yaw: 0
         facing=south,half=lower,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/bottom
-            y: 180
-          state: minecraft:purpur_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/stepladder/bottom
+            yaw: 0
         facing=south,half=upper,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/top
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/stepladder/top
+            yaw: 0
         facing=south,half=upper,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/top
-            y: 180
-          state: minecraft:prismarine_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/stepladder/top
+            yaw: 0
         facing=west,half=lower,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/bottom
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/stepladder/bottom
+            yaw: 90
         facing=west,half=lower,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/bottom
-            y: 270
-          state: minecraft:prismarine_brick_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/stepladder/bottom
+            yaw: 90
         facing=west,half=upper,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/top
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/stepladder/top
+            yaw: 90
         facing=west,half=upper,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/stepladder/top
-            y: 270
-          state: minecraft:dark_prismarine_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/stepladder/top
+            yaw: 90
       variants:
         facing=east,half=lower,waterlogged=false:
           appearance: facing=east,half=lower,waterlogged=false
@@ -9115,69 +9334,101 @@ blocks:
           default: false
       appearances:
         axis=x,position=0,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/table/single
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/table/single
+            yaw: 180
         axis=x,position=0,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/table/single
-          state: minecraft:stone_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/table/single
+            yaw: 180
         axis=x,position=1,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/table/right
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/table/right
+            yaw: 180
         axis=x,position=1,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/table/right
-          state: minecraft:smooth_stone_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/table/right
+            yaw: 180
         axis=x,position=2,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/table/middle
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/table/middle
+            yaw: 180
         axis=x,position=2,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/table/middle
-          state: minecraft:sandstone_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/table/middle
+            yaw: 180
         axis=x,position=3,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/table/left
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/table/left
+            yaw: 180
         axis=x,position=3,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/table/left
-          state: minecraft:cut_sandstone_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/table/left
+            yaw: 180
         axis=z,position=0,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/table/single
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/table/single
+            yaw: 180
         axis=z,position=0,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/table/single
-          state: minecraft:cobblestone_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/table/single
+            yaw: 180
         axis=z,position=1,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/table/right_rot
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/table/right_rot
+            yaw: 180
         axis=z,position=1,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/table/right_rot
-          state: minecraft:brick_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/table/right_rot
+            yaw: 180
         axis=z,position=2,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/table/middle_rot
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/table/middle_rot
+            yaw: 180
         axis=z,position=2,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/table/middle_rot
-          state: minecraft:stone_brick_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/table/middle_rot
+            yaw: 180
         axis=z,position=3,waterlogged=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/table/left_rot
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/table/left_rot
+            yaw: 180
         axis=z,position=3,waterlogged=true:
-          model:
-            path: kaleidoscope_tavern:block/deco/table/left_rot
-          state: minecraft:mud_brick_slab[type=double,waterlogged=true]
+          state: minecraft:barrier[waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/table/left_rot
+            yaw: 180
       variants:
         axis=x,position=0,waterlogged=false:
           appearance: axis=x,position=0,waterlogged=false
@@ -9612,43 +9863,53 @@ blocks:
           default: false
       appearances:
         facing=east,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/sakura_incense
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/sakura_incense
+            yaw: 270
         facing=east,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/sakura_incense
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/sakura_incense
+            yaw: 270
         facing=north,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/sakura_incense
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/sakura_incense
+            yaw: 180
         facing=north,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/sakura_incense
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/sakura_incense
+            yaw: 180
         facing=south,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/sakura_incense
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/sakura_incense
+            yaw: 0
         facing=south,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/sakura_incense
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/sakura_incense
+            yaw: 0
         facing=west,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/sakura_incense
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/sakura_incense
+            yaw: 90
         facing=west,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/sakura_incense
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/sakura_incense
+            yaw: 90
       variants:
         facing=east,open=false,powered=false:
           appearance: facing=east,open=false
@@ -9727,43 +9988,53 @@ blocks:
           default: false
       appearances:
         facing=east,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/pine_incense
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/pine_incense
+            yaw: 270
         facing=east,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/pine_incense
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/pine_incense
+            yaw: 270
         facing=north,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/pine_incense
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/pine_incense
+            yaw: 180
         facing=north,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/pine_incense
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/pine_incense
+            yaw: 180
         facing=south,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/pine_incense
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/pine_incense
+            yaw: 0
         facing=south,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/pine_incense
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/pine_incense
+            yaw: 0
         facing=west,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/pine_incense
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/pine_incense
+            yaw: 90
         facing=west,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/pine_incense
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/pine_incense
+            yaw: 90
       variants:
         facing=east,open=false,powered=false:
           appearance: facing=east,open=false
@@ -9842,43 +10113,53 @@ blocks:
           default: false
       appearances:
         facing=east,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/ginkgo_incense
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/ginkgo_incense
+            yaw: 270
         facing=east,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/ginkgo_incense
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/ginkgo_incense
+            yaw: 270
         facing=north,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/ginkgo_incense
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/ginkgo_incense
+            yaw: 180
         facing=north,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/ginkgo_incense
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/ginkgo_incense
+            yaw: 180
         facing=south,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/ginkgo_incense
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/ginkgo_incense
+            yaw: 0
         facing=south,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/ginkgo_incense
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/ginkgo_incense
+            yaw: 0
         facing=west,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/ginkgo_incense
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/ginkgo_incense
+            yaw: 90
         facing=west,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/ginkgo_incense
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/ginkgo_incense
+            yaw: 90
       variants:
         facing=east,open=false,powered=false:
           appearance: facing=east,open=false
@@ -9958,43 +10239,53 @@ blocks:
           default: false
       appearances:
         facing=east,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/spore_incense
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/spore_incense
+            yaw: 270
         facing=east,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/spore_incense
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/spore_incense
+            yaw: 270
         facing=north,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/spore_incense
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/spore_incense
+            yaw: 180
         facing=north,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/spore_incense
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/spore_incense
+            yaw: 180
         facing=south,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/spore_incense
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/spore_incense
+            yaw: 0
         facing=south,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/spore_incense
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/spore_incense
+            yaw: 0
         facing=west,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/spore_incense
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/spore_incense
+            yaw: 90
         facing=west,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/spore_incense
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/spore_incense
+            yaw: 90
       variants:
         facing=east,open=false,powered=false:
           appearance: facing=east,open=false
@@ -10073,43 +10364,53 @@ blocks:
           default: false
       appearances:
         facing=east,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/catnip_incense
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/catnip_incense
+            yaw: 270
         facing=east,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/catnip_incense
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/catnip_incense
+            yaw: 270
         facing=north,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/catnip_incense
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/catnip_incense
+            yaw: 180
         facing=north,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/catnip_incense
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/catnip_incense
+            yaw: 180
         facing=south,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/catnip_incense
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/catnip_incense
+            yaw: 0
         facing=south,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/catnip_incense
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/catnip_incense
+            yaw: 0
         facing=west,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/catnip_incense
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/catnip_incense
+            yaw: 90
         facing=west,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/catnip_incense
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/catnip_incense
+            yaw: 90
       variants:
         facing=east,open=false,powered=false:
           appearance: facing=east,open=false
@@ -10188,43 +10489,53 @@ blocks:
           default: false
       appearances:
         facing=east,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/snow_incense
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/snow_incense
+            yaw: 270
         facing=east,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/snow_incense
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/snow_incense
+            yaw: 270
         facing=north,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/snow_incense
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/snow_incense
+            yaw: 180
         facing=north,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/snow_incense
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/snow_incense
+            yaw: 180
         facing=south,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/snow_incense
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/snow_incense
+            yaw: 0
         facing=south,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/snow_incense
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/snow_incense
+            yaw: 0
         facing=west,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/snow_incense
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/snow_incense
+            yaw: 90
         facing=west,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/snow_incense
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/snow_incense
+            yaw: 90
       variants:
         facing=east,open=false,powered=false:
           appearance: facing=east,open=false
@@ -10303,43 +10614,53 @@ blocks:
           default: false
       appearances:
         facing=east,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/butterfly_incense
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/butterfly_incense
+            yaw: 270
         facing=east,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/butterfly_incense
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/butterfly_incense
+            yaw: 270
         facing=north,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/butterfly_incense
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/butterfly_incense
+            yaw: 180
         facing=north,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/butterfly_incense
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/butterfly_incense
+            yaw: 180
         facing=south,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/butterfly_incense
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/butterfly_incense
+            yaw: 0
         facing=south,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/butterfly_incense
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/butterfly_incense
+            yaw: 0
         facing=west,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/butterfly_incense
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/butterfly_incense
+            yaw: 90
         facing=west,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/butterfly_incense
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/butterfly_incense
+            yaw: 90
       variants:
         facing=east,open=false,powered=false:
           appearance: facing=east,open=false
@@ -10418,43 +10739,53 @@ blocks:
           default: false
       appearances:
         facing=east,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/firefly_incense
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/firefly_incense
+            yaw: 270
         facing=east,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/firefly_incense
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/firefly_incense
+            yaw: 270
         facing=north,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/firefly_incense
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/firefly_incense
+            yaw: 180
         facing=north,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/firefly_incense
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/firefly_incense
+            yaw: 180
         facing=south,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/firefly_incense
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/firefly_incense
+            yaw: 0
         facing=south,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/firefly_incense
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/firefly_incense
+            yaw: 0
         facing=west,open=false:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense/firefly_incense
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense/firefly_incense
+            yaw: 90
         facing=west,open=true:
-          auto_state: solid
-          model:
-            path: kaleidoscope_tavern:block/deco/incense_open/firefly_incense
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/visual/deco/incense_open/firefly_incense
+            yaw: 90
       variants:
         facing=east,open=false,powered=false:
           appearance: facing=east,open=false
@@ -11858,3 +12189,55 @@ kaleidoscope_tavern:cabinet_items:
     normal: []
     irregular: []
     blocked: []
+
+# Open geometry must not cull adjacent faces. Use the original block meshes as display items.
+config_factory#decorations_visuals:
+  instances:
+    - path: brew/bar_cabinet/left
+    - path: brew/bar_cabinet/middle
+    - path: brew/bar_cabinet/right
+    - path: brew/bar_cabinet/single
+    - path: brew/cellar_cabinet/left
+    - path: brew/cellar_cabinet/middle
+    - path: brew/cellar_cabinet/right
+    - path: brew/cellar_cabinet/single
+    - path: brew/glass_bar_cabinet/left
+    - path: brew/glass_bar_cabinet/middle
+    - path: brew/glass_bar_cabinet/right
+    - path: brew/glass_bar_cabinet/single
+    - path: deco/circular_rack
+    - path: deco/glassware_holder
+    - path: deco/holder
+    - path: deco/incense/butterfly_incense
+    - path: deco/incense/catnip_incense
+    - path: deco/incense/firefly_incense
+    - path: deco/incense/ginkgo_incense
+    - path: deco/incense/pine_incense
+    - path: deco/incense/sakura_incense
+    - path: deco/incense/snow_incense
+    - path: deco/incense/spore_incense
+    - path: deco/incense_open/butterfly_incense
+    - path: deco/incense_open/catnip_incense
+    - path: deco/incense_open/firefly_incense
+    - path: deco/incense_open/ginkgo_incense
+    - path: deco/incense_open/pine_incense
+    - path: deco/incense_open/sakura_incense
+    - path: deco/incense_open/snow_incense
+    - path: deco/incense_open/spore_incense
+    - path: deco/stepladder/bottom
+    - path: deco/stepladder/top
+    - path: deco/table/left
+    - path: deco/table/left_rot
+    - path: deco/table/middle
+    - path: deco/table/middle_rot
+    - path: deco/table/right
+    - path: deco/table/right_rot
+    - path: deco/table/single
+    - path: deco/tilted_rack
+  blueprint:
+    items:
+      show:kaleidoscope_tavern/visual/${path}:
+        material: minecraft:paper
+        model: kaleidoscope_tavern:block/${path}
+        data:
+          item_name: <!i><gray>展示模型

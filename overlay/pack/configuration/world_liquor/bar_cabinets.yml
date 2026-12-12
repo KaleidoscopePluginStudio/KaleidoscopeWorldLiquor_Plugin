@@ -4,41 +4,91 @@ items:
     model: kaleidoscope_world_liquor:item/oak_bar_cabinet
     data:
       item_name: <!i><white>橡木酒柜
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
+      components:
+        $$>=26.3:
+          minecraft:cooking_fuel:
+            burn_time: 300
+            speed_multiplier: 1.0
     behavior:
       type: block_item
       block: kaleidoscope_world_liquor:oak_bar_cabinet
+    settings:
+      $$<26.3:
+        fuel_time: 300
   kaleidoscope_world_liquor:birch_bar_cabinet:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/birch_bar_cabinet
     data:
       item_name: <!i><white>白桦木酒柜
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
+      components:
+        $$>=26.3:
+          minecraft:cooking_fuel:
+            burn_time: 300
+            speed_multiplier: 1.0
     behavior:
       type: block_item
       block: kaleidoscope_world_liquor:birch_bar_cabinet
+    settings:
+      $$<26.3:
+        fuel_time: 300
   kaleidoscope_world_liquor:spruce_bar_cabinet:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/spruce_bar_cabinet
     data:
       item_name: <!i><white>深色橡木木酒柜
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
+      components:
+        $$>=26.3:
+          minecraft:cooking_fuel:
+            burn_time: 300
+            speed_multiplier: 1.0
     behavior:
       type: block_item
       block: kaleidoscope_world_liquor:spruce_bar_cabinet
+    settings:
+      $$<26.3:
+        fuel_time: 300
   kaleidoscope_world_liquor:dark_oak_bar_cabinet:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/dark_oak_bar_cabinet
     data:
       item_name: <!i><white>云杉木酒柜
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
+      components:
+        $$>=26.3:
+          minecraft:cooking_fuel:
+            burn_time: 300
+            speed_multiplier: 1.0
     behavior:
       type: block_item
       block: kaleidoscope_world_liquor:dark_oak_bar_cabinet
+    settings:
+      $$<26.3:
+        fuel_time: 300
   kaleidoscope_world_liquor:cherry_bar_cabinet:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/cherry_bar_cabinet
     data:
       item_name: <!i><white>樱花木酒柜
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
+      components:
+        $$>=26.3:
+          minecraft:cooking_fuel:
+            burn_time: 300
+            speed_multiplier: 1.0
     behavior:
       type: block_item
       block: kaleidoscope_world_liquor:cherry_bar_cabinet
+    settings:
+      $$<26.3:
+        fuel_time: 300
   show:kaleidoscope_tavern/cabinet/minecraft/cake:
     material: minecraft:paper
     model: minecraft:block/cake
@@ -47,6 +97,8 @@ items:
 blocks:
   kaleidoscope_world_liquor:oak_bar_cabinet:
     settings:
+      can_occlude: false
+      light_block: 0
       item: kaleidoscope_world_liquor:oak_bar_cabinet
       hardness: 2
       resistance: 3
@@ -83,81 +135,101 @@ blocks:
           default: single
       appearances:
         facing=east,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/oak_bar_cabinet/left
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/oak_bar_cabinet/left
+            yaw: 270
         facing=east,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/oak_bar_cabinet/middle
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/oak_bar_cabinet/middle
+            yaw: 270
         facing=east,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/oak_bar_cabinet/right
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/oak_bar_cabinet/right
+            yaw: 270
         facing=east,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/oak_bar_cabinet/single
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/oak_bar_cabinet/single
+            yaw: 270
         facing=north,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/oak_bar_cabinet/left
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/oak_bar_cabinet/left
+            yaw: 180
         facing=north,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/oak_bar_cabinet/middle
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/oak_bar_cabinet/middle
+            yaw: 180
         facing=north,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/oak_bar_cabinet/right
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/oak_bar_cabinet/right
+            yaw: 180
         facing=north,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/oak_bar_cabinet/single
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/oak_bar_cabinet/single
+            yaw: 180
         facing=south,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/oak_bar_cabinet/left
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/oak_bar_cabinet/left
+            yaw: 0
         facing=south,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/oak_bar_cabinet/middle
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/oak_bar_cabinet/middle
+            yaw: 0
         facing=south,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/oak_bar_cabinet/right
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/oak_bar_cabinet/right
+            yaw: 0
         facing=south,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/oak_bar_cabinet/single
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/oak_bar_cabinet/single
+            yaw: 0
         facing=west,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/oak_bar_cabinet/left
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/oak_bar_cabinet/left
+            yaw: 90
         facing=west,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/oak_bar_cabinet/middle
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/oak_bar_cabinet/middle
+            yaw: 90
         facing=west,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/oak_bar_cabinet/right
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/oak_bar_cabinet/right
+            yaw: 90
         facing=west,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/oak_bar_cabinet/single
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/oak_bar_cabinet/single
+            yaw: 90
       variants:
         facing=east,position=left:
           appearance: facing=east,position=left
@@ -199,6 +271,8 @@ blocks:
               item: kaleidoscope_world_liquor:oak_bar_cabinet
   kaleidoscope_world_liquor:birch_bar_cabinet:
     settings:
+      can_occlude: false
+      light_block: 0
       item: kaleidoscope_world_liquor:birch_bar_cabinet
       hardness: 2
       resistance: 3
@@ -235,81 +309,101 @@ blocks:
           default: single
       appearances:
         facing=east,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/birch_bar_cabinet/left
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/birch_bar_cabinet/left
+            yaw: 270
         facing=east,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/birch_bar_cabinet/middle
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/birch_bar_cabinet/middle
+            yaw: 270
         facing=east,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/birch_bar_cabinet/right
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/birch_bar_cabinet/right
+            yaw: 270
         facing=east,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/birch_bar_cabinet/single
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/birch_bar_cabinet/single
+            yaw: 270
         facing=north,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/birch_bar_cabinet/left
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/birch_bar_cabinet/left
+            yaw: 180
         facing=north,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/birch_bar_cabinet/middle
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/birch_bar_cabinet/middle
+            yaw: 180
         facing=north,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/birch_bar_cabinet/right
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/birch_bar_cabinet/right
+            yaw: 180
         facing=north,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/birch_bar_cabinet/single
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/birch_bar_cabinet/single
+            yaw: 180
         facing=south,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/birch_bar_cabinet/left
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/birch_bar_cabinet/left
+            yaw: 0
         facing=south,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/birch_bar_cabinet/middle
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/birch_bar_cabinet/middle
+            yaw: 0
         facing=south,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/birch_bar_cabinet/right
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/birch_bar_cabinet/right
+            yaw: 0
         facing=south,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/birch_bar_cabinet/single
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/birch_bar_cabinet/single
+            yaw: 0
         facing=west,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/birch_bar_cabinet/left
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/birch_bar_cabinet/left
+            yaw: 90
         facing=west,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/birch_bar_cabinet/middle
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/birch_bar_cabinet/middle
+            yaw: 90
         facing=west,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/birch_bar_cabinet/right
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/birch_bar_cabinet/right
+            yaw: 90
         facing=west,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/birch_bar_cabinet/single
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/birch_bar_cabinet/single
+            yaw: 90
       variants:
         facing=east,position=left:
           appearance: facing=east,position=left
@@ -351,6 +445,8 @@ blocks:
               item: kaleidoscope_world_liquor:birch_bar_cabinet
   kaleidoscope_world_liquor:spruce_bar_cabinet:
     settings:
+      can_occlude: false
+      light_block: 0
       item: kaleidoscope_world_liquor:spruce_bar_cabinet
       hardness: 2
       resistance: 3
@@ -387,81 +483,101 @@ blocks:
           default: single
       appearances:
         facing=east,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/spruce_bar_cabinet/left
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/spruce_bar_cabinet/left
+            yaw: 270
         facing=east,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/spruce_bar_cabinet/middle
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/spruce_bar_cabinet/middle
+            yaw: 270
         facing=east,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/spruce_bar_cabinet/right
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/spruce_bar_cabinet/right
+            yaw: 270
         facing=east,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/spruce_bar_cabinet/single
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/spruce_bar_cabinet/single
+            yaw: 270
         facing=north,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/spruce_bar_cabinet/left
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/spruce_bar_cabinet/left
+            yaw: 180
         facing=north,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/spruce_bar_cabinet/middle
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/spruce_bar_cabinet/middle
+            yaw: 180
         facing=north,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/spruce_bar_cabinet/right
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/spruce_bar_cabinet/right
+            yaw: 180
         facing=north,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/spruce_bar_cabinet/single
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/spruce_bar_cabinet/single
+            yaw: 180
         facing=south,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/spruce_bar_cabinet/left
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/spruce_bar_cabinet/left
+            yaw: 0
         facing=south,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/spruce_bar_cabinet/middle
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/spruce_bar_cabinet/middle
+            yaw: 0
         facing=south,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/spruce_bar_cabinet/right
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/spruce_bar_cabinet/right
+            yaw: 0
         facing=south,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/spruce_bar_cabinet/single
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/spruce_bar_cabinet/single
+            yaw: 0
         facing=west,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/spruce_bar_cabinet/left
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/spruce_bar_cabinet/left
+            yaw: 90
         facing=west,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/spruce_bar_cabinet/middle
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/spruce_bar_cabinet/middle
+            yaw: 90
         facing=west,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/spruce_bar_cabinet/right
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/spruce_bar_cabinet/right
+            yaw: 90
         facing=west,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/spruce_bar_cabinet/single
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/spruce_bar_cabinet/single
+            yaw: 90
       variants:
         facing=east,position=left:
           appearance: facing=east,position=left
@@ -503,6 +619,8 @@ blocks:
               item: kaleidoscope_world_liquor:spruce_bar_cabinet
   kaleidoscope_world_liquor:dark_oak_bar_cabinet:
     settings:
+      can_occlude: false
+      light_block: 0
       item: kaleidoscope_world_liquor:dark_oak_bar_cabinet
       hardness: 2
       resistance: 3
@@ -539,81 +657,101 @@ blocks:
           default: single
       appearances:
         facing=east,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/dark_oak_bar_cabinet/left
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_bar_cabinet/left
+            yaw: 270
         facing=east,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/dark_oak_bar_cabinet/middle
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_bar_cabinet/middle
+            yaw: 270
         facing=east,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/dark_oak_bar_cabinet/right
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_bar_cabinet/right
+            yaw: 270
         facing=east,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/dark_oak_bar_cabinet/single
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_bar_cabinet/single
+            yaw: 270
         facing=north,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/dark_oak_bar_cabinet/left
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_bar_cabinet/left
+            yaw: 180
         facing=north,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/dark_oak_bar_cabinet/middle
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_bar_cabinet/middle
+            yaw: 180
         facing=north,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/dark_oak_bar_cabinet/right
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_bar_cabinet/right
+            yaw: 180
         facing=north,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/dark_oak_bar_cabinet/single
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_bar_cabinet/single
+            yaw: 180
         facing=south,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/dark_oak_bar_cabinet/left
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_bar_cabinet/left
+            yaw: 0
         facing=south,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/dark_oak_bar_cabinet/middle
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_bar_cabinet/middle
+            yaw: 0
         facing=south,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/dark_oak_bar_cabinet/right
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_bar_cabinet/right
+            yaw: 0
         facing=south,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/dark_oak_bar_cabinet/single
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_bar_cabinet/single
+            yaw: 0
         facing=west,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/dark_oak_bar_cabinet/left
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_bar_cabinet/left
+            yaw: 90
         facing=west,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/dark_oak_bar_cabinet/middle
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_bar_cabinet/middle
+            yaw: 90
         facing=west,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/dark_oak_bar_cabinet/right
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_bar_cabinet/right
+            yaw: 90
         facing=west,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/dark_oak_bar_cabinet/single
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_bar_cabinet/single
+            yaw: 90
       variants:
         facing=east,position=left:
           appearance: facing=east,position=left
@@ -655,6 +793,8 @@ blocks:
               item: kaleidoscope_world_liquor:dark_oak_bar_cabinet
   kaleidoscope_world_liquor:cherry_bar_cabinet:
     settings:
+      can_occlude: false
+      light_block: 0
       item: kaleidoscope_world_liquor:cherry_bar_cabinet
       hardness: 2
       resistance: 3
@@ -691,81 +831,101 @@ blocks:
           default: single
       appearances:
         facing=east,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/cherry_bar_cabinet/left
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/cherry_bar_cabinet/left
+            yaw: 270
         facing=east,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/cherry_bar_cabinet/middle
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/cherry_bar_cabinet/middle
+            yaw: 270
         facing=east,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/cherry_bar_cabinet/right
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/cherry_bar_cabinet/right
+            yaw: 270
         facing=east,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/cherry_bar_cabinet/single
-            y: 90
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/cherry_bar_cabinet/single
+            yaw: 270
         facing=north,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/cherry_bar_cabinet/left
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/cherry_bar_cabinet/left
+            yaw: 180
         facing=north,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/cherry_bar_cabinet/middle
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/cherry_bar_cabinet/middle
+            yaw: 180
         facing=north,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/cherry_bar_cabinet/right
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/cherry_bar_cabinet/right
+            yaw: 180
         facing=north,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/cherry_bar_cabinet/single
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/cherry_bar_cabinet/single
+            yaw: 180
         facing=south,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/cherry_bar_cabinet/left
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/cherry_bar_cabinet/left
+            yaw: 0
         facing=south,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/cherry_bar_cabinet/middle
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/cherry_bar_cabinet/middle
+            yaw: 0
         facing=south,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/cherry_bar_cabinet/right
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/cherry_bar_cabinet/right
+            yaw: 0
         facing=south,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/cherry_bar_cabinet/single
-            y: 180
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/cherry_bar_cabinet/single
+            yaw: 0
         facing=west,position=left:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/cherry_bar_cabinet/left
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/cherry_bar_cabinet/left
+            yaw: 90
         facing=west,position=middle:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/cherry_bar_cabinet/middle
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/cherry_bar_cabinet/middle
+            yaw: 90
         facing=west,position=right:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/cherry_bar_cabinet/right
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/cherry_bar_cabinet/right
+            yaw: 90
         facing=west,position=single:
-          auto_state: solid
-          model:
-            path: kaleidoscope_world_liquor:block/brew/cherry_bar_cabinet/single
-            y: 270
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_world_liquor/visual/brew/cherry_bar_cabinet/single
+            yaw: 90
       variants:
         facing=east,position=left:
           appearance: facing=east,position=left
@@ -955,3 +1115,34 @@ kaleidoscope_tavern:cabinet_items:
       kaleidoscope_world_liquor:sour_plum: show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/sour_plum/1
       kaleidoscope_world_liquor:spiryt_vodka: show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/spiryt_vodka/1
       kaleidoscope_world_liquor:strongbow: show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/strongbow/1
+
+# Open geometry must not cull adjacent faces. Use the original block meshes as display items.
+config_factory#bar_cabinets_visuals:
+  instances:
+    - path: brew/birch_bar_cabinet/left
+    - path: brew/birch_bar_cabinet/middle
+    - path: brew/birch_bar_cabinet/right
+    - path: brew/birch_bar_cabinet/single
+    - path: brew/cherry_bar_cabinet/left
+    - path: brew/cherry_bar_cabinet/middle
+    - path: brew/cherry_bar_cabinet/right
+    - path: brew/cherry_bar_cabinet/single
+    - path: brew/dark_oak_bar_cabinet/left
+    - path: brew/dark_oak_bar_cabinet/middle
+    - path: brew/dark_oak_bar_cabinet/right
+    - path: brew/dark_oak_bar_cabinet/single
+    - path: brew/oak_bar_cabinet/left
+    - path: brew/oak_bar_cabinet/middle
+    - path: brew/oak_bar_cabinet/right
+    - path: brew/oak_bar_cabinet/single
+    - path: brew/spruce_bar_cabinet/left
+    - path: brew/spruce_bar_cabinet/middle
+    - path: brew/spruce_bar_cabinet/right
+    - path: brew/spruce_bar_cabinet/single
+  blueprint:
+    items:
+      show:kaleidoscope_world_liquor/visual/${path}:
+        material: minecraft:paper
+        model: kaleidoscope_world_liquor:block/${path}
+        data:
+          item_name: <!i><gray>展示模型

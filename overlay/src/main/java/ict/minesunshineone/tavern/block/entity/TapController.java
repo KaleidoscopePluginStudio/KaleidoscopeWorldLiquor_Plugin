@@ -84,6 +84,13 @@ public final class TapController extends WorkstationController {
         var entity = blockEntity.world.getBlockEntityAtIfLoaded(root);
         return entity == null ? null : entity.controller.get(BarrelController.class, 0);
     }
+    private static boolean isWaterlogged(ImmutableBlockState state) {
+        // A neighboring custom block may use a non-Boolean legacy water flag.
+        var property = state.getProperty("waterlogged");
+        if (property == null) return false;
+        Object value = state.get(property);
+        return Boolean.TRUE.equals(value) || "true".equals(value);
+    }
     private Flow flow() {
         BlockPos source = blockEntity.pos.relative(facing().opposite()), below = blockEntity.pos.below();
         if (!owned(source) || !owned(below)) return null;
@@ -96,7 +103,7 @@ public final class TapController extends WorkstationController {
         }
         BlockData sourceData = attached.getBlockData();
         boolean wet = custom == null ? sourceData instanceof Waterlogged water && water.isWaterlogged()
-                : custom.get(custom.<Boolean>getProperty("waterlogged"), false);
+                : isWaterlogged(custom);
         String id = custom == null ? attached.getType().getKey().toString() : custom.owner().value().id().asString();
         var rule = tavern().tapSources().get(id, wet);
         if (rule == null) return null;
