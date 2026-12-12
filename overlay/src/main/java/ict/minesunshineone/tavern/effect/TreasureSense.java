@@ -150,5 +150,5 @@ final class TreasureSense implements Listener,AutoCloseable {
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void teleport(PlayerTeleportEvent event) {clear(event.getPlayer());}
     @EventHandler(priority=EventPriority.MONITOR) public void world(PlayerChangedWorldEvent event) {clear(event.getPlayer());}
     @EventHandler(priority=EventPriority.MONITOR) public void respawn(PlayerRespawnEvent event) {clear(event.getPlayer());}
-    @Override public void close() {closed=true;for(Session row:sessions.values()) row.close();sessions.clear();}
+    @Override public void close() {closed=true;org.bukkit.event.HandlerList.unregisterAll(this);for(Session row:sessions.values()) row.close();sessions.clear();}
 }

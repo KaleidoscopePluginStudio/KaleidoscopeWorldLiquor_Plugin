@@ -3,8 +3,13 @@ package ict.minesunshineone.tavern.compat;
 import ict.minesunshineone.tavern.plugin.KaleidoscopeTavernPlugin;
 import ict.minesunshineone.tavern.recipe.StringLightRules;
 import io.papermc.paper.event.player.PlayerInventorySlotChangeEvent;
+import net.kaleidoscope.lib.compat.DataComponentCompat;
 import net.kaleidoscope.lib.scheduler.SafeScheduler;
+import net.kaleidoscope.lib.util.AtomicFiles;
+import net.kyori.adventure.text.Component;
 import net.momirealms.craftengine.bukkit.api.CraftEngineItems;
+import net.momirealms.craftengine.core.item.Item;
+import net.momirealms.craftengine.core.util.VersionHelper;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -23,9 +28,25 @@ import java.util.*;
 import java.util.zip.ZipInputStream;
 
 /** Missing labels/use components are repaired without replacing quality, contents or renamed items. */
-public final class ItemLabels implements Listener {
+public final class ItemLabels implements Listener, AutoCloseable {
     private static final Set<String> JUICE = Set.of("grape_bucket","ice_grape_bucket","gold_grape_bucket","green_grape_bucket","sweet_berries_bucket","glow_berries_bucket");
-    private static final Map<Object,ItemStack> TEMPLATES = new java.util.concurrent.ConcurrentHashMap<>();
+    private record TemplateProfile(
+            ItemStack template,
+            boolean hasItemName,
+            Component itemName,
+            boolean hasLore,
+            List<Component> lore,
+            boolean light,
+            boolean juice,
+            boolean twilightFood,
+            boolean drinkTemplate,
+            Object exactConsumable,
+            String expectedSound,
+            Object expectedSoundRaw,
+            boolean expectedHasParticles,
+            int maxStackSize
+    ) { }
+    private static final Map<String,TemplateProfile> PROFILES = new java.util.concurrent.ConcurrentHashMap<>();
     private final KaleidoscopeTavernPlugin plugin;
     private final long activation;
     public ItemLabels(KaleidoscopeTavernPlugin plugin){this.plugin=plugin;activation=plugin.activation();}
@@ -34,35 +55,82 @@ public final class ItemLabels implements Listener {
     private static boolean juice(String id){return id.startsWith("kaleidoscope_tavern:")&&JUICE.contains(id.substring(id.indexOf(':')+1));}
     private static boolean twilightFood(String id){return switch(id){case "kaleidoscope_twilight:liangshan_ice_cone","kaleidoscope_twilight:kita_stuffed_crisp","kaleidoscope_twilight:pochi_pudding","kaleidoscope_twilight:magic_crispy_corner"->true;default->false;};}
     private static boolean candidate(ItemStack item){return item!=null&&!item.isEmpty()&&(item.getType()==Material.PAPER||item.getType()==Material.APPLE);}
+    private static Object exactConsumable(ItemStack stack){
+        if(!VersionHelper.isOrAbove1_21_2||stack==null||stack.isEmpty())return null;
+        Item wrapped=DataComponentCompat.wrap(stack);
+        return wrapped==null?null:wrapped.getExactComponent(DataComponentKeys.CONSUMABLE);
+    }
+    private static TemplateProfile profile(String id,java.util.function.Supplier<ItemStack> factory){
+        return PROFILES.computeIfAbsent(id,unused->{
+            ItemStack template=factory.get();
+            var templateMeta=template.getItemMeta();
+            boolean hasName=templateMeta!=null&&templateMeta.hasItemName();
+            Component name=hasName?templateMeta.itemName():null;
+            boolean hasLore=templateMeta!=null&&templateMeta.hasLore();
+            List<Component> lore=hasLore?List.copyOf(Objects.requireNonNull(templateMeta.lore())):List.of();
+            boolean light=StringLightRules.light(id);
+            boolean bucket=juice(id);
+            boolean twilight=twilightFood(id);
+            Object exact=exactConsumable(template);
+            Map<String,Object> expected=TavernDataComponents.consumableMap(template);
+            boolean drink=expected!=null&&"drink".equals(TavernDataComponents.consumableAnimation(expected))&&TavernDataComponents.consumableSeconds(expected)==1.6f;
+            String expectedSound=drink?TavernDataComponents.consumableSound(expected):null;
+            Object expectedSoundRaw=drink?expected.get("sound"):null;
+            boolean expectedParticles=!drink||TavernDataComponents.consumableHasParticles(expected);
+            return new TemplateProfile(template,hasName,name,hasLore,lore,light,bucket,twilight,drink,exact,expectedSound,expectedSoundRaw,expectedParticles,template.getMaxStackSize());
+        });
+    }
+    private static boolean needsRepair(ItemStack item,TemplateProfile profile){
+        var meta=item.hasItemMeta()?item.getItemMeta():null;
+        if(profile.hasItemName&&(meta==null||(!meta.hasItemName()&&!meta.hasDisplayName())))return true;
+        if((profile.juice||profile.twilightFood)&&profile.hasLore&&(meta==null||!meta.hasLore()))return true;
+        if(profile.light&&VersionHelper.isOrAbove1_21_2&&!TavernDataComponents.hasEquippable(item))return true;
+        if(profile.juice){
+            if(!TavernDataComponents.hasConsumable(item))return true;
+            if(VersionHelper.isOrAbove1_21_2&&!TavernDataComponents.hasUseRemainder(item))return true;
+            if(item.getMaxStackSize()==64&&item.getAmount()<=16&&profile.maxStackSize==16)return true;
+        }
+        if(profile.drinkTemplate&&VersionHelper.isOrAbove1_21_2){
+            Object currentExact=exactConsumable(item);
+            if(currentExact!=null&&!Objects.equals(currentExact,profile.exactConsumable))return true;
+        }
+        return false;
+    }
     static ItemStack prepare(ItemStack original){
         if(!candidate(original))return null;
-        var definition=CraftEngineItems.byItemStack(original);if(definition==null||!owned(definition.id().asString()))return null;
-        if(original.getType()!=Material.PAPER&&!twilightFood(definition.id().asString()))return null;
-        var template=TEMPLATES.computeIfAbsent(definition,unused->definition.buildBukkitItem());
-        var templateMeta=template.getItemMeta();
+        var definition=CraftEngineItems.byItemStack(original);if(definition==null)return null;
+        String id=definition.id().asString();if(!owned(id))return null;
+        if(original.getType()!=Material.PAPER&&!twilightFood(id))return null;
+        TemplateProfile profile=profile(id,definition::buildBukkitItem);
+        if(!needsRepair(original,profile))return null;
+        ItemStack template=profile.template;
         ItemStack result=original.clone();var meta=result.getItemMeta();boolean changed=false;
-        if(!meta.hasItemName()&&!meta.hasDisplayName()&&templateMeta.hasItemName()){meta.itemName(templateMeta.itemName());changed=true;}
-        if((juice(definition.id().asString())||twilightFood(definition.id().asString()))&&!meta.hasLore()&&templateMeta.hasLore()){meta.lore(templateMeta.lore());changed=true;}
+        if(profile.hasItemName&&!meta.hasItemName()&&!meta.hasDisplayName()){meta.itemName(profile.itemName);changed=true;}
+        if((profile.juice||profile.twilightFood)&&profile.hasLore&&!meta.hasLore()){meta.lore(profile.lore);changed=true;}
         if(changed)result.setItemMeta(meta);
-        if(StringLightRules.light(definition.id().asString())&&!TavernDataComponents.hasEquippable(original)){
+        if(profile.light&&VersionHelper.isOrAbove1_21_2&&!TavernDataComponents.hasEquippable(original)){
             if(TavernDataComponents.copyExactComponent(template,result,DataComponentKeys.EQUIPPABLE))changed=true;
         }
-        Map<String,Object> expected=TavernDataComponents.consumableMap(template);
-        Map<String,Object> current=TavernDataComponents.consumableMap(original);
-        boolean bucket=juice(definition.id().asString());
-        if(expected!=null&&"drink".equals(TavernDataComponents.consumableAnimation(expected))&&TavernDataComponents.consumableSeconds(expected)==1.6f){
-            if(current==null&&bucket){if(TavernDataComponents.copyExactComponent(template,result,DataComponentKeys.CONSUMABLE))changed=true;}
-            else if(current!=null&&"drink".equals(TavernDataComponents.consumableAnimation(current))&&TavernDataComponents.consumableSeconds(current)==1.6f){
-                boolean update=false;
-                String currentSound=TavernDataComponents.consumableSound(current);
-                String expectedSound=TavernDataComponents.consumableSound(expected);
-                if("minecraft:entity.generic.eat".equals(currentSound)&&!Objects.equals(currentSound,expectedSound)){current.put("sound",expected.get("sound"));update=true;}
-                if(TavernDataComponents.consumableHasParticles(current)&&!TavernDataComponents.consumableHasParticles(expected)){current.put("has_consume_particles",false);update=true;}
-                if(update){TavernDataComponents.setConsumableMap(result,current);changed=true;}
+        if(profile.juice&&!VersionHelper.isOrAbove1_21_2&&!TavernDataComponents.hasConsumable(original)){
+            if(TavernDataComponents.copyExactComponent(template,result,DataComponentKeys.FOOD))changed=true;
+        }
+        if(profile.drinkTemplate&&VersionHelper.isOrAbove1_21_2){
+            Object currentExact=exactConsumable(original);
+            if(currentExact==null&&profile.juice){
+                if(TavernDataComponents.copyExactComponent(template,result,DataComponentKeys.CONSUMABLE))changed=true;
+            }else if(currentExact!=null&&!Objects.equals(currentExact,profile.exactConsumable)){
+                Map<String,Object> current=TavernDataComponents.consumableMap(original);
+                if(current!=null&&"drink".equals(TavernDataComponents.consumableAnimation(current))&&TavernDataComponents.consumableSeconds(current)==1.6f){
+                    boolean update=false;
+                    String currentSound=TavernDataComponents.consumableSound(current);
+                    if("minecraft:entity.generic.eat".equals(currentSound)&&!Objects.equals(currentSound,profile.expectedSound)){current.put("sound",profile.expectedSoundRaw);update=true;}
+                    if(TavernDataComponents.consumableHasParticles(current)&&!profile.expectedHasParticles){current.put("has_consume_particles",false);update=true;}
+                    if(update){TavernDataComponents.setConsumableMap(result,current);changed=true;}
+                }
             }
-            if(bucket){
+            if(profile.juice){
                 if(!TavernDataComponents.hasUseRemainder(original)&&TavernDataComponents.copyExactComponent(template,result,DataComponentKeys.USE_REMAINDER))changed=true;
-                if(original.getMaxStackSize()==64&&original.getAmount()<=16&&template.getMaxStackSize()==16){TavernDataComponents.setMaxStackSize(result,16);changed=true;}
+                if(original.getMaxStackSize()==64&&original.getAmount()<=16&&profile.maxStackSize==16){TavernDataComponents.setMaxStackSize(result,16);changed=true;}
             }
         }
         return changed?result:null;
@@ -70,17 +138,20 @@ public final class ItemLabels implements Listener {
     private void slot(Player player,int slot){
         if(!active()||!Bukkit.isOwnedByCurrentRegion(player)||slot<0||slot>=player.getInventory().getSize())return;
         ItemStack current=player.getInventory().getItem(slot);if(!candidate(current))return;
-        ItemStack original=current.clone(),fixed=prepare(original);if(fixed==null)return;
-        if(active()&&Objects.equals(player.getInventory().getItem(slot),original))player.getInventory().setItem(slot,fixed);
+        ItemStack fixed=prepare(current);if(fixed==null)return;
+        if(active()&&Objects.equals(player.getInventory().getItem(slot),current))player.getInventory().setItem(slot,fixed);
     }
     private void scan(Player player){if(!active()||!Bukkit.isOwnedByCurrentRegion(player))return;for(int i=0;i<player.getInventory().getSize();i++)slot(player,i);}
-    public static void clearTemplates(){TEMPLATES.clear();}
-    public void start(){TEMPLATES.clear();Bukkit.getPluginManager().registerEvents(this,plugin);for(Player player:Bukkit.getOnlinePlayers())SafeScheduler.runEntity(plugin,player,()->scan(player));}
+    public static void clearTemplates(){PROFILES.clear();}
+    public void start(){PROFILES.clear();Bukkit.getPluginManager().registerEvents(this,plugin);for(Player player:Bukkit.getOnlinePlayers())SafeScheduler.runEntity(plugin,player,()->scan(player));}
+    @Override public void close(){HandlerList.unregisterAll(this);PROFILES.clear();}
     @EventHandler public void join(PlayerJoinEvent event){SafeScheduler.runEntity(plugin,event.getPlayer(),()->scan(event.getPlayer()));}
-    @EventHandler public void reload(net.momirealms.craftengine.bukkit.api.event.CraftEngineReloadEvent event){TEMPLATES.clear();for(Player player:Bukkit.getOnlinePlayers())SafeScheduler.runEntity(plugin,player,()->scan(player));}
+    @EventHandler public void reload(net.momirealms.craftengine.bukkit.api.event.CraftEngineReloadEvent event){PROFILES.clear();for(Player player:Bukkit.getOnlinePlayers())SafeScheduler.runEntity(plugin,player,()->scan(player));}
     @EventHandler(priority=EventPriority.MONITOR) public void changed(PlayerInventorySlotChangeEvent event){
         if(!active())return;var item=event.getNewItemStack();if(!candidate(item))return;var definition=CraftEngineItems.byItemStack(item);
-        if(definition==null||!owned(definition.id().asString())||(item.getType()!=Material.PAPER&&!twilightFood(definition.id().asString())))return;
+        if(definition==null)return;
+        String id=definition.id().asString();
+        if(!owned(id)||(item.getType()!=Material.PAPER&&!twilightFood(id))||!needsRepair(item,profile(id,definition::buildBukkitItem)))return;
         int slot=event.getSlot();SafeScheduler.runEntity(plugin,event.getPlayer(),()->slot(event.getPlayer(),slot));
     }
     public static int migrate(Path pack,InputStream source)throws IOException{
@@ -104,7 +175,11 @@ public final class ItemLabels implements Listener {
                 continue;
             }
             String text=new String(template,StandardCharsets.UTF_8);if(!text.startsWith("items:")&&!text.contains("\nitems:"))continue;var yaml=yaml();Node defaults=load(yaml,text),fresh=child(defaults,"items");if(!(fresh instanceof MappingNode items))continue;
-            byte[] before=Files.readAllBytes(file);Node current=load(yaml,new String(before,StandardCharsets.UTF_8)),installed=child(current,"items");boolean changed=false;
+            byte[] before=Files.readAllBytes(file);
+            String original=new String(before,StandardCharsets.UTF_8);
+            Node current=load(yaml,original),installed=child(current,"items");
+            int previousCount=count;
+            boolean changed=false, componentsChanged=false;
             for(NodeTuple entryNode:items.getValue()){
                 if(!(entryNode.getKeyNode() instanceof ScalarNode key))continue;String id=key.getValue();if(!owned(id))continue;
                 Node section=child(installed,id),data=child(section,"data"),label=child(child(entryNode.getValueNode(),"data"),"item_name");if(!(section instanceof MappingNode item)||data!=null&&!(data instanceof MappingNode)||!(label instanceof ScalarNode expected))continue;
@@ -129,9 +204,17 @@ public final class ItemLabels implements Listener {
                     }
                 }
                 var upgraded=useComponents(id,(MappingNode)child(installed,id),entryNode.getValueNode());
-                if(upgraded!=null){put((MappingNode)installed,id,upgraded);changed=true;count++;}
+                if(upgraded!=null){put((MappingNode)installed,id,upgraded);changed=true;componentsChanged=true;count++;}
             }
-            if(changed){var writer=new StringWriter();yaml.serialize(current,writer);save(file,before,writer.toString());}
+            if(changed){
+                String output=render(yaml,current);
+                // Recover the managed bytes only when undoing the old serializer's output leaves
+                // exactly the bundled document, including its comments, scalar styles and order.
+                if (componentsChanged && output.equals(render(yaml, defaults))
+                        && original.equals(render(yaml, load(yaml, original)))) output = text;
+                if (output.equals(original)) count = previousCount;
+                else save(file, before, output);
+            }
         }}return count+migrateCocktailTraits(root,cocktailTemplates);
     }
     private static Set<String> legacyCocktailItems(Path root)throws IOException{
@@ -163,36 +246,159 @@ public final class ItemLabels implements Listener {
         }
         return changed;
     }
-    private static MappingNode useComponents(String id,MappingNode installed,Node fresh)throws IOException{
-        Node defaults=child(fresh,"data"),components=child(defaults,"components"),consume=child(components,"minecraft:consumable");
-        Node equipment=child(components,"minecraft:equippable");
-        boolean wearable=StringLightRules.light(id)&&equipment instanceof MappingNode;
-        boolean drink=child(consume,"animation") instanceof ScalarNode animation&&animation.getValue().equals("drink")&&child(consume,"consume_seconds") instanceof ScalarNode duration&&duration.getValue().equals("1.6");
-        if(!drink&&!wearable)return null;
-        Node oldData=child(installed,"data");if(oldData!=null&&!(oldData instanceof MappingNode))return null;
-        var data=oldData==null?new MappingNode(Tag.MAP,new ArrayList<>(),DumperOptions.FlowStyle.BLOCK):copy((MappingNode)oldData);
-        Node oldComponents=child(data,"components");if(oldComponents!=null&&!(oldComponents instanceof MappingNode))return null;
-        var next=oldComponents==null?new MappingNode(Tag.MAP,new ArrayList<>(),DumperOptions.FlowStyle.BLOCK):copy((MappingNode)oldComponents);
-        Node previous=child(next,"minecraft:consumable");boolean changed=false;
-        if(wearable&&child(next,"minecraft:equippable")==null){put(next,"minecraft:equippable",equipment);changed=true;}
-        if(drink&&previous==null&&juice(id)){put(next,"minecraft:consumable",consume);changed=true;}
-        else if(drink&&previous instanceof MappingNode value){
-            var repaired=copy(value);boolean update=false;
-            for(String key:List.of("sound","has_consume_particles"))if(child(value,key)==null&&child(consume,key)!=null){put(repaired,key,child(consume,key));update=true;}
-            if(update){put(next,"minecraft:consumable",repaired);changed=true;}
+    private static final String MODERN = "$$>=1.21.2", LEGACY = "$$<1.21.2";
+    private static final String CONSUMABLE = "minecraft:consumable", EQUIPPABLE = "minecraft:equippable", FOOD = "minecraft:food";
+
+    private static MappingNode useComponents(String id, MappingNode installed, Node fresh) throws IOException {
+        Node defaults = child(fresh, "data"), components = child(defaults, "components");
+        boolean light = StringLightRules.light(id), bucket = juice(id);
+        String key = light ? EQUIPPABLE : CONSUMABLE;
+        Node expected = useValue(components, key);
+        if (!(expected instanceof MappingNode) || (!light && !drink(expected, false))) return null;
+
+        var data = editable(child(installed, "data"));
+        if (data == null || otherDefinition(data, "components", null)) return null;
+        var next = editable(child(data, "components"));
+        if (next == null || conflict(next, key, expected)) return null;
+        Node current = useValue(next, key);
+        // Only buckets and lights historically gained a missing component. Do not enable other items.
+        if (current == null && !light && !bucket) return null;
+        if (current != null && !(current instanceof MappingNode)) return null;
+        Node value = current == null ? expected : current;
+        boolean standardDrink = !light && (current == null || drink(current, true));
+        if (standardDrink && current instanceof MappingNode existing) {
+            var repaired = copy(existing);
+            boolean update = fill(repaired, expected, "sound");
+            update |= fill(repaired, expected, "has_consume_particles");
+            if (update) value = repaired;
         }
-        if(juice(id)){
-            if(child(next,"minecraft:max_stack_size")==null){put(next,"minecraft:max_stack_size",child(components,"minecraft:max_stack_size"));changed=true;}
-            if(child(data,"use_remainder")==null){put(data,"use_remainder",child(defaults,"use_remainder"));changed=true;}
-            if(child(data,"lore")==null&&child(defaults,"lore")!=null){put(data,"lore",child(defaults,"lore"));changed=true;}
+        boolean changed = writeUse(next, components, key, value);
+        if (!light) {
+            Node remainder = useValue(defaults, "use_remainder");
+            if (remainder != null) {
+                if (conflict(data, "use_remainder", remainder)) return null;
+                Node old = useValue(data, "use_remainder");
+                if (old != null || bucket) changed |= writeUse(data, defaults, "use_remainder", old == null ? remainder : old);
+            }
+            // Some drinks also have modern food. Only relocate a known stock definition;
+            // custom unversioned food already applies on old versions and must not be shadowed.
+            Node food = child(next, FOOD), modernFood = child(child(components, MODERN), FOOD);
+            if (standardDrink && sameDefaults(food, modernFood) && child(child(next, MODERN), FOOD) == null) {
+                changed |= writeUse(next, components, FOOD, food);
+            }
+            Node legacyFood = child(child(components, LEGACY), FOOD);
+            if (standardDrink && legacyFood instanceof MappingNode && child(next, FOOD) == null
+                    && !otherDefinition(next, FOOD, MODERN)) {
+                var legacy = editable(child(next, LEGACY));
+                if (legacy == null) return null;
+                put(legacy, FOOD, legacyFood);
+                put(next, LEGACY, legacy);
+                changed = true;
+            }
         }
-        var item=copy(installed);
-        if(juice(id)){
-            Node oldSettings=child(installed,"settings");
-            if(oldSettings==null||oldSettings instanceof MappingNode){var settings=oldSettings==null?new MappingNode(Tag.MAP,new ArrayList<>(),DumperOptions.FlowStyle.BLOCK):copy((MappingNode)oldSettings);
-                if(child(settings,"craft_remainder")==null){put(settings,"craft_remainder",child(child(fresh,"settings"),"craft_remainder"));put(item,"settings",settings);changed=true;}}
+        var item = copy(installed);
+        if (bucket) {
+            changed |= fill(next, components, "minecraft:max_stack_size");
+            changed |= fill(data, defaults, "lore");
+            var settings = editable(child(installed, "settings"));
+            if (settings != null && fill(settings, child(fresh, "settings"), "craft_remainder")) {
+                put(item, "settings", settings);
+                changed = true;
+            }
         }
-        if(!changed)return null;put(data,"components",next);put(item,"data",data);return item;
+        if (!changed) return null;
+        put(data, "components", next);
+        put(item, "data", data);
+        return item;
+    }
+
+    private static boolean drink(Node node, boolean allowMissing) throws IOException {
+        Node animation = child(node, "animation"), duration = child(node, "consume_seconds");
+        return (animation == null ? allowMissing : animation instanceof ScalarNode type && type.getValue().equals("drink"))
+                && (duration == null ? allowMissing : duration instanceof ScalarNode seconds && seconds.getValue().equals("1.6"));
+    }
+
+    private static MappingNode editable(Node node) {
+        if (node == null) return new MappingNode(Tag.MAP, new ArrayList<>(), DumperOptions.FlowStyle.BLOCK);
+        return node instanceof MappingNode map ? copy(map) : null;
+    }
+
+    private static Node useValue(Node parent, String key) throws IOException {
+        Node guarded = child(child(parent, MODERN), key);
+        return guarded != null ? guarded : child(parent, key);
+    }
+
+    // Do not shadow a shorthand component or a condition we cannot safely merge.
+    private static boolean otherDefinition(MappingNode parent, String key, String allowedGuard) throws IOException {
+        String alias = key.startsWith("minecraft:") ? key.substring("minecraft:".length()) : null;
+        if (alias != null && child(parent, alias) != null) return true;
+        for (NodeTuple pair : parent.getValue()) {
+            if (!(pair.getKeyNode() instanceof ScalarNode name) || !name.getValue().startsWith("$$")) continue;
+            if (alias != null && child(pair.getValueNode(), alias) != null) return true;
+            if (!name.getValue().equals(allowedGuard) && child(pair.getValueNode(), key) != null) return true;
+        }
+        return false;
+    }
+
+    private static boolean fill(MappingNode target, Node defaults, String key) throws IOException {
+        Node value = child(defaults, key);
+        if (value == null || child(target, key) != null || otherDefinition(target, key, null)) return false;
+        put(target, key, value);
+        return true;
+    }
+
+    // The faulty migration copied scalar-only stock maps beside their guarded originals.
+    // Check both copies, including scalar types and extra keys, before dropping anything.
+    private static boolean sameDefaults(Node value, Node expected) throws IOException {
+        if (!(value instanceof MappingNode actual) || !(expected instanceof MappingNode stock)
+                || !actual.getTag().equals(stock.getTag()) || actual.getValue().size() != stock.getValue().size()) return false;
+        for (NodeTuple pair : stock.getValue()) {
+            if (!(pair.getKeyNode() instanceof ScalarNode key) || !(pair.getValueNode() instanceof ScalarNode field)
+                    || !(child(actual, key.getValue()) instanceof ScalarNode found)
+                    || !found.getTag().equals(field.getTag()) || !found.getValue().equals(field.getValue())) return false;
+        }
+        return true;
+    }
+
+    private static boolean conflict(MappingNode parent, String key, Node expected) throws IOException {
+        Node modern = child(parent, MODERN);
+        if (modern != null && !(modern instanceof MappingNode)) return true;
+        if (otherDefinition(parent, key, MODERN)) return true;
+        Node direct = child(parent, key), guarded = child(modern, key);
+        return direct != null && guarded != null && !(sameDefaults(direct, expected) && sameDefaults(guarded, expected));
+    }
+
+    // Work on detached maps only. Keep the existing key (including its comments) when moving it.
+    private static boolean writeUse(MappingNode parent, Node defaults, String key, Node value) throws IOException {
+        Node direct = child(parent, key), modern = child(parent, MODERN), guarded = child(modern, key);
+        boolean useGuard = guarded != null || child(child(defaults, MODERN), key) != null
+                || (direct == null && (modern != null || child(parent, LEGACY) != null));
+        if (!useGuard) {
+            if (value == direct) return false;
+            put(parent, key, value);
+            return true;
+        }
+        if (direct == null && value == guarded) return false;
+        var branch = editable(modern);
+        if (direct != null) {
+            for (var it = parent.getValue().iterator(); it.hasNext();) {
+                NodeTuple entry = it.next();
+                if (entry.getKeyNode() instanceof ScalarNode name && name.getValue().equals(key)) {
+                    if (guarded == null) branch.getValue().add(entry);
+                    it.remove();
+                    break;
+                }
+            }
+        }
+        put(branch, key, value);
+        put(parent, MODERN, branch);
+        return true;
+    }
+
+    private static String render(Yaml yaml, Node node) {
+        var writer = new StringWriter();
+        yaml.serialize(node, writer);
+        return writer.toString();
     }
     // CE permits an empty block-state key; Bukkit's path-based configuration cannot preserve it.
     static Yaml yaml(){var loader=new LoaderOptions();loader.setProcessComments(true);var dumper=new DumperOptions();dumper.setProcessComments(true);return new Yaml(new org.yaml.snakeyaml.constructor.SafeConstructor(loader),new org.yaml.snakeyaml.representer.Representer(dumper),dumper,loader);}
@@ -203,6 +409,6 @@ public final class ItemLabels implements Listener {
     private static void save(Path file,byte[] before,String value)throws IOException{
         String hash;try{hash=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(before)).substring(0,16);}catch(NoSuchAlgorithmException error){throw new IllegalStateException(error);}
         Path backup=file.resolveSibling(file.getFileName()+".pre-item-labels-"+hash+".bak");if(Files.exists(backup)){if(!Arrays.equals(Files.readAllBytes(backup),before))throw new IOException("Conflicting item-label backup");}else Files.write(backup,before,StandardOpenOption.CREATE_NEW);
-        Path temp=Files.createTempFile(file.getParent(),"item-labels-",".tmp");try{Files.writeString(temp,value,StandardCharsets.UTF_8);if(!Arrays.equals(Files.readAllBytes(file),before))throw new IOException("Item configuration changed during migration");try{Files.move(temp,file,StandardCopyOption.REPLACE_EXISTING,StandardCopyOption.ATOMIC_MOVE);}catch(AtomicMoveNotSupportedException unsupported){Files.move(temp,file,StandardCopyOption.REPLACE_EXISTING);}}finally{Files.deleteIfExists(temp);}
+        Path temp=Files.createTempFile(file.getParent(),"item-labels-",".tmp");try{Files.writeString(temp,value,StandardCharsets.UTF_8);if(!Arrays.equals(Files.readAllBytes(file),before))throw new IOException("Item configuration changed during migration");AtomicFiles.moveReplace(temp,file);}finally{Files.deleteIfExists(temp);}
     }
 }

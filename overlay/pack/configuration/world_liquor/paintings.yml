@@ -844,20 +844,8 @@ recipes:
       - minecraft:magenta_dye
     result:
       id: kaleidoscope_tavern:cha_painting
-  kaleidoscope_world_liquor:painting/chen_painting:
-    type: shapeless
-    ingredients:
-      - minecraft:item_frame
-      - minecraft:light_blue_dye
-    result:
-      id: kaleidoscope_tavern:chen_painting
-  kaleidoscope_world_liquor:painting/dream_painting:
-    type: shapeless
-    ingredients:
-      - minecraft:item_frame
-      - minecraft:lime_dye
-    result:
-      id: kaleidoscope_tavern:dream_painting
+  # The base pack owns light-blue/lime dye recipes. Use the reversible conversions
+  # in painting_reframes.yml for the two alternate paintings.
   kaleidoscope_world_liquor:painting/qxxy_painting:
     type: shapeless
     ingredients:

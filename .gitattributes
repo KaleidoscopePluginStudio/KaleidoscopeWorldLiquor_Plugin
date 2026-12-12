@@ -114,3 +114,5 @@
 
 # This managed Kitchen variant shares byte-level fingerprints with its embedded package.
 /packs/kaleidoscope_chinesefood/compat/kitchen-crafting.yml text eol=lf
+
+/gradle/tavern-7f958dc.patch text eol=lf whitespace=-blank-at-eol

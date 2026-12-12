@@ -1,5 +1,6 @@
 package ict.minesunshineone.tavern.compat;
 
+import net.kaleidoscope.lib.util.AtomicFiles;
 import org.yaml.snakeyaml.nodes.MappingNode;
 import org.yaml.snakeyaml.nodes.ScalarNode;
 import java.io.IOException;
@@ -62,7 +63,7 @@ public final class FixedChairMigration {
         try{
             Files.writeString(temp,result,StandardCharsets.UTF_8);
             if(!Arrays.equals(Files.readAllBytes(file),before))throw new IOException("Chair configuration changed during migration");
-            Files.move(temp,file,StandardCopyOption.REPLACE_EXISTING,StandardCopyOption.ATOMIC_MOVE);
+            AtomicFiles.moveReplace(temp,file);
         }finally{Files.deleteIfExists(temp);}
     }
 }

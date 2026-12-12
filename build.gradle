@@ -17,7 +17,7 @@ def serverHome = file(serverDir.orElse('local-server').get())
 def detectServerJar = { File home ->
     def dir = new File(home, 'versions/26.3')
     if (!dir.isDirectory()) return ''
-    for (def name : ['paper-26.3.jar', 'shiroha-26.3.jar']) {
+    for (def name : ['paper-26.3.jar']) {
         def candidate = new File(dir, name)
         if (candidate.isFile()) return candidate.absolutePath
     }
@@ -45,7 +45,13 @@ def baseTavernPath = providers.gradleProperty('baseTavernDir').orElse('base-tave
 def baseTavern = layout.projectDirectory.dir(baseTavernPath ? baseTavernPath : 'base-tavern')
 def overlay = layout.projectDirectory.dir('overlay')
 def assembledTree = layout.buildDirectory.dir('generated/world-liquor-source')
+// Temporary delta only for the pre-RecipeHub pinned base, never applied to the checkout.
+// Drop this delta once both release branches point at a base containing TavernRecipeHub.
+def legacyBase = !baseTavern.file('src/main/java/ict/minesunshineone/tavern/recipe/TavernRecipeHub.java').asFile.isFile()
+def baseDelta = layout.projectDirectory.file('gradle/tavern-7f958dc.patch')
 def generateSource = tasks.register('generateWorldLiquorSource', Sync) {
+    inputs.property('legacyBase', legacyBase)
+    if (legacyBase) inputs.file(baseDelta)
     // The pinned public Tavern submodule supplies shared code; private overrides restore the
     // integrated World Liquor providers and mixed definitions without vendoring base code.
     doFirst {
@@ -67,6 +73,24 @@ def generateSource = tasks.register('generateWorldLiquorSource', Sync) {
         }
     }
     into assembledTree
+    if (legacyBase) {
+        doLast {
+            def tree = assembledTree.get().asFile
+            // Windows checkouts may use CRLF. Normalize only the generated files covered by the delta.
+            baseDelta.asFile.readLines('UTF-8').findAll { it.startsWith('--- a/') }.each { header ->
+                def target = tree.toPath().resolve(header.substring(6)).normalize()
+                if (!target.startsWith(tree.toPath())) throw new GradleException('Invalid backport path')
+                def source = target.toFile().getText('UTF-8')
+                if (source.contains('\r\n')) target.toFile().setText(source.replace('\r\n', '\n'), 'UTF-8')
+            }
+            providers.exec {
+                workingDir layout.projectDirectory.asFile
+                commandLine 'git', 'apply', '--whitespace=nowarn',
+                        '--directory=' + layout.projectDirectory.asFile.toPath().relativize(tree.toPath()).toString().replace('\\','/'),
+                        baseDelta.asFile.absolutePath
+            }.result.get().assertNormalExitValue()
+        }
+    }
 }
 
 sourceSets {

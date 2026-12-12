@@ -390,5 +390,5 @@ final class HostileDetection implements Listener,AutoCloseable {
         for(Seen value:seen) {value.gold=false;if(value.layer) {if(playing(viewer)) {ctx.write(EntityFlagPackets.packet(value.target.networkId,value.baseline()));wrote=true;}value.layer=false;}}
         if(wrote) ctx.flush();
     }
-    @Override public void close() {closed=true;for(Viewer viewer:viewers.values()) dispose(viewer);for(Target target:targets.values()) retire(target);}
+    @Override public void close() {closed=true;org.bukkit.event.HandlerList.unregisterAll(this);for(Viewer viewer:viewers.values()) dispose(viewer);for(Target target:targets.values()) retire(target);}
 }

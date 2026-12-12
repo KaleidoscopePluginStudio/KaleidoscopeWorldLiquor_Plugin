@@ -108,6 +108,7 @@ public final class GlasswareClientShapes implements Listener, AutoCloseable {
 
     @Override public synchronized void close() {
         closed = true;
+        org.bukkit.event.HandlerList.unregisterAll(this);
         try { enabled.values().forEach(user -> send(user, false)); }
         finally { enabled.clear(); }
     }

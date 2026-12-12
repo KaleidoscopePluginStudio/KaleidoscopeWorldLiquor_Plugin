@@ -93,6 +93,7 @@ final class WorldLiquorMotion implements Listener,AutoCloseable {
     }
     @Override public void close() {
         closed=true;
+        org.bukkit.event.HandlerList.unregisterAll(this);
         try { tickSubscription.close(); } catch (Exception ignored) { }
         states.clear();activeInputUsers.clear();frost.close();
     }

@@ -4,7 +4,7 @@ import net.kaleidoscope.lib.plugin.AddonPlugin;
 import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
 import net.momirealms.craftengine.bukkit.util.*;
 import net.momirealms.craftengine.core.world.BlockPos;
-import net.momirealms.craftengine.proxy.minecraft.world.level.ScheduledTickAccessProxy;
+import net.momirealms.craftengine.proxy.minecraft.world.level.LevelAccessorProxy;
 import org.bukkit.*;
 import org.bukkit.block.data.Levelled;
 import org.bukkit.entity.Player;
@@ -94,7 +94,7 @@ final class FrostWalker implements AutoCloseable {
             var event=new EntityBlockFormEvent(frame.player,block,replacement);
             if(!event.callEvent() || closed || row.latest!=frame || !block.getBlockData().equals(old)) continue;
             if(event.getNewState().update(true,true) && block.getType()==Material.FROSTED_ICE)
-                ScheduledTickAccessProxy.INSTANCE.scheduleTick$0(level,LocationUtils.toBlockPos(new BlockPos(x,frame.y,z)),ice,60);
+                LevelAccessorProxy.INSTANCE.scheduleTick$0(level,LocationUtils.toBlockPos(new BlockPos(x,frame.y,z)),ice,60);
         }
     }
     void clear(UUID id) { Row row=rows.remove(id); if(row!=null) row.latest=null; }

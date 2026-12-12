@@ -2985,38 +2985,51 @@ blocks:
             path: kaleidoscope_tavern:block/deco/bar_stool/white
             y: 90
         facing=east,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/white
-            y: 90
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/white/base
+            yaw: 90
         facing=north,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/white
         facing=north,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/white
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/white/base
+            yaw: 0
         facing=south,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/white
             y: 180
         facing=south,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/white
-            y: 180
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/white/base
+            yaw: 180
         facing=west,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/white
             y: 270
         facing=west,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/white
-            y: 270
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/white/base
+            yaw: 270
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -3097,38 +3110,51 @@ blocks:
             path: kaleidoscope_tavern:block/deco/bar_stool/orange
             y: 90
         facing=east,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/orange
-            y: 90
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/orange/base
+            yaw: 90
         facing=north,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/orange
         facing=north,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/orange
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/orange/base
+            yaw: 0
         facing=south,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/orange
             y: 180
         facing=south,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/orange
-            y: 180
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/orange/base
+            yaw: 180
         facing=west,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/orange
             y: 270
         facing=west,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/orange
-            y: 270
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/orange/base
+            yaw: 270
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -3209,38 +3235,51 @@ blocks:
             path: kaleidoscope_tavern:block/deco/bar_stool/magenta
             y: 90
         facing=east,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/magenta
-            y: 90
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/magenta/base
+            yaw: 90
         facing=north,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/magenta
         facing=north,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/magenta
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/magenta/base
+            yaw: 0
         facing=south,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/magenta
             y: 180
         facing=south,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/magenta
-            y: 180
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/magenta/base
+            yaw: 180
         facing=west,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/magenta
             y: 270
         facing=west,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/magenta
-            y: 270
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/magenta/base
+            yaw: 270
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -3321,38 +3360,51 @@ blocks:
             path: kaleidoscope_tavern:block/deco/bar_stool/light_blue
             y: 90
         facing=east,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/light_blue
-            y: 90
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/light_blue/base
+            yaw: 90
         facing=north,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/light_blue
         facing=north,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/light_blue
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/light_blue/base
+            yaw: 0
         facing=south,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/light_blue
             y: 180
         facing=south,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/light_blue
-            y: 180
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/light_blue/base
+            yaw: 180
         facing=west,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/light_blue
             y: 270
         facing=west,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/light_blue
-            y: 270
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/light_blue/base
+            yaw: 270
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -3433,38 +3485,51 @@ blocks:
             path: kaleidoscope_tavern:block/deco/bar_stool/yellow
             y: 90
         facing=east,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/yellow
-            y: 90
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/yellow/base
+            yaw: 90
         facing=north,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/yellow
         facing=north,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/yellow
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/yellow/base
+            yaw: 0
         facing=south,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/yellow
             y: 180
         facing=south,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/yellow
-            y: 180
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/yellow/base
+            yaw: 180
         facing=west,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/yellow
             y: 270
         facing=west,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/yellow
-            y: 270
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/yellow/base
+            yaw: 270
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -3545,38 +3610,51 @@ blocks:
             path: kaleidoscope_tavern:block/deco/bar_stool/lime
             y: 90
         facing=east,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/lime
-            y: 90
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/lime/base
+            yaw: 90
         facing=north,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/lime
         facing=north,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/lime
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/lime/base
+            yaw: 0
         facing=south,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/lime
             y: 180
         facing=south,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/lime
-            y: 180
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/lime/base
+            yaw: 180
         facing=west,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/lime
             y: 270
         facing=west,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/lime
-            y: 270
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/lime/base
+            yaw: 270
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -3657,38 +3735,51 @@ blocks:
             path: kaleidoscope_tavern:block/deco/bar_stool/pink
             y: 90
         facing=east,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/pink
-            y: 90
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/pink/base
+            yaw: 90
         facing=north,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/pink
         facing=north,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/pink
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/pink/base
+            yaw: 0
         facing=south,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/pink
             y: 180
         facing=south,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/pink
-            y: 180
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/pink/base
+            yaw: 180
         facing=west,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/pink
             y: 270
         facing=west,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/pink
-            y: 270
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/pink/base
+            yaw: 270
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -3769,38 +3860,51 @@ blocks:
             path: kaleidoscope_tavern:block/deco/bar_stool/gray
             y: 90
         facing=east,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/gray
-            y: 90
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/gray/base
+            yaw: 90
         facing=north,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/gray
         facing=north,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/gray
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/gray/base
+            yaw: 0
         facing=south,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/gray
             y: 180
         facing=south,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/gray
-            y: 180
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/gray/base
+            yaw: 180
         facing=west,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/gray
             y: 270
         facing=west,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/gray
-            y: 270
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/gray/base
+            yaw: 270
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -3881,38 +3985,51 @@ blocks:
             path: kaleidoscope_tavern:block/deco/bar_stool/light_gray
             y: 90
         facing=east,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/light_gray
-            y: 90
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/light_gray/base
+            yaw: 90
         facing=north,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/light_gray
         facing=north,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/light_gray
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/light_gray/base
+            yaw: 0
         facing=south,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/light_gray
             y: 180
         facing=south,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/light_gray
-            y: 180
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/light_gray/base
+            yaw: 180
         facing=west,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/light_gray
             y: 270
         facing=west,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/light_gray
-            y: 270
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/light_gray/base
+            yaw: 270
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -3993,38 +4110,51 @@ blocks:
             path: kaleidoscope_tavern:block/deco/bar_stool/cyan
             y: 90
         facing=east,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/cyan
-            y: 90
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/cyan/base
+            yaw: 90
         facing=north,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/cyan
         facing=north,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/cyan
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/cyan/base
+            yaw: 0
         facing=south,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/cyan
             y: 180
         facing=south,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/cyan
-            y: 180
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/cyan/base
+            yaw: 180
         facing=west,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/cyan
             y: 270
         facing=west,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/cyan
-            y: 270
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/cyan/base
+            yaw: 270
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -4105,38 +4235,51 @@ blocks:
             path: kaleidoscope_tavern:block/deco/bar_stool/purple
             y: 90
         facing=east,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/purple
-            y: 90
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/purple/base
+            yaw: 90
         facing=north,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/purple
         facing=north,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/purple
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/purple/base
+            yaw: 0
         facing=south,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/purple
             y: 180
         facing=south,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/purple
-            y: 180
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/purple/base
+            yaw: 180
         facing=west,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/purple
             y: 270
         facing=west,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/purple
-            y: 270
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/purple/base
+            yaw: 270
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -4217,38 +4360,51 @@ blocks:
             path: kaleidoscope_tavern:block/deco/bar_stool/blue
             y: 90
         facing=east,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/blue
-            y: 90
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/blue/base
+            yaw: 90
         facing=north,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/blue
         facing=north,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/blue
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/blue/base
+            yaw: 0
         facing=south,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/blue
             y: 180
         facing=south,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/blue
-            y: 180
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/blue/base
+            yaw: 180
         facing=west,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/blue
             y: 270
         facing=west,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/blue
-            y: 270
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/blue/base
+            yaw: 270
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -4329,38 +4485,51 @@ blocks:
             path: kaleidoscope_tavern:block/deco/bar_stool/brown
             y: 90
         facing=east,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/brown
-            y: 90
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/brown/base
+            yaw: 90
         facing=north,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/brown
         facing=north,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/brown
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/brown/base
+            yaw: 0
         facing=south,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/brown
             y: 180
         facing=south,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/brown
-            y: 180
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/brown/base
+            yaw: 180
         facing=west,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/brown
             y: 270
         facing=west,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/brown
-            y: 270
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/brown/base
+            yaw: 270
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -4441,38 +4610,51 @@ blocks:
             path: kaleidoscope_tavern:block/deco/bar_stool/green
             y: 90
         facing=east,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/green
-            y: 90
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/green/base
+            yaw: 90
         facing=north,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/green
         facing=north,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/green
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/green/base
+            yaw: 0
         facing=south,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/green
             y: 180
         facing=south,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/green
-            y: 180
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/green/base
+            yaw: 180
         facing=west,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/green
             y: 270
         facing=west,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/green
-            y: 270
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/green/base
+            yaw: 270
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -4553,38 +4735,51 @@ blocks:
             path: kaleidoscope_tavern:block/deco/bar_stool/red
             y: 90
         facing=east,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/red
-            y: 90
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/red/base
+            yaw: 90
         facing=north,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/red
         facing=north,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/red
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/red/base
+            yaw: 0
         facing=south,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/red
             y: 180
         facing=south,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/red
-            y: 180
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/red/base
+            yaw: 180
         facing=west,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/red
             y: 270
         facing=west,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/red
-            y: 270
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/red/base
+            yaw: 270
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -4665,38 +4860,51 @@ blocks:
             path: kaleidoscope_tavern:block/deco/bar_stool/black
             y: 90
         facing=east,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/black
-            y: 90
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/black/base
+            yaw: 90
         facing=north,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/black
         facing=north,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/black
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/black/base
+            yaw: 0
         facing=south,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/black
             y: 180
         facing=south,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/black
-            y: 180
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/black/base
+            yaw: 180
         facing=west,waterlogged=false:
           auto_state: solid
           model:
             path: kaleidoscope_tavern:block/deco/bar_stool/black
             y: 270
         facing=west,waterlogged=true:
-          auto_state: waterlogged_tintable_leaves
-          model:
-            path: kaleidoscope_tavern:block/deco/bar_stool/black
-            y: 270
+          state:
+            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_tavern/bar_stool/black/base
+            yaw: 270
       variants:
         facing=east,waterlogged=false:
           appearance: facing=east,waterlogged=false
@@ -9059,40 +9267,40 @@ blocks:
           default: lower
       appearances:
         facing=east,half=lower:
-          auto_state: tripwire
+          auto_state: higher_tripwire
           model:
             path: kaleidoscope_tavern:block/deco/bell_pendant_lamp/bottom
             y: 90
         facing=east,half=upper:
-          auto_state: tripwire
+          auto_state: higher_tripwire
           model:
             path: kaleidoscope_tavern:block/deco/bell_pendant_lamp/top
             y: 90
         facing=north,half=lower:
-          auto_state: tripwire
+          auto_state: higher_tripwire
           model:
             path: kaleidoscope_tavern:block/deco/bell_pendant_lamp/bottom
         facing=north,half=upper:
-          auto_state: tripwire
+          auto_state: higher_tripwire
           model:
             path: kaleidoscope_tavern:block/deco/bell_pendant_lamp/top
         facing=south,half=lower:
-          auto_state: tripwire
+          auto_state: higher_tripwire
           model:
             path: kaleidoscope_tavern:block/deco/bell_pendant_lamp/bottom
             y: 180
         facing=south,half=upper:
-          auto_state: tripwire
+          auto_state: higher_tripwire
           model:
             path: kaleidoscope_tavern:block/deco/bell_pendant_lamp/top
             y: 180
         facing=west,half=lower:
-          auto_state: tripwire
+          auto_state: higher_tripwire
           model:
             path: kaleidoscope_tavern:block/deco/bell_pendant_lamp/bottom
             y: 270
         facing=west,half=upper:
-          auto_state: tripwire
+          auto_state: higher_tripwire
           model:
             path: kaleidoscope_tavern:block/deco/bell_pendant_lamp/top
             y: 270
@@ -9172,40 +9380,40 @@ blocks:
           default: lower
       appearances:
         facing=east,half=lower:
-          auto_state: tripwire
+          auto_state: higher_tripwire
           model:
             path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/bottom
             y: 90
         facing=east,half=upper:
-          auto_state: tripwire
+          auto_state: higher_tripwire
           model:
             path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
             y: 90
         facing=north,half=lower:
-          auto_state: tripwire
+          auto_state: higher_tripwire
           model:
             path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/bottom
         facing=north,half=upper:
-          auto_state: tripwire
+          auto_state: higher_tripwire
           model:
             path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
         facing=south,half=lower:
-          auto_state: tripwire
+          auto_state: higher_tripwire
           model:
             path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/bottom
             y: 180
         facing=south,half=upper:
-          auto_state: tripwire
+          auto_state: higher_tripwire
           model:
             path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
             y: 180
         facing=west,half=lower:
-          auto_state: tripwire
+          auto_state: higher_tripwire
           model:
             path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/bottom
             y: 270
         facing=west,half=upper:
-          auto_state: tripwire
+          auto_state: higher_tripwire
           model:
             path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
             y: 270
@@ -9285,40 +9493,40 @@ blocks:
           default: lower
       appearances:
         facing=east,half=lower:
-          auto_state: tripwire
+          auto_state: higher_tripwire
           model:
             path: kaleidoscope_tavern:block/deco/blue_pendant_lamp/bottom
             y: 90
         facing=east,half=upper:
-          auto_state: tripwire
+          auto_state: higher_tripwire
           model:
             path: kaleidoscope_tavern:block/deco/blue_pendant_lamp/top
             y: 90
         facing=north,half=lower:
-          auto_state: tripwire
+          auto_state: higher_tripwire
           model:
             path: kaleidoscope_tavern:block/deco/blue_pendant_lamp/bottom
         facing=north,half=upper:
-          auto_state: tripwire
+          auto_state: higher_tripwire
           model:
             path: kaleidoscope_tavern:block/deco/blue_pendant_lamp/top
         facing=south,half=lower:
-          auto_state: tripwire
+          auto_state: higher_tripwire
           model:
             path: kaleidoscope_tavern:block/deco/blue_pendant_lamp/bottom
             y: 180
         facing=south,half=upper:
-          auto_state: tripwire
+          auto_state: higher_tripwire
           model:
             path: kaleidoscope_tavern:block/deco/blue_pendant_lamp/top
             y: 180
         facing=west,half=lower:
-          auto_state: tripwire
+          auto_state: higher_tripwire
           model:
             path: kaleidoscope_tavern:block/deco/blue_pendant_lamp/bottom
             y: 270
         facing=west,half=upper:
-          auto_state: tripwire
+          auto_state: higher_tripwire
           model:
             path: kaleidoscope_tavern:block/deco/blue_pendant_lamp/top
             y: 270

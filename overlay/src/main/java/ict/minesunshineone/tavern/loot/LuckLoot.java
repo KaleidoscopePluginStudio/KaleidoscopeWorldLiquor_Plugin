@@ -159,5 +159,5 @@ public final class LuckLoot extends RetainingSectionParser implements Listener,A
     private void report(RuntimeException error) {
         if (reported.compareAndSet(false,true)) plugin.getLogger().log(java.util.logging.Level.WARNING,"Luck bonus failed; original loot was preserved",error);
     }
-    @Override public void close() { closed=true; epoch.incrementAndGet(); dying.clear(); if(hook!=null) { hook.close(); hook=null; } }
+    @Override public void close() { closed=true; org.bukkit.event.HandlerList.unregisterAll(this); epoch.incrementAndGet(); dying.clear(); if(hook!=null) { hook.close(); hook=null; } }
 }
