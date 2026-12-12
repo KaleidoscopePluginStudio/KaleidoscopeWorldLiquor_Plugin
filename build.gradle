@@ -1,7 +1,7 @@
 plugins { id 'java' }
 
 group = 'ict.minesunshineone'
-version = providers.gradleProperty('version').orElse('26.12.1').get()
+version = providers.gradleProperty('version').orElse('26.12.3').get()
 
 repositories {
     mavenLocal()
@@ -11,7 +11,7 @@ repositories {
 }
 
 def craftEngineVersion = providers.gradleProperty('craftEngineVersion').orElse('26.11').get()
-def kaleidoscopeLibVersion = providers.gradleProperty('kaleidoscopeLibVersion').orElse('26.12.1').get()
+def kaleidoscopeLibVersion = providers.gradleProperty('kaleidoscopeLibVersion').orElse('26.12.3').get()
 def serverDir = providers.gradleProperty('serverDir').orElse(providers.environmentVariable('KALEIDOSCOPE_SERVER_DIR'))
 def serverHome = file(serverDir.orElse('local-server').get())
 def detectServerJar = { File home ->
@@ -41,7 +41,8 @@ tasks.withType(JavaCompile).configureEach {
     options.release.set(21)
 }
 
-def baseTavern = layout.projectDirectory.dir('base-tavern')
+def baseTavernPath = providers.gradleProperty('baseTavernDir').orElse('base-tavern').get()
+def baseTavern = layout.projectDirectory.dir(baseTavernPath ? baseTavernPath : 'base-tavern')
 def overlay = layout.projectDirectory.dir('overlay')
 def assembledTree = layout.buildDirectory.dir('generated/world-liquor-source')
 def generateSource = tasks.register('generateWorldLiquorSource', Sync) {
