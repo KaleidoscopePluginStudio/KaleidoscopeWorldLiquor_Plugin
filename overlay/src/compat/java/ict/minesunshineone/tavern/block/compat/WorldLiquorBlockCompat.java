@@ -28,12 +28,27 @@ import org.bukkit.event.entity.CreatureSpawnEvent;
 
 /** Multi-version (1.21.1-26.3) NMS bridge for World Liquor blocks and directional chair seats. */
 public final class WorldLiquorBlockCompat implements WorldLiquorBlockBridge {
+    private static final Object DUMMY_LEVEL_ACCESSOR = resolveDummyLevelAccessor();
+
+    private static Object resolveDummyLevelAccessor() {
+        for (String name : new String[]{
+                "org.bukkit.craftbukkit.util.DummyLevelAccessor",
+                "org.bukkit.craftbukkit.util.DummyGeneratorAccess"}) {
+            try {
+                return Class.forName(name).getField("INSTANCE").get(null);
+            } catch (ReflectiveOperationException ignored) {
+                // Try fallback name for MC 1.21.1-1.21.11
+            }
+        }
+        return null;
+    }
+
     public WorldLiquorBlockCompat() { }
 
     @Override
     public Entity mountWorldLiquorChairSeat(Player actor, double x, int blockY, double z) {
         var rider = ((CraftPlayer) actor).getHandle();
-        if (!(rider.level() instanceof ServerLevel world) || rider.isPassenger()) {
+        if (!(((net.minecraft.world.entity.Entity) rider).level() instanceof ServerLevel world) || rider.isPassenger()) {
             return null;
         }
         WorldLiquorChairSeatEntity seat = new WorldLiquorChairSeatEntity(world);
@@ -84,7 +99,7 @@ public final class WorldLiquorBlockCompat implements WorldLiquorBlockBridge {
             return ItemStack.EMPTY;
         }
         // CraftBukkit asks with a read-only singleton before firing the real bucket-fill event.
-        if (world == org.bukkit.craftbukkit.util.DummyLevelAccessor.INSTANCE) {
+        if (DUMMY_LEVEL_ACCESSOR != null && world == DUMMY_LEVEL_ACCESSOR) {
             return new ItemStack(Items.WATER_BUCKET);
         }
         if (world.getBlockState(pos) != raw) {

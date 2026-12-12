@@ -51,9 +51,12 @@ import net.momirealms.craftengine.libraries.bytebuddy.agent.builder.ResettableCl
 import net.momirealms.craftengine.libraries.bytebuddy.asm.Advice;
 import net.momirealms.craftengine.libraries.bytebuddy.asm.AsmVisitorWrapper;
 import net.momirealms.craftengine.libraries.bytebuddy.description.type.TypeDescription;
+import net.momirealms.craftengine.libraries.bytebuddy.dynamic.ClassFileLocator;
 import net.momirealms.craftengine.libraries.bytebuddy.dynamic.DynamicType;
 import net.momirealms.craftengine.libraries.bytebuddy.dynamic.loading.ClassLoadingStrategy;
 import net.momirealms.craftengine.libraries.bytebuddy.implementation.bytecode.assign.Assigner;
+import net.momirealms.craftengine.libraries.bytebuddy.jar.asm.ClassReader;
+import net.momirealms.craftengine.libraries.bytebuddy.jar.asm.ClassVisitor;
 import net.momirealms.craftengine.libraries.bytebuddy.jar.asm.ClassWriter;
 import net.momirealms.craftengine.libraries.bytebuddy.jar.asm.MethodVisitor;
 import net.momirealms.craftengine.libraries.bytebuddy.jar.asm.Opcodes;
@@ -89,7 +92,7 @@ public final class WorldLiquorEffectCompat implements WorldLiquorEffectBridge {
     private static final Class<?> MINECART_CONTAINER = EntityClassResolver.resolve(
             "net.minecraft.world.entity.vehicle.minecart.AbstractMinecartContainer",
             "net.minecraft.world.entity.vehicle.AbstractMinecartContainer");
-    private static final MethodHandle MINECART_LOOT = publicMethod(MINECART_CONTAINER, "getContainerLootTable");
+    private static final MethodHandle MINECART_LOOT = firstPublicMethod(MINECART_CONTAINER, "getContainerLootTable", "getLootTable");
     // Level.explode returns Explosion on MC 1.21.1 and void on MC 1.21.2+; adapt return type to void.
     private static final MethodHandle LEVEL_EXPLODE = resolveExplode();
 
@@ -376,6 +379,7 @@ public final class WorldLiquorEffectCompat implements WorldLiquorEffectBridge {
         Set<String> applied = ConcurrentHashMap.newKeySet();
         Class<?> fallArg0 = fallDistanceType;
         boolean hookPosChange = usePositionChangeMethod;
+        boolean jumpUsesMathMax = jumpFromGroundUsesMathMax();
         ResettableClassFileTransformer transformer = new AgentBuilder.Default()
                 .disableClassFormatChanges()
                 .with(AgentBuilder.RedefinitionStrategy.RETRANSFORMATION)
@@ -394,7 +398,7 @@ public final class WorldLiquorEffectCompat implements WorldLiquorEffectBridge {
                     }
                 })
                 .type(named(ENTITY).or(named(LIVING)).or(named(CONNECTION)))
-                .transform((builder, type, loader, module, domain) -> visitor(builder, type.getName(), fallArg0, hookPosChange))
+                .transform((builder, type, loader, module, domain) -> visitor(builder, type.getName(), fallArg0, hookPosChange, jumpUsesMathMax))
                 .installOn(instrumentation);
         if (failure.get() != null || !applied.equals(Set.of(ENTITY, LIVING, CONNECTION))) {
             if (transformer.reset(instrumentation, AgentBuilder.RedefinitionStrategy.RETRANSFORMATION)) {
@@ -448,8 +452,32 @@ public final class WorldLiquorEffectCompat implements WorldLiquorEffectBridge {
         };
     }
 
+    private static boolean jumpFromGroundUsesMathMax() {
+        boolean[] found = new boolean[1];
+        byte[] bytecode = ClassFileLocator.ForClassLoader.read(net.minecraft.world.entity.LivingEntity.class);
+        new ClassReader(bytecode).accept(new ClassVisitor(Opcodes.ASM9) {
+            @Override
+            public MethodVisitor visitMethod(int access, String name, String descriptor, String signature, String[] exceptions) {
+                if (!"jumpFromGround".equals(name) || !"()V".equals(descriptor)) {
+                    return null;
+                }
+                return new MethodVisitor(Opcodes.ASM9) {
+                    @Override
+                    public void visitMethodInsn(int opcode, String owner, String callName, String callDesc, boolean itf) {
+                        if (opcode == Opcodes.INVOKESTATIC && "java/lang/Math".equals(owner)
+                                && "max".equals(callName) && "(DD)D".equals(callDesc)) {
+                            found[0] = true;
+                        }
+                    }
+                };
+            }
+        }, ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+        return found[0];
+    }
+
     private static DynamicType.Builder<?> visitor(DynamicType.Builder<?> builder, String target,
-                                                  Class<?> fallDistanceType, boolean usePositionChangeMethod) {
+                                                  Class<?> fallDistanceType, boolean usePositionChangeMethod,
+                                                  boolean jumpUsesMathMax) {
         if (target.equals(ENTITY)) {
             return builder.visit(Advice.to(EyeAdvice.class).on(named("getEyePosition").and(takesArguments(float.class))));
         }
@@ -463,30 +491,71 @@ public final class WorldLiquorEffectCompat implements WorldLiquorEffectBridge {
                 .visit(new AsmVisitorWrapper.ForDeclaredMethods().method(named("jumpFromGround").and(takesArguments(0)),
                         (type, method, visitor, context, pool, writer, reader) -> new MethodVisitor(Opcodes.ASM9, visitor) {
                             private int calls;
+                            private boolean afterJumpPowerLoad;
+
+                            private void emitJumpHook() {
+                                this.calls++;
+                                // Leave native jump checks, sprint impulse limits and synchronization flags in place.
+                                super.visitVarInsn(Opcodes.ALOAD, 0);
+                                super.visitFieldInsn(Opcodes.GETFIELD, ENTITY.replace('.', '/'), "uuid", "Ljava/util/UUID;");
+                                super.visitInsn(Opcodes.DUP_X2);
+                                super.visitInsn(Opcodes.POP);
+                                super.visitVarInsn(Opcodes.ALOAD, 0);
+                                super.visitInsn(Opcodes.DUP_X2);
+                                super.visitInsn(Opcodes.POP);
+                                super.visitMethodInsn(Opcodes.INVOKESTATIC, BRIDGE.replace('.', '/'),
+                                        "jump", "(Ljava/util/UUID;Ljava/lang/Object;D)D", false);
+                            }
 
                             @Override
-                            public void visitMethodInsn(int opcode, String owner, String name, String descriptor, boolean itf) {
-                                super.visitMethodInsn(opcode, owner, name, descriptor, itf);
-                                if (opcode == Opcodes.INVOKESTATIC && owner.equals("java/lang/Math")
-                                        && name.equals("max") && descriptor.equals("(DD)D")) {
-                                    calls++;
-                                    // Leave native jump checks, sprint impulse limits and synchronization flags in place.
-                                    super.visitVarInsn(Opcodes.ALOAD, 0);
-                                    super.visitFieldInsn(Opcodes.GETFIELD, ENTITY.replace('.', '/'), "uuid", "Ljava/util/UUID;");
-                                    super.visitInsn(Opcodes.DUP_X2);
-                                    super.visitInsn(Opcodes.POP);
-                                    super.visitVarInsn(Opcodes.ALOAD, 0);
-                                    super.visitInsn(Opcodes.DUP_X2);
-                                    super.visitInsn(Opcodes.POP);
-                                    super.visitMethodInsn(Opcodes.INVOKESTATIC, BRIDGE.replace('.', '/'),
-                                            "jump", "(Ljava/util/UUID;Ljava/lang/Object;D)D", false);
+                            public void visitVarInsn(int opcode, int varIndex) {
+                                super.visitVarInsn(opcode, varIndex);
+                                this.afterJumpPowerLoad = !jumpUsesMathMax && opcode == Opcodes.FLOAD && varIndex == 1;
+                            }
+
+                            @Override
+                            public void visitInsn(int opcode) {
+                                super.visitInsn(opcode);
+                                if (this.afterJumpPowerLoad && opcode == Opcodes.F2D) {
+                                    this.afterJumpPowerLoad = false;
+                                    emitJumpHook();
+                                } else {
+                                    this.afterJumpPowerLoad = false;
                                 }
                             }
 
                             @Override
+                            public void visitMethodInsn(int opcode, String owner, String name, String descriptor, boolean itf) {
+                                this.afterJumpPowerLoad = false;
+                                super.visitMethodInsn(opcode, owner, name, descriptor, itf);
+                                if (jumpUsesMathMax && opcode == Opcodes.INVOKESTATIC && owner.equals("java/lang/Math")
+                                        && name.equals("max") && descriptor.equals("(DD)D")) {
+                                    emitJumpHook();
+                                }
+                            }
+
+                            @Override
+                            public void visitFieldInsn(int opcode, String owner, String name, String descriptor) {
+                                this.afterJumpPowerLoad = false;
+                                super.visitFieldInsn(opcode, owner, name, descriptor);
+                            }
+
+                            @Override
+                            public void visitLdcInsn(Object value) {
+                                this.afterJumpPowerLoad = false;
+                                super.visitLdcInsn(value);
+                            }
+
+                            @Override
+                            public void visitJumpInsn(int opcode, net.momirealms.craftengine.libraries.bytebuddy.jar.asm.Label label) {
+                                this.afterJumpPowerLoad = false;
+                                super.visitJumpInsn(opcode, label);
+                            }
+
+                            @Override
                             public void visitEnd() {
-                                if (calls != 1) {
-                                    throw new IllegalStateException("Native jump maximum changed: " + calls);
+                                if (this.calls != 1) {
+                                    throw new IllegalStateException("Native jump maximum changed: " + this.calls);
                                 }
                                 super.visitEnd();
                             }
@@ -800,11 +869,17 @@ public final class WorldLiquorEffectCompat implements WorldLiquorEffectBridge {
         }
     }
 
-    private static MethodHandle publicMethod(Class<?> owner, String name, Class<?>... args) {
-        try {
-            return MethodHandles.publicLookup().unreflect(owner.getMethod(name, args));
-        } catch (ReflectiveOperationException error) {
-            throw new IllegalStateException(error);
+    private static MethodHandle firstPublicMethod(Class<?> owner, String... names) {
+        MethodHandles.Lookup lookup = MethodHandles.publicLookup();
+        for (String name : names) {
+            try {
+                return lookup.unreflect(owner.getMethod(name));
+            } catch (NoSuchMethodException missing) {
+                // Try fallback MC version method name
+            } catch (IllegalAccessException error) {
+                throw new IllegalStateException(error);
+            }
         }
+        throw new IllegalStateException("None of " + String.join("/", names) + " found on " + owner.getName());
     }
 }
