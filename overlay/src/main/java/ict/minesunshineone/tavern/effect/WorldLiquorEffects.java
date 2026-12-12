@@ -21,13 +21,14 @@ import net.momirealms.craftengine.bukkit.block.behavior.CropBlockBehavior;
 import net.momirealms.craftengine.core.util.Key;
 
 /** Shares Tavern's one effect clock, persistence, milk handling and region ownership. */
-final class WorldLiquorEffects implements Listener {
+final class WorldLiquorEffects implements Listener, AutoCloseable {
     static final String PREFIX="kaleidoscope_world_liquor:";
     static final String CONTINUOUS_HEAL=PREFIX+"continuous_heal", LEVEL_BOOST=PREFIX+"level_boost",
             CRAZY=PREFIX+"crazy", EXPLODE=PREFIX+"explosion", DOUBLE_DAMAGE=PREFIX+"double_damage", RESPAWN=PREFIX+"respawn";
     static final Set<String> IDS=Set.of(CONTINUOUS_HEAL,LEVEL_BOOST,CRAZY,EXPLODE,DOUBLE_DAMAGE,RESPAWN,PREFIX+"tequila",PREFIX+"ground_crit",PREFIX+"treasure_guide",PREFIX+"luck","smc:elbow_strike",
             WorldLiquorMotion.MULTI,WorldLiquorMotion.BOAT,WorldLiquorMotion.FROST,Beheading.EFFECT,HostileDetection.EFFECT,TreasureSense.EFFECT,CaptainGift.EFFECT,ReverseGravity.EFFECT);
-    private static final Attribute MAX_HEALTH = TavernEffects.resolveAttribute("max_health", "generic.max_health");
+    private static final Attribute MAX_HEALTH = net.kaleidoscope.lib.compat.RegistryCompat.maxHealth();
+    private static final Registry<DamageType> DAMAGE_TYPE_REGISTRY = RegistryAccess.registryAccess().getRegistry(RegistryKey.DAMAGE_TYPE);
     private static final TagKey<DamageType> PROJECTILE=TagKey.create(RegistryKey.DAMAGE_TYPE,net.kyori.adventure.key.Key.key("minecraft:is_projectile")),
             EXPLOSION=TagKey.create(RegistryKey.DAMAGE_TYPE,net.kyori.adventure.key.Key.key("minecraft:is_explosion"));
     private static final List<Key> LOOT_TAGS=java.util.stream.Stream.of("minecraft:crops","c:ores","minecraft:coal_ores","minecraft:copper_ores",
@@ -129,9 +130,8 @@ final class WorldLiquorEffects implements Listener {
                 && !player.isInsideVehicle() && player.getVelocity().getY()<0;
     }
     private static boolean melee(EntityDamageEvent event) {
-        var registry=RegistryAccess.registryAccess().getRegistry(RegistryKey.DAMAGE_TYPE);
         var type=TypedKey.create(RegistryKey.DAMAGE_TYPE,event.getDamageSource().getDamageType().key());
-        return !registry.getTag(PROJECTILE).contains(type) && !registry.getTag(EXPLOSION).contains(type);
+        return !DAMAGE_TYPE_REGISTRY.getTag(PROJECTILE).contains(type) && !DAMAGE_TYPE_REGISTRY.getTag(EXPLOSION).contains(type);
     }
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
     public void mobDrops(EntityDeathEvent event) {
@@ -174,5 +174,10 @@ final class WorldLiquorEffects implements Listener {
         for (Key tag:LOOT_TAGS) if (BlockStateUtils.isTag(data,tag)) return true;
         Material material=data.getMaterial();
         return material==Material.NETHER_QUARTZ_ORE || material==Material.ANCIENT_DEBRIS;
+    }
+
+    @Override
+    public void close() {
+        HandlerList.unregisterAll(this);
     }
 }

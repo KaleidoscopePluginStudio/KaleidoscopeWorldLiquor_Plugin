@@ -22,8 +22,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BiFunction;
 import net.kaleidoscope.lib.compat.EntityClassResolver;
+import net.kaleidoscope.lib.compat.ItemCompat;
 import net.kaleidoscope.lib.compat.NativeHookInstaller;
-import net.kaleidoscope.lib.hook.BridgeBytecode;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
@@ -45,7 +45,6 @@ import net.minecraft.world.phys.Vec3;
 import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
 import net.momirealms.craftengine.bukkit.util.LocationUtils;
 import net.momirealms.craftengine.core.world.BlockPos;
-import net.momirealms.craftengine.libraries.bytebuddy.ByteBuddy;
 import net.momirealms.craftengine.libraries.bytebuddy.agent.builder.AgentBuilder;
 import net.momirealms.craftengine.libraries.bytebuddy.agent.builder.ResettableClassFileTransformer;
 import net.momirealms.craftengine.libraries.bytebuddy.asm.Advice;
@@ -53,14 +52,12 @@ import net.momirealms.craftengine.libraries.bytebuddy.asm.AsmVisitorWrapper;
 import net.momirealms.craftengine.libraries.bytebuddy.description.type.TypeDescription;
 import net.momirealms.craftengine.libraries.bytebuddy.dynamic.ClassFileLocator;
 import net.momirealms.craftengine.libraries.bytebuddy.dynamic.DynamicType;
-import net.momirealms.craftengine.libraries.bytebuddy.dynamic.loading.ClassLoadingStrategy;
 import net.momirealms.craftengine.libraries.bytebuddy.implementation.bytecode.assign.Assigner;
 import net.momirealms.craftengine.libraries.bytebuddy.jar.asm.ClassReader;
 import net.momirealms.craftengine.libraries.bytebuddy.jar.asm.ClassVisitor;
 import net.momirealms.craftengine.libraries.bytebuddy.jar.asm.ClassWriter;
 import net.momirealms.craftengine.libraries.bytebuddy.jar.asm.MethodVisitor;
 import net.momirealms.craftengine.libraries.bytebuddy.jar.asm.Opcodes;
-import net.momirealms.craftengine.libraries.bytebuddy.pool.TypePool;
 import net.momirealms.craftengine.libraries.bytebuddy.utility.JavaModule;
 import net.momirealms.craftengine.proxy.bukkit.craftbukkit.CraftWorldProxy;
 import net.momirealms.craftengine.proxy.bukkit.craftbukkit.entity.CraftEntityProxy;
@@ -133,29 +130,6 @@ public final class WorldLiquorEffectCompat implements WorldLiquorEffectBridge {
             GET_CURRENT_INPUT = current;
             IS_JUMP = jump;
             IS_FORWARD = forward;
-        }
-    }
-
-    private static final class CooldownAccess {
-        static final MethodHandle HAS_ITEM;
-        static final MethodHandle GET_ITEM;
-        static final MethodHandle SET_ITEM;
-
-        static {
-            MethodHandle has = null;
-            MethodHandle get = null;
-            MethodHandle set = null;
-            try {
-                MethodHandles.Lookup lookup = MethodHandles.publicLookup();
-                has = lookup.unreflect(HumanEntity.class.getMethod("hasCooldown", ItemStack.class));
-                get = lookup.unreflect(HumanEntity.class.getMethod("getCooldown", ItemStack.class));
-                set = lookup.unreflect(HumanEntity.class.getMethod("setCooldown", ItemStack.class, int.class));
-            } catch (ReflectiveOperationException legacy1211) {
-                has = null;
-            }
-            HAS_ITEM = has;
-            GET_ITEM = get;
-            SET_ITEM = set;
         }
     }
 
@@ -264,6 +238,7 @@ public final class WorldLiquorEffectCompat implements WorldLiquorEffectBridge {
                 box.getMinX() - .5, box.getMinY() - .5, box.getMinZ() - .5,
                 box.getMaxX() + .5, box.getMaxY() + .5, box.getMaxZ() + .5);
         Level level = actor.level();
+        net.minecraft.core.BlockPos.MutableBlockPos cursor = new net.minecraft.core.BlockPos.MutableBlockPos();
         double nextY = oldY;
         for (var offset : WaterWalkRules.OFFSETS) {
             int x = location.getBlockX() + offset.x();
@@ -274,7 +249,7 @@ public final class WorldLiquorEffectCompat implements WorldLiquorEffectBridge {
                     || !Bukkit.isOwnedByCurrentRegion(world, x >> 4, z >> 4)) {
                 continue;
             }
-            var fluid = level.getFluidState(new net.minecraft.core.BlockPos(x, y, z));
+            var fluid = level.getFluidState(cursor.set(x, y, z));
             if (fluid.isEmpty() || !fluid.is(FluidTags.WATER)) {
                 continue;
             }
@@ -349,17 +324,7 @@ public final class WorldLiquorEffectCompat implements WorldLiquorEffectBridge {
             }
 
             ClassLoader serverLoader = net.minecraft.world.entity.Entity.class.getClassLoader();
-            Class<?> bridge;
-            try {
-                bridge = Class.forName(BRIDGE, false, serverLoader);
-            } catch (ClassNotFoundException absent) {
-                var locator = BridgeBytecode.locator(pluginLoader);
-                bridge = new ByteBuddy()
-                        .redefine(TypePool.Default.of(locator).describe(BRIDGE).resolve(), locator)
-                        .make()
-                        .load(serverLoader, ClassLoadingStrategy.Default.INJECTION)
-                        .getLoaded();
-            }
+            Class<?> bridge = NativeHookInstaller.injectClass(serverLoader, ReverseGravityBridge.class);
             handlers = (ConcurrentMap<UUID, BiFunction<Object, Object, Object>>) bridge.getField("handlers").get(null);
             installed = (AtomicBoolean) bridge.getField("installed").get(null);
             activeField = bridge.getField("active");
@@ -755,48 +720,17 @@ public final class WorldLiquorEffectCompat implements WorldLiquorEffectBridge {
 
     @Override
     public boolean hasItemCooldown(Player player, ItemStack item) {
-        if (CooldownAccess.HAS_ITEM == null) {
-            return player.hasCooldown(item.getType());
-        }
-        try {
-            return (boolean) CooldownAccess.HAS_ITEM.invoke(player, item);
-        } catch (Throwable error) {
-            if (error instanceof Error err) {
-                throw err;
-            }
-            throw new IllegalStateException("Cannot inspect item cooldown", error);
-        }
+        return ItemCompat.hasCooldown(player, item);
     }
 
     @Override
     public int getItemCooldown(Player player, ItemStack item) {
-        if (CooldownAccess.GET_ITEM == null) {
-            return player.getCooldown(item.getType());
-        }
-        try {
-            return (int) CooldownAccess.GET_ITEM.invoke(player, item);
-        } catch (Throwable error) {
-            if (error instanceof Error err) {
-                throw err;
-            }
-            throw new IllegalStateException("Cannot read item cooldown", error);
-        }
+        return ItemCompat.getCooldown(player, item);
     }
 
     @Override
     public void setItemCooldown(Player player, ItemStack item, int ticks) {
-        if (CooldownAccess.SET_ITEM == null) {
-            player.setCooldown(item.getType(), ticks);
-            return;
-        }
-        try {
-            CooldownAccess.SET_ITEM.invoke(player, item, ticks);
-        } catch (Throwable error) {
-            if (error instanceof Error err) {
-                throw err;
-            }
-            throw new IllegalStateException("Cannot apply item cooldown", error);
-        }
+        ItemCompat.setCooldown(player, item, ticks);
     }
 
     private static Field declaredField(Class<?> owner, String name) {
