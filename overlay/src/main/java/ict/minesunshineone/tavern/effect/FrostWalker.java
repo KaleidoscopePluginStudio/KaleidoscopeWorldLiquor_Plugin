@@ -38,10 +38,11 @@ final class FrostWalker implements AutoCloseable {
         final long[] chunkKeys=new long[4];
         int stationaryTicks;
     }
+    private static final org.bukkit.block.data.BlockData FROSTED_ICE_DATA = Material.FROSTED_ICE.createBlockData();
     private final AddonPlugin plugin;
     private final TavernEffects effects;
     private final Map<UUID,Row> rows=new ConcurrentHashMap<>();
-    private final Object ice=BlockStateUtils.getBlockOwner(BlockStateUtils.blockDataToBlockState(Material.FROSTED_ICE.createBlockData()));
+    private final Object ice=BlockStateUtils.getBlockOwner(BlockStateUtils.blockDataToBlockState(FROSTED_ICE_DATA));
     private volatile boolean closed;
     FrostWalker(AddonPlugin plugin,TavernEffects effects) { this.plugin=plugin;this.effects=effects; }
     void tick(Player player,int amplifier) {
@@ -89,7 +90,7 @@ final class FrostWalker implements AutoCloseable {
             if(row.latest!=frame) return;
             var block=world.getBlockAt(x,frame.y,z);
             if(block.getType()!=Material.WATER || !(((Levelled)block.getBlockData()).getLevel()==0) || !block.getRelative(org.bukkit.block.BlockFace.UP).getType().isAir()) continue;
-            var old=block.getBlockData(); var replacement=block.getState(); replacement.setBlockData(Material.FROSTED_ICE.createBlockData());
+            var old=block.getBlockData(); var replacement=block.getState(); replacement.setBlockData(FROSTED_ICE_DATA);
             var event=new EntityBlockFormEvent(frame.player,block,replacement);
             if(!event.callEvent() || closed || row.latest!=frame || !block.getBlockData().equals(old)) continue;
             if(event.getNewState().update(true,true) && block.getType()==Material.FROSTED_ICE)

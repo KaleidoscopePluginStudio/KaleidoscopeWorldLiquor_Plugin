@@ -130,5 +130,5 @@ public final class Beheading extends RetainingSectionParser implements Listener,
         Key key=Key.of(id);String name=key.value(),prefix=key.namespace()+":";
         return List.of(prefix+name+"_head",prefix+name+"_skull",prefix+"skull_"+name,prefix+"head_"+name,prefix+"dead_"+name,prefix+name+"_item");
     }
-    @Override public void close() { closed=true;attempts.clear();HandlerList.unregisterAll(drops); }
+    @Override public void close() { closed=true;attempts.clear();HandlerList.unregisterAll(this);HandlerList.unregisterAll(drops); }
 }

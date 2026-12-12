@@ -251,8 +251,8 @@ public final class FreezerController extends BlockEntityController {
         state.restore(fluid,checked.amount(),batch,checked.remaining(),checked.output());
         System.arraycopy(restored,0,inputs,0,4); this.product=product; powered=data.getBoolean("powered",false); initialized=data.getBoolean("initialized",false); matchDirty=renderDirty=true;
     }
-    private static String encode(ItemStack item) { return Base64.getEncoder().encodeToString(item.serializeAsBytes()); }
-    private static ItemStack decode(String data) { if (data.length()>3_000_000) throw new IllegalArgumentException("Oversized freezer item"); return ItemStack.deserializeBytes(Base64.getDecoder().decode(data)); }
+    private static String encode(ItemStack item) { return net.kaleidoscope.lib.item.Items.encodeBytes(item); }
+    private static ItemStack decode(String data) { return net.kaleidoscope.lib.item.Items.decodeBytes(data); }
     private final class Container implements BukkitContainer,WorldlyContainer,InventoryHolder {
         @Override public int containerSize() { return 5; }
         @Override public boolean isEmpty() { for (int i=0;i<5;i++) if (!getItem(i).isEmpty()) return false; return true; }

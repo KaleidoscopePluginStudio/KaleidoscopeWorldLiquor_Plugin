@@ -14,17 +14,22 @@ import java.util.*;
 
 public final class TavernEffects extends LivingEffects implements AutoCloseable {
     public static final double HIGH_HEELS_HEIGHT=.5,LONG_REACH_DISTANCE=3,ELBOW_KNOCKBACK=1;
-    private static final Attribute ATTACK_KNOCKBACK = resolveAttribute("attack_knockback", "generic.attack_knockback");
+    private static final Attribute ATTACK_KNOCKBACK = Objects.requireNonNull(
+            net.kaleidoscope.lib.compat.RegistryCompat.attribute("attack_knockback", "generic.attack_knockback"),
+            "Cannot resolve Bukkit attribute: attack_knockback");
     private static final String PREFIX = "kaleidoscope_tavern:";
     private static final String TIPSY = PREFIX + "slightly_tipsy";
     private static final Set<String> IDS = java.util.stream.Stream.concat(Set.of(TIPSY, PREFIX + "high_heels", PREFIX + "grass_stealth",
             PREFIX + "vision", PREFIX + "bloody_mary", PREFIX + "ardent_heat", PREFIX + "long_reach", PREFIX + "tomb_raider",
             PREFIX + "xp_drain", PREFIX + "upside_down", PREFIX + "zenith", PREFIX + "shriek_attack").stream(),WorldLiquorEffects.IDS.stream()).collect(java.util.stream.Collectors.toUnmodifiableSet());
+    private static final Set<String> INSTANT_IDS = Set.of(PREFIX + "upside_down", PREFIX + "zenith", PREFIX + "shriek_attack",
+            WorldLiquorEffects.LEVEL_BOOST, WorldLiquorEffects.CRAZY, WorldLiquorEffects.EXPLODE, WorldLiquorEffects.RESPAWN);
     private static final Set<String> FULL_IDS=IDS.stream().filter(id->!id.equals(CaptainGift.EFFECT)&&!id.equals(ReverseGravity.EFFECT)&&!id.equals(GrassStealth.EFFECT)&&!id.equals(TIPSY)).collect(java.util.stream.Collectors.toUnmodifiableSet());
     private final TrackedLivingEffect tipsyProjection;
     private final WorldLiquorMotion motion;
     private final HostileDetection hostile;
     private final TreasureSense treasure;
+    private final WorldLiquorEffects liquorEffects;
     private final CaptainGift captain;
     private final ReverseGravity reverse;
     private final ExperienceDrain experience;
@@ -54,7 +59,7 @@ public final class TavernEffects extends LivingEffects implements AutoCloseable 
             motion=new WorldLiquorMotion(plugin,this);created.add(motion);
             hostile=new HostileDetection(plugin,this);created.add(hostile);
             treasure=new TreasureSense(plugin,this);created.add(treasure);
-            new WorldLiquorEffects(plugin,this);
+            liquorEffects=new WorldLiquorEffects(plugin,this);created.add(liquorEffects);
             captain=new CaptainGift(plugin,this);created.add(captain);
             reverse=new ReverseGravity(plugin,this);created.add(reverse);
         } catch(RuntimeException|Error failure) {
@@ -78,7 +83,15 @@ public final class TavernEffects extends LivingEffects implements AutoCloseable 
     public boolean reverseGravityReady(){return reverse.ready();}
     public boolean grassHidesModel(LivingEntity actor){return actor instanceof Player&&grass.hidden(actor,actor.getWorld());}
     @Override public void start() {tipsyProjection.start();grass.start();reverse.start();captain.start();super.start();hostile.start();}
+    int effectLevel(LivingEntity entity,String id) { return amplifier(entity,id); }
     int worldLiquorLevel(LivingEntity entity,String id) { return amplifier(entity,id); }
+    public static void addTooltipBonuses(String id,int amplifier,List<net.kaleidoscope.lib.effect.EffectTooltipText.Bonus> bonuses){
+        switch(id){
+            case PREFIX+"high_heels"->bonuses.add(new net.kaleidoscope.lib.effect.EffectTooltipText.Bonus("attribute.name.step_height",HIGH_HEELS_HEIGHT*(amplifier+1),0));
+            case PREFIX+"long_reach"->{double amount=LONG_REACH_DISTANCE*(amplifier+1);bonuses.add(new net.kaleidoscope.lib.effect.EffectTooltipText.Bonus("attribute.name.block_interaction_range",amount,0));bonuses.add(new net.kaleidoscope.lib.effect.EffectTooltipText.Bonus("attribute.name.entity_interaction_range",amount,0));}
+            case "smc:elbow_strike"->bonuses.add(new net.kaleidoscope.lib.effect.EffectTooltipText.Bonus("attribute.name.attack_knockback",ELBOW_KNOCKBACK*(amplifier+1),0));
+        }
+    }
     void endArdentHeat(Player player){remove(player,ArdentHeat.EFFECT);}
     public int luckAmplifier(LivingEntity entity) { return amplifier(entity,"kaleidoscope_world_liquor:luck"); }
     @Override protected int effectColor(String id){return color(id);}
@@ -108,7 +121,7 @@ public final class TavernEffects extends LivingEffects implements AutoCloseable 
         };
     }
     protected Set<String> supported() { return IDS; }
-    public boolean instant(String id) { return Set.of(PREFIX + "upside_down", PREFIX + "zenith", PREFIX + "shriek_attack", WorldLiquorEffects.LEVEL_BOOST,WorldLiquorEffects.CRAZY,WorldLiquorEffects.EXPLODE,WorldLiquorEffects.RESPAWN).contains(id); }
+    public boolean instant(String id) { return INSTANT_IDS.contains(id); }
     protected void departed(LivingEntity player) { tipsyProjection.departed(player); waves.departed(player);grass.departed(player); vision.departed(player);experience.departed(player);motion.departed(player.getUniqueId()); hostile.departed(player);treasure.clear(player);captain.departed(player);reverse.departed(player); }
     @EventHandler public void effectWorld(PlayerChangedWorldEvent event){experience.departed(event.getPlayer());vision.departed(event.getPlayer());grass.changedWorld(event.getPlayer());}
 
@@ -128,18 +141,6 @@ public final class TavernEffects extends LivingEffects implements AutoCloseable 
         attribute(player, TavernAttributes.BLOCK_INTERACTION_RANGE, "long_reach_block", reach);
         attribute(player, TavernAttributes.ENTITY_INTERACTION_RANGE, "long_reach_entity", reach);
         attribute(player, ATTACK_KNOCKBACK, "world_liquor_elbow_strike", ELBOW_KNOCKBACK * (amplifier(player, "smc:elbow_strike") + 1));
-    }
-
-    static Attribute resolveAttribute(String modernKey, String legacyKey) {
-        Attribute modern = Registry.ATTRIBUTE.get(NamespacedKey.minecraft(modernKey));
-        if (modern != null) {
-            return modern;
-        }
-        Attribute legacy = Registry.ATTRIBUTE.get(NamespacedKey.minecraft(legacyKey));
-        if (legacy != null) {
-            return legacy;
-        }
-        throw new IllegalStateException("Cannot resolve Bukkit attribute: " + modernKey + " / " + legacyKey);
     }
 
     @Override
@@ -169,7 +170,7 @@ public final class TavernEffects extends LivingEffects implements AutoCloseable 
     }
 
     @Override public void close() {
-        try(var movement=motion;var enemies=hostile;var containers=treasure;var water=captain;var gravity=reverse;var xp=experience;var sight=vision;var stealth=grass;var collision=ardent;var blood=bloody;var disarming=tomb;var summit=zenith;var instant=waves;var returnHome=cocktailRespawn;var tipsy=tipsyProjection){
+        try(var movement=motion;var enemies=hostile;var containers=treasure;var liquor=liquorEffects;var water=captain;var gravity=reverse;var xp=experience;var sight=vision;var stealth=grass;var collision=ardent;var blood=bloody;var disarming=tomb;var summit=zenith;var instant=waves;var returnHome=cocktailRespawn;var tipsy=tipsyProjection){
             // Preserve shutdown order while attempting every native cleanup after a failure.
         }finally{super.close();}
     }

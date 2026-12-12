@@ -1805,7 +1805,10 @@ blocks:
             path: kaleidoscope_world_liquor:block/bar/stool/bar_stool_black
             y: 0
         facing=north,waterlogged=true:
-          auto_state: waterlogged_non_tintable_leaves
+          $$>=1.21.4:
+            auto_state: waterlogged_non_tintable_leaves
+          $$<1.21.4:
+            state: minecraft:bamboo_mosaic_slab[type=double,waterlogged=true]
           model:
             path: kaleidoscope_world_liquor:block/bar/stool/bar_stool_black
             y: 0
@@ -1815,7 +1818,10 @@ blocks:
             path: kaleidoscope_world_liquor:block/bar/stool/bar_stool_black
             y: 90
         facing=east,waterlogged=true:
-          auto_state: waterlogged_non_tintable_leaves
+          $$>=1.21.4:
+            auto_state: waterlogged_non_tintable_leaves
+          $$<1.21.4:
+            state: minecraft:mangrove_slab[type=double,waterlogged=true]
           model:
             path: kaleidoscope_world_liquor:block/bar/stool/bar_stool_black
             y: 90
@@ -1825,7 +1831,10 @@ blocks:
             path: kaleidoscope_world_liquor:block/bar/stool/bar_stool_black
             y: 180
         facing=south,waterlogged=true:
-          auto_state: waterlogged_non_tintable_leaves
+          $$>=1.21.4:
+            auto_state: waterlogged_non_tintable_leaves
+          $$<1.21.4:
+            state: minecraft:cherry_slab[type=double,waterlogged=true]
           model:
             path: kaleidoscope_world_liquor:block/bar/stool/bar_stool_black
             y: 180
@@ -1835,7 +1844,10 @@ blocks:
             path: kaleidoscope_world_liquor:block/bar/stool/bar_stool_black
             y: 270
         facing=west,waterlogged=true:
-          auto_state: waterlogged_non_tintable_leaves
+          $$>=1.21.4:
+            auto_state: waterlogged_non_tintable_leaves
+          $$<1.21.4:
+            state: minecraft:warped_slab[type=double,waterlogged=true]
           model:
             path: kaleidoscope_world_liquor:block/bar/stool/bar_stool_black
             y: 270
@@ -1880,7 +1892,9 @@ recipes:
       - C
       - L
     ingredients:
-      C: minecraft:iron_chain
+      C:
+        $$>=1.21.9: minecraft:iron_chain
+        $$<1.21.9: minecraft:chain
       L: minecraft:iron_ingot
       W: minecraft:white_carpet
     result:
@@ -1892,7 +1906,9 @@ recipes:
       - C
       - L
     ingredients:
-      C: minecraft:iron_chain
+      C:
+        $$>=1.21.9: minecraft:iron_chain
+        $$<1.21.9: minecraft:chain
       L: minecraft:iron_ingot
       W: minecraft:orange_carpet
     result:
@@ -1904,7 +1920,9 @@ recipes:
       - C
       - L
     ingredients:
-      C: minecraft:iron_chain
+      C:
+        $$>=1.21.9: minecraft:iron_chain
+        $$<1.21.9: minecraft:chain
       L: minecraft:iron_ingot
       W: minecraft:magenta_carpet
     result:
@@ -1916,7 +1934,9 @@ recipes:
       - C
       - L
     ingredients:
-      C: minecraft:iron_chain
+      C:
+        $$>=1.21.9: minecraft:iron_chain
+        $$<1.21.9: minecraft:chain
       L: minecraft:iron_ingot
       W: minecraft:light_blue_carpet
     result:
@@ -1928,7 +1948,9 @@ recipes:
       - C
       - L
     ingredients:
-      C: minecraft:iron_chain
+      C:
+        $$>=1.21.9: minecraft:iron_chain
+        $$<1.21.9: minecraft:chain
       L: minecraft:iron_ingot
       W: minecraft:yellow_carpet
     result:
@@ -1940,7 +1962,9 @@ recipes:
       - C
       - L
     ingredients:
-      C: minecraft:iron_chain
+      C:
+        $$>=1.21.9: minecraft:iron_chain
+        $$<1.21.9: minecraft:chain
       L: minecraft:iron_ingot
       W: minecraft:lime_carpet
     result:
@@ -1952,7 +1976,9 @@ recipes:
       - C
       - L
     ingredients:
-      C: minecraft:iron_chain
+      C:
+        $$>=1.21.9: minecraft:iron_chain
+        $$<1.21.9: minecraft:chain
       L: minecraft:iron_ingot
       W: minecraft:pink_carpet
     result:
@@ -1964,7 +1990,9 @@ recipes:
       - C
       - L
     ingredients:
-      C: minecraft:iron_chain
+      C:
+        $$>=1.21.9: minecraft:iron_chain
+        $$<1.21.9: minecraft:chain
       L: minecraft:iron_ingot
       W: minecraft:gray_carpet
     result:
@@ -1976,7 +2004,9 @@ recipes:
       - C
       - L
     ingredients:
-      C: minecraft:iron_chain
+      C:
+        $$>=1.21.9: minecraft:iron_chain
+        $$<1.21.9: minecraft:chain
       L: minecraft:iron_ingot
       W: minecraft:light_gray_carpet
     result:
@@ -1988,7 +2018,9 @@ recipes:
       - C
       - L
     ingredients:
-      C: minecraft:iron_chain
+      C:
+        $$>=1.21.9: minecraft:iron_chain
+        $$<1.21.9: minecraft:chain
       L: minecraft:iron_ingot
       W: minecraft:cyan_carpet
     result:
@@ -2000,7 +2032,9 @@ recipes:
       - C
       - L
     ingredients:
-      C: minecraft:iron_chain
+      C:
+        $$>=1.21.9: minecraft:iron_chain
+        $$<1.21.9: minecraft:chain
       L: minecraft:iron_ingot
       W: minecraft:purple_carpet
     result:
@@ -2012,7 +2046,9 @@ recipes:
       - C
       - L
     ingredients:
-      C: minecraft:iron_chain
+      C:
+        $$>=1.21.9: minecraft:iron_chain
+        $$<1.21.9: minecraft:chain
       L: minecraft:iron_ingot
       W: minecraft:blue_carpet
     result:
@@ -2024,7 +2060,9 @@ recipes:
       - C
       - L
     ingredients:
-      C: minecraft:iron_chain
+      C:
+        $$>=1.21.9: minecraft:iron_chain
+        $$<1.21.9: minecraft:chain
       L: minecraft:iron_ingot
       W: minecraft:brown_carpet
     result:
@@ -2036,7 +2074,9 @@ recipes:
       - C
       - L
     ingredients:
-      C: minecraft:iron_chain
+      C:
+        $$>=1.21.9: minecraft:iron_chain
+        $$<1.21.9: minecraft:chain
       L: minecraft:iron_ingot
       W: minecraft:green_carpet
     result:
@@ -2048,7 +2088,9 @@ recipes:
       - C
       - L
     ingredients:
-      C: minecraft:iron_chain
+      C:
+        $$>=1.21.9: minecraft:iron_chain
+        $$<1.21.9: minecraft:chain
       L: minecraft:iron_ingot
       W: minecraft:red_carpet
     result:
@@ -2060,7 +2102,9 @@ recipes:
       - C
       - L
     ingredients:
-      C: minecraft:iron_chain
+      C:
+        $$>=1.21.9: minecraft:iron_chain
+        $$<1.21.9: minecraft:chain
       L: minecraft:iron_ingot
       W: minecraft:black_carpet
     result:

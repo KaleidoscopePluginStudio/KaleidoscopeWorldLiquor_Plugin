@@ -56,8 +56,8 @@ public final class KaleidoscopeTavernPlugin extends AddonPlugin {
     private ict.minesunshineone.tavern.block.dispenser.BottleDispenser bottleDispenser;
     private PressingTubDispenser pressingTubDispenser;
     private ict.minesunshineone.tavern.item.ShakerOverlay shakerOverlay;
-    private ict.minesunshineone.tavern.item.DrinkReturns drinkReturns;
-    public ict.minesunshineone.tavern.item.DrinkReturns drinkReturns(){return drinkReturns;}
+    private net.kaleidoscope.lib.util.DeferredItemReturns drinkReturns;
+    public net.kaleidoscope.lib.util.DeferredItemReturns drinkReturns(){return drinkReturns;}
     private net.kaleidoscope.lib.util.DeferredItemReturns foodReturns;
     public net.kaleidoscope.lib.util.DeferredItemReturns foodReturns(){return foodReturns;}
     private ict.minesunshineone.tavern.item.NpcDrinkConsumption npcDrinks;
@@ -89,6 +89,15 @@ public final class KaleidoscopeTavernPlugin extends AddonPlugin {
     public BarrelRecipes barrelRecipes() { return barrelRecipes; }
     public BarrelFluids barrelFluids() { return barrelFluids; }
     public TavernEffects effects() { return effects; }
+    public boolean tryBarrelUse(org.bukkit.entity.Player player, BarrelController controller, org.bukkit.Location at) {
+        return brewAccelerator != null && brewAccelerator.use(player, controller, at);
+    }
+    public String bottlePopSound(Key profile) {
+        return profile.namespace().equals("kaleidoscope_world_liquor") ? "minecraft:entity.item.pickup" : "kaleidoscope_tavern:block.holder.pop";
+    }
+    public boolean retainDrinkWater(String itemId, boolean waterlogged, boolean manualPickup) {
+        return ict.minesunshineone.tavern.block.WorldLiquorGlassware.retainWater(itemId, waterlogged, manualPickup);
+    }
     public String namespace() { return "kaleidoscope_tavern"; }
     public String commandName() { return "kt"; }
     @Override protected boolean skipBundledPackEntry(java.nio.file.Path pack,String entry)throws java.io.IOException {
@@ -108,7 +117,9 @@ public final class KaleidoscopeTavernPlugin extends AddonPlugin {
         }catch(java.io.IOException error){throw new IllegalStateException("Cannot migrate fixed chair schemas; original configuration retained",error);}
         try {
             sourceDrinkEffects = ict.minesunshineone.tavern.compat.SourceDrinkEffectProfiles.load(
-                    getDataFolder().toPath().getParent().resolve("CraftEngine/resources/"+namespace()), getResource("pack.zip"));
+                    getDataFolder().toPath().getParent().resolve("CraftEngine/resources/"+namespace()),
+                    getResource("pack.zip"),
+                    java.util.Set.of("configuration/effect/food_effects.yml", "configuration/world_liquor/drinks.yml"));
         } catch (java.io.IOException error) { throw new IllegalStateException("Cannot read the built-in drink effect schema", error); }
         net.kaleidoscope.lib.consumption.ConsumptionGuards.register(namespace(),getName());
         try{int count=ict.minesunshineone.tavern.compat.GrapeSoilMigration.apply(getDataFolder().toPath().getParent().resolve("CraftEngine/resources/"+namespace()));if(count>0)getLogger().info("Restored source grape soil selectors; original configuration backed up.");}
@@ -211,10 +222,12 @@ public final class KaleidoscopeTavernPlugin extends AddonPlugin {
         circularRackParticles=new ict.minesunshineone.tavern.block.entity.CircularRackParticles(this);getServer().getPluginManager().registerEvents(circularRackParticles,this);
         BlockBehaviors.register(Key.of("kaleidoscope_tavern:bottle_rack"),(block,section)->new ict.minesunshineone.tavern.block.behavior.BottleRackBehavior(block,this,section));
         BlockBehaviors.register(Key.of("kaleidoscope_tavern:glassware_holder"),(block,section)->new ict.minesunshineone.tavern.block.behavior.GlasswareHolderBehavior(block,this));
-        cabinetNative=new ict.minesunshineone.tavern.block.behavior.StorageBlockShapes();getServer().getPluginManager().registerEvents(cabinetNative,this);
+        cabinetNative=new ict.minesunshineone.tavern.block.behavior.StorageBlockShapes(ict.minesunshineone.tavern.block.WorldLiquorGlassware::isFixedSourceGlass);getServer().getPluginManager().registerEvents(cabinetNative,this);
         glasswareClientShapes = new ict.minesunshineone.tavern.block.GlasswareClientShapes(this);
         getServer().getPluginManager().registerEvents(glasswareClientShapes, this);
-        stoolSeats=new ict.minesunshineone.tavern.item.StoolSeats(this);getServer().getPluginManager().registerEvents(stoolSeats,this);
+        stoolSeats=new ict.minesunshineone.tavern.item.StoolSeats(this);
+        stoolSeats.registerRemovalHook(ict.minesunshineone.tavern.block.entity.WorldLiquorChairSeat::beforeRemove);
+        getServer().getPluginManager().registerEvents(stoolSeats,this);
         incenseParticles=new ict.minesunshineone.tavern.block.entity.IncenseParticles(this);getServer().getPluginManager().registerEvents(incenseParticles,this);
         ict.minesunshineone.tavern.block.entity.IncenseController.validate();
         BlockBehaviors.register(Key.of("kaleidoscope_tavern:stool"),(block,section)->new ict.minesunshineone.tavern.block.behavior.StoolBehavior(block,stoolSeats,section));
@@ -292,7 +305,7 @@ public final class KaleidoscopeTavernPlugin extends AddonPlugin {
         registerManagedParser(tapSources);
         drinkTooltips=new DrinkTooltips(this);
         shakerListener = new ShakerListener(this);
-        drinkReturns = new ict.minesunshineone.tavern.item.DrinkReturns(this);
+        drinkReturns = new net.kaleidoscope.lib.util.DeferredItemReturns(this,getDataFolder().toPath().resolve("pending-glassware-v1.tsv"));
         foodReturns = new net.kaleidoscope.lib.util.DeferredItemReturns(this,getDataFolder().toPath().resolve("pending-food-containers-v1.tsv"));
         getServer().getPluginManager().registerEvents(shakerListener, this);
         shakerOverlay=new ict.minesunshineone.tavern.item.ShakerOverlay(this);shakerOverlay.start();
