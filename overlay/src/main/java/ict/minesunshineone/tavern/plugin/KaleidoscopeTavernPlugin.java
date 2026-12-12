@@ -105,17 +105,14 @@ public class KaleidoscopeTavernPlugin extends AddonPlugin {
     @Override protected boolean useManagedContentInstaller() { return true; }
     protected String recipeHubTitle() { return "森罗酒馆 · 世界名酒"; }
     protected java.util.List<String> recipeHubDescription() {
-        return java.util.List.of("酒桶酿造、压榨桶踩踏、调酒器摇制、龙头采集、冷柜冻制与工作台合成");
-    }
-    protected java.util.Set<String> recipeHubCraftingNamespaces() {
-        return java.util.Set.of(namespace(), "kaleidoscope_world_liquor", "kaleidoscope_twilight", "smc");
+        return java.util.List.of("酒桶酿造、压榨桶踩踏、调酒器摇制、龙头采集与冷柜冻制");
     }
     protected void registerExtraRecipeStations(java.util.List<net.kaleidoscope.lib.recipe.RecipeHub.Station> stations) {
         ict.minesunshineone.tavern.recipe.WorldLiquorRecipeHub.registerExtraStations(this, stations);
     }
     private void registerTavernRecipeHub() {
         var stations = new java.util.ArrayList<net.kaleidoscope.lib.recipe.RecipeHub.Station>();
-        ict.minesunshineone.tavern.recipe.TavernRecipeHub.registerBaseStations(this, stations, recipeHubCraftingNamespaces());
+        ict.minesunshineone.tavern.recipe.TavernRecipeHub.registerBaseStations(this, stations);
         registerExtraRecipeStations(stations);
         registerRecipeHub(recipeHubTitle(), "kaleidoscope_tavern:barrel", recipeHubDescription(), stations);
     }
@@ -222,7 +219,7 @@ public class KaleidoscopeTavernPlugin extends AddonPlugin {
         if(args.length==2&&args[0].equalsIgnoreCase("brew"))return java.util.List.copyOf(brewCommand.suggestions(sender,java.util.Arrays.copyOfRange(args,1,args.length)));
         return super.completeCommand(sender,args);
     }
-    @Override protected java.util.Set<String> additionalStations() { return java.util.Set.of("barrel", "pressing_tub", "tap", "crafting", "freezer"); }
+    @Override protected java.util.Set<String> additionalStations() { return java.util.Set.of("barrel", "pressing_tub", "tap", "freezer"); }
     @Override protected void additionalStatus(org.bukkit.command.CommandSender sender) {
         long drinks = net.momirealms.craftengine.bukkit.api.CraftEngineBlocks.loadedBlocks().values().stream()
                 .filter(block -> block.defaultState().behavior().getFirst(DrinkBehavior.class) != null).count();

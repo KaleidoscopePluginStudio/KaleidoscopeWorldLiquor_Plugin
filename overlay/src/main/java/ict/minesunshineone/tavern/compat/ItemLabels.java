@@ -166,9 +166,9 @@ public final class ItemLabels implements Listener, AutoCloseable {
             if(name.equals("configuration/recipe/pressing_tub.yml")){
                 var yaml=yaml();Node defaults=load(yaml,new String(template,StandardCharsets.UTF_8));String section="kaleidoscope_tavern:pressing_recipes",recipe="kaleidoscope_tavern:pressing_tub/grape_bucket";
                 Node replacement=child(child(child(defaults,section),recipe),"ingredients");
-                if(replacement instanceof SequenceNode list&&list.getValue().size()==1&&list.getValue().getFirst() instanceof ScalarNode value&&value.getValue().equals("#forge:fruits/grapes")){
+                if(replacement instanceof SequenceNode list&&list.getValue().stream().anyMatch(node->node instanceof ScalarNode value&&(value.getValue().equals("#c:fruits/grapes")||value.getValue().equals("#forge:fruits/grapes")))){
                     byte[] before=Files.readAllBytes(file);Node current=load(yaml,new String(before,StandardCharsets.UTF_8)),recipes=child(current,section),installed=child(recipes,recipe),ingredients=child(installed,"ingredients");
-                    if(installed instanceof MappingNode original&&ingredients instanceof SequenceNode old&&old.getValue().size()==1&&old.getValue().getFirst() instanceof ScalarNode id&&id.getValue().equals("kaleidoscope_tavern:grape")){
+                    if(installed instanceof MappingNode original&&ingredients instanceof SequenceNode old&&old.getValue().size()==1&&old.getValue().getFirst() instanceof ScalarNode id&&(id.getValue().equals("kaleidoscope_tavern:grape")||id.getValue().equals("#forge:fruits/grapes"))){
                         var next=copy(original);put(next,"ingredients",replacement);put((MappingNode)recipes,recipe,next);var output=new StringWriter();yaml.serialize(current,output);save(file,before,output.toString());count++;
                     }
                 }
@@ -195,7 +195,7 @@ public final class ItemLabels implements Listener, AutoCloseable {
                     changed=true;count++;
                 }
                 if(child(child(entryNode.getValueNode(),"settings"),"tags") instanceof SequenceNode sourceTags){
-                    var required=sourceTags.getValue().stream().filter(node->node instanceof ScalarNode tag&&(legacyCocktailItems.contains(id)&&tag.getValue().startsWith("kaleidoscope_tavern:cocktail_ingredient")||id.equals("kaleidoscope_tavern:grape")&&tag.getValue().equals("forge:fruits/grapes"))).toList();if(!required.isEmpty()){
+                    var required=sourceTags.getValue().stream().filter(node->node instanceof ScalarNode tag&&(legacyCocktailItems.contains(id)&&tag.getValue().startsWith("kaleidoscope_tavern:cocktail_ingredient")||id.equals("kaleidoscope_tavern:grape")&&(tag.getValue().equals("c:fruits/grapes")||tag.getValue().equals("forge:fruits/grapes")))).toList();if(!required.isEmpty()){
                     var currentItem=(MappingNode)child(installed,id);Node oldSettings=child(currentItem,"settings");if(oldSettings!=null&&!(oldSettings instanceof MappingNode))throw new IOException("Invalid ingredient settings; original retained");
                     var settings=oldSettings==null?new MappingNode(Tag.MAP,new ArrayList<>(),DumperOptions.FlowStyle.BLOCK):copy((MappingNode)oldSettings);Node oldTags=child(settings,"tags");if(oldTags!=null&&!(oldTags instanceof SequenceNode))throw new IOException("Invalid ingredient tags; original retained");
                     var values=new ArrayList<Node>();if(oldTags instanceof SequenceNode tags)values.addAll(tags.getValue());
