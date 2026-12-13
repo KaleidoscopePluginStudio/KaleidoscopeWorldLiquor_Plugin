@@ -58,6 +58,10 @@ kaleidoscope_tavern:cocktail_ingredients:
     container: kaleidoscope_tavern:empty_bottle
     minimum_quality: 4
     metadata_only: true
+  smc:friends_drink:
+    container: kaleidoscope_tavern:empty_bottle
+    minimum_quality: 4
+    metadata_only: true
   kaleidoscope_world_liquor:jack_daniel:
     container: kaleidoscope_tavern:empty_bottle
     minimum_quality: 4

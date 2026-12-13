@@ -12,7 +12,7 @@ import java.nio.file.Path;
 import java.util.*;
 import java.util.function.Consumer;
 
-/** Optional providers may declare their five IDs through CE factories and templates. */
+/** Optional providers may declare fallback IDs through CE factories and templates. */
 public final class FallbackGeneratedProviders {
     private static final Set<Key> IDS=FallbackProviders.IDS.stream().map(Key::of).collect(java.util.stream.Collectors.toUnmodifiableSet());
     private static final List<String> FILES=List.of("configuration/world_liquor/drinks.yml","configuration/world_liquor/freezer.yml");

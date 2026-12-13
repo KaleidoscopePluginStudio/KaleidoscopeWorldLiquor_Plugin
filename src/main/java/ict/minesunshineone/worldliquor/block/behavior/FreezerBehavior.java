@@ -1,8 +1,8 @@
 package ict.minesunshineone.worldliquor.block.behavior;
 
+import net.kaleidoscope.lib.block.BlockControllers;
 import ict.minesunshineone.worldliquor.block.entity.FreezerController;
 import ict.minesunshineone.worldliquor.plugin.KaleidoscopeWorldLiquorPlugin;
-import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
 import net.momirealms.craftengine.bukkit.block.behavior.BukkitBlockBehavior;
 import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
 import net.momirealms.craftengine.bukkit.util.LocationUtils;
@@ -27,10 +27,7 @@ public final class FreezerBehavior extends BukkitBlockBehavior implements Entity
     @Override public void initControllerId(int id) { }
     @Override public BlockEntityController createBlockEntityController(BlockEntity entity) { return new FreezerController(entity,plugin); }
     public static FreezerController controller(org.bukkit.World world,BlockPos pos) {
-        int cx=pos.x()>>4,cz=pos.z()>>4;
-        if (!world.isChunkLoaded(cx,cz) || !Bukkit.isOwnedByCurrentRegion(world,cx,cz)) return null;
-        var storage=BukkitAdaptor.adapt(world).storageWorld(); var entity=storage==null?null:storage.getBlockEntityAtIfLoaded(pos);
-        return entity==null?null:entity.controller.get(FreezerController.class,0);
+        return BlockControllers.interactive(world, pos, FreezerController.class);
     }
     @Override public ImmutableBlockState updateStateForPlacement(BlockPlaceContext context,ImmutableBlockState state) {
         Object level=context.getLevel().minecraftWorld(), pos=LocationUtils.toBlockPos(context.getClickedPos());

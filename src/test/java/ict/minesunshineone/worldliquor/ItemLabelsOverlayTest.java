@@ -56,7 +56,7 @@ public final class ItemLabelsOverlayTest {
                 Files.createDirectories(root.resolve(path).getParent());
                 Files.copy(zip.getInputStream(zip.getEntry(path)), root.resolve(path));
             }
-            checkDrinkProperties(root.resolve(DRINKS), 18, false);
+            checkDrinkProperties(root.resolve(DRINKS), 19, false);
             checkDrinkProperties(root.resolve("configuration/world_liquor/cocktails_121.yml"), 7, true);
             check(ItemLabels.migrate(root, Files.newInputStream(archive), OPTIONS) == 0, "fresh install");
             for (String path : paths) {
@@ -65,6 +65,8 @@ public final class ItemLabelsOverlayTest {
             try (var files = Files.walk(root)) {
                 check(files.noneMatch(p -> p.toString().endsWith(".bak")), "unexpected fresh backup");
             }
+
+            FriendsDrinkTest.verify(zip, root.resolve("providers"));
 
             Path drinks = root.resolve(DRINKS);
             Files.writeString(drinks, """
