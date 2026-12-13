@@ -1209,9 +1209,6 @@ blocks:
       bottled: true
     states:
       properties:
-        facing:
-          type: 4-direction
-          default: north
         waterlogged:
           type: boolean
           default: false
@@ -1247,9 +1244,6 @@ blocks:
       bottled: true
     states:
       properties:
-        facing:
-          type: 4-direction
-          default: north
         waterlogged:
           type: boolean
           default: false
@@ -1285,9 +1279,6 @@ blocks:
       bottled: true
     states:
       properties:
-        facing:
-          type: 4-direction
-          default: north
         waterlogged:
           type: boolean
           default: false
@@ -1323,9 +1314,6 @@ blocks:
       bottled: true
     states:
       properties:
-        facing:
-          type: 4-direction
-          default: north
         waterlogged:
           type: boolean
           default: false
@@ -1361,9 +1349,6 @@ blocks:
       bottled: true
     states:
       properties:
-        facing:
-          type: 4-direction
-          default: north
         waterlogged:
           type: boolean
           default: false
@@ -1399,9 +1384,6 @@ blocks:
       bottled: true
     states:
       properties:
-        facing:
-          type: 4-direction
-          default: north
         waterlogged:
           type: boolean
           default: false
@@ -1437,9 +1419,6 @@ blocks:
       bottled: true
     states:
       properties:
-        facing:
-          type: 4-direction
-          default: north
         waterlogged:
           type: boolean
           default: false
@@ -1475,9 +1454,6 @@ blocks:
       bottled: true
     states:
       properties:
-        facing:
-          type: 4-direction
-          default: north
         waterlogged:
           type: boolean
           default: false
@@ -1513,9 +1489,6 @@ blocks:
       bottled: true
     states:
       properties:
-        facing:
-          type: 4-direction
-          default: north
         waterlogged:
           type: boolean
           default: false
@@ -1551,9 +1524,6 @@ blocks:
       bottled: true
     states:
       properties:
-        facing:
-          type: 4-direction
-          default: north
         waterlogged:
           type: boolean
           default: false
@@ -1589,9 +1559,6 @@ blocks:
       bottled: true
     states:
       properties:
-        facing:
-          type: 4-direction
-          default: north
         waterlogged:
           type: boolean
           default: false
@@ -1627,9 +1594,6 @@ blocks:
       bottled: true
     states:
       properties:
-        facing:
-          type: 4-direction
-          default: north
         waterlogged:
           type: boolean
           default: false
@@ -1665,9 +1629,6 @@ blocks:
       bottled: true
     states:
       properties:
-        facing:
-          type: 4-direction
-          default: north
         waterlogged:
           type: boolean
           default: false
@@ -1703,9 +1664,6 @@ blocks:
       bottled: true
     states:
       properties:
-        facing:
-          type: 4-direction
-          default: north
         waterlogged:
           type: boolean
           default: false
@@ -1741,9 +1699,6 @@ blocks:
       bottled: true
     states:
       properties:
-        facing:
-          type: 4-direction
-          default: north
         waterlogged:
           type: boolean
           default: false
@@ -1779,9 +1734,6 @@ blocks:
       bottled: true
     states:
       properties:
-        facing:
-          type: 4-direction
-          default: north
         waterlogged:
           type: boolean
           default: false
@@ -1817,9 +1769,6 @@ blocks:
       bottled: true
     states:
       properties:
-        facing:
-          type: 4-direction
-          default: north
         waterlogged:
           type: boolean
           default: false
@@ -1855,9 +1804,6 @@ blocks:
       bottled: true
     states:
       properties:
-        facing:
-          type: 4-direction
-          default: north
         waterlogged:
           type: boolean
           default: false
