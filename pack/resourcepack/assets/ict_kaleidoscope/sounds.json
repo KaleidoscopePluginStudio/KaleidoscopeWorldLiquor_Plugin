@@ -1,0 +1,7 @@
+{
+  "effects/dance_loop": {
+    "sounds": [
+      {"type": "event", "name": "kaleidoscope_world_liquor:music_disc.random_disc"}
+    ]
+  }
+}

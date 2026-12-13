@@ -1,0 +1,10 @@
+fluid/walk=captain_prediction/tracked_v1
+fluid/offer=captain_collision_v1
+motion/inverted=reverse_gravity_prediction/gated_v1
+motion/offer=liquor_motion_v1
+motion/jumps=multi_jump_prediction/self_v1
+shape/vessel=glassware_shape/v1
+animation/dance=ohh_ye_ye/tracked_v1
+highlight/containers=treasure_sense/v1
+highlight/hostiles=hostile_detection/self_v1
+motion/boat=boating_master/self_v1
