@@ -176,11 +176,11 @@ blocks:
         - minecraft:mineable/pickaxe
         - kaleidoscope_tavern:sittable
       sounds:
-        place: minecraft:block.stone.place
-        break: minecraft:block.stone.break
-        hit: minecraft:block.stone.hit
-        step: minecraft:block.stone.step
-        fall: minecraft:block.stone.fall
+        place: minecraft:block.metal.place
+        break: minecraft:block.metal.break
+        hit: minecraft:block.metal.hit
+        step: minecraft:block.metal.step
+        fall: minecraft:block.metal.fall
     behavior:
       type: kaleidoscope_tavern:stool
       seat:
@@ -293,11 +293,11 @@ blocks:
         - minecraft:mineable/pickaxe
         - kaleidoscope_tavern:sittable
       sounds:
-        place: minecraft:block.stone.place
-        break: minecraft:block.stone.break
-        hit: minecraft:block.stone.hit
-        step: minecraft:block.stone.step
-        fall: minecraft:block.stone.fall
+        place: minecraft:block.metal.place
+        break: minecraft:block.metal.break
+        hit: minecraft:block.metal.hit
+        step: minecraft:block.metal.step
+        fall: minecraft:block.metal.fall
     behavior:
       type: kaleidoscope_tavern:stool
       seat:
@@ -410,11 +410,11 @@ blocks:
         - minecraft:mineable/pickaxe
         - kaleidoscope_tavern:sittable
       sounds:
-        place: minecraft:block.stone.place
-        break: minecraft:block.stone.break
-        hit: minecraft:block.stone.hit
-        step: minecraft:block.stone.step
-        fall: minecraft:block.stone.fall
+        place: minecraft:block.metal.place
+        break: minecraft:block.metal.break
+        hit: minecraft:block.metal.hit
+        step: minecraft:block.metal.step
+        fall: minecraft:block.metal.fall
     behavior:
       type: kaleidoscope_tavern:stool
       seat:
@@ -527,11 +527,11 @@ blocks:
         - minecraft:mineable/pickaxe
         - kaleidoscope_tavern:sittable
       sounds:
-        place: minecraft:block.stone.place
-        break: minecraft:block.stone.break
-        hit: minecraft:block.stone.hit
-        step: minecraft:block.stone.step
-        fall: minecraft:block.stone.fall
+        place: minecraft:block.metal.place
+        break: minecraft:block.metal.break
+        hit: minecraft:block.metal.hit
+        step: minecraft:block.metal.step
+        fall: minecraft:block.metal.fall
     behavior:
       type: kaleidoscope_tavern:stool
       seat:
@@ -644,11 +644,11 @@ blocks:
         - minecraft:mineable/pickaxe
         - kaleidoscope_tavern:sittable
       sounds:
-        place: minecraft:block.stone.place
-        break: minecraft:block.stone.break
-        hit: minecraft:block.stone.hit
-        step: minecraft:block.stone.step
-        fall: minecraft:block.stone.fall
+        place: minecraft:block.metal.place
+        break: minecraft:block.metal.break
+        hit: minecraft:block.metal.hit
+        step: minecraft:block.metal.step
+        fall: minecraft:block.metal.fall
     behavior:
       type: kaleidoscope_tavern:stool
       seat:
@@ -761,11 +761,11 @@ blocks:
         - minecraft:mineable/pickaxe
         - kaleidoscope_tavern:sittable
       sounds:
-        place: minecraft:block.stone.place
-        break: minecraft:block.stone.break
-        hit: minecraft:block.stone.hit
-        step: minecraft:block.stone.step
-        fall: minecraft:block.stone.fall
+        place: minecraft:block.metal.place
+        break: minecraft:block.metal.break
+        hit: minecraft:block.metal.hit
+        step: minecraft:block.metal.step
+        fall: minecraft:block.metal.fall
     behavior:
       type: kaleidoscope_tavern:stool
       seat:
@@ -878,11 +878,11 @@ blocks:
         - minecraft:mineable/pickaxe
         - kaleidoscope_tavern:sittable
       sounds:
-        place: minecraft:block.stone.place
-        break: minecraft:block.stone.break
-        hit: minecraft:block.stone.hit
-        step: minecraft:block.stone.step
-        fall: minecraft:block.stone.fall
+        place: minecraft:block.metal.place
+        break: minecraft:block.metal.break
+        hit: minecraft:block.metal.hit
+        step: minecraft:block.metal.step
+        fall: minecraft:block.metal.fall
     behavior:
       type: kaleidoscope_tavern:stool
       seat:
@@ -995,11 +995,11 @@ blocks:
         - minecraft:mineable/pickaxe
         - kaleidoscope_tavern:sittable
       sounds:
-        place: minecraft:block.stone.place
-        break: minecraft:block.stone.break
-        hit: minecraft:block.stone.hit
-        step: minecraft:block.stone.step
-        fall: minecraft:block.stone.fall
+        place: minecraft:block.metal.place
+        break: minecraft:block.metal.break
+        hit: minecraft:block.metal.hit
+        step: minecraft:block.metal.step
+        fall: minecraft:block.metal.fall
     behavior:
       type: kaleidoscope_tavern:stool
       seat:
@@ -1112,11 +1112,11 @@ blocks:
         - minecraft:mineable/pickaxe
         - kaleidoscope_tavern:sittable
       sounds:
-        place: minecraft:block.stone.place
-        break: minecraft:block.stone.break
-        hit: minecraft:block.stone.hit
-        step: minecraft:block.stone.step
-        fall: minecraft:block.stone.fall
+        place: minecraft:block.metal.place
+        break: minecraft:block.metal.break
+        hit: minecraft:block.metal.hit
+        step: minecraft:block.metal.step
+        fall: minecraft:block.metal.fall
     behavior:
       type: kaleidoscope_tavern:stool
       seat:
@@ -1229,11 +1229,11 @@ blocks:
         - minecraft:mineable/pickaxe
         - kaleidoscope_tavern:sittable
       sounds:
-        place: minecraft:block.stone.place
-        break: minecraft:block.stone.break
-        hit: minecraft:block.stone.hit
-        step: minecraft:block.stone.step
-        fall: minecraft:block.stone.fall
+        place: minecraft:block.metal.place
+        break: minecraft:block.metal.break
+        hit: minecraft:block.metal.hit
+        step: minecraft:block.metal.step
+        fall: minecraft:block.metal.fall
     behavior:
       type: kaleidoscope_tavern:stool
       seat:
@@ -1346,11 +1346,11 @@ blocks:
         - minecraft:mineable/pickaxe
         - kaleidoscope_tavern:sittable
       sounds:
-        place: minecraft:block.stone.place
-        break: minecraft:block.stone.break
-        hit: minecraft:block.stone.hit
-        step: minecraft:block.stone.step
-        fall: minecraft:block.stone.fall
+        place: minecraft:block.metal.place
+        break: minecraft:block.metal.break
+        hit: minecraft:block.metal.hit
+        step: minecraft:block.metal.step
+        fall: minecraft:block.metal.fall
     behavior:
       type: kaleidoscope_tavern:stool
       seat:
@@ -1463,11 +1463,11 @@ blocks:
         - minecraft:mineable/pickaxe
         - kaleidoscope_tavern:sittable
       sounds:
-        place: minecraft:block.stone.place
-        break: minecraft:block.stone.break
-        hit: minecraft:block.stone.hit
-        step: minecraft:block.stone.step
-        fall: minecraft:block.stone.fall
+        place: minecraft:block.metal.place
+        break: minecraft:block.metal.break
+        hit: minecraft:block.metal.hit
+        step: minecraft:block.metal.step
+        fall: minecraft:block.metal.fall
     behavior:
       type: kaleidoscope_tavern:stool
       seat:
@@ -1580,11 +1580,11 @@ blocks:
         - minecraft:mineable/pickaxe
         - kaleidoscope_tavern:sittable
       sounds:
-        place: minecraft:block.stone.place
-        break: minecraft:block.stone.break
-        hit: minecraft:block.stone.hit
-        step: minecraft:block.stone.step
-        fall: minecraft:block.stone.fall
+        place: minecraft:block.metal.place
+        break: minecraft:block.metal.break
+        hit: minecraft:block.metal.hit
+        step: minecraft:block.metal.step
+        fall: minecraft:block.metal.fall
     behavior:
       type: kaleidoscope_tavern:stool
       seat:
@@ -1697,11 +1697,11 @@ blocks:
         - minecraft:mineable/pickaxe
         - kaleidoscope_tavern:sittable
       sounds:
-        place: minecraft:block.stone.place
-        break: minecraft:block.stone.break
-        hit: minecraft:block.stone.hit
-        step: minecraft:block.stone.step
-        fall: minecraft:block.stone.fall
+        place: minecraft:block.metal.place
+        break: minecraft:block.metal.break
+        hit: minecraft:block.metal.hit
+        step: minecraft:block.metal.step
+        fall: minecraft:block.metal.fall
     behavior:
       type: kaleidoscope_tavern:stool
       seat:
@@ -1814,11 +1814,11 @@ blocks:
         - minecraft:mineable/pickaxe
         - kaleidoscope_tavern:sittable
       sounds:
-        place: minecraft:block.stone.place
-        break: minecraft:block.stone.break
-        hit: minecraft:block.stone.hit
-        step: minecraft:block.stone.step
-        fall: minecraft:block.stone.fall
+        place: minecraft:block.metal.place
+        break: minecraft:block.metal.break
+        hit: minecraft:block.metal.hit
+        step: minecraft:block.metal.step
+        fall: minecraft:block.metal.fall
     behavior:
       type: kaleidoscope_tavern:stool
       seat:
@@ -1931,11 +1931,11 @@ blocks:
         - minecraft:mineable/pickaxe
         - kaleidoscope_tavern:sittable
       sounds:
-        place: minecraft:block.stone.place
-        break: minecraft:block.stone.break
-        hit: minecraft:block.stone.hit
-        step: minecraft:block.stone.step
-        fall: minecraft:block.stone.fall
+        place: minecraft:block.metal.place
+        break: minecraft:block.metal.break
+        hit: minecraft:block.metal.hit
+        step: minecraft:block.metal.step
+        fall: minecraft:block.metal.fall
     behavior:
       type: kaleidoscope_tavern:stool
       seat:

@@ -646,6 +646,9 @@ blocks:
       sounds:
         place: minecraft:block.metal.place
         break: minecraft:block.metal.break
+        step: minecraft:block.metal.step
+        hit: minecraft:block.metal.hit
+        fall: minecraft:block.metal.fall
     behavior:
       type: kaleidoscope_tavern:freezer
     states:

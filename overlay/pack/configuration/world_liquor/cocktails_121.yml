@@ -278,6 +278,10 @@ blocks:
       item: kaleidoscope_world_liquor:around_the_world
       sounds:
         place: minecraft:block.glass.place
+        break: minecraft:block.glass.break
+        step: minecraft:block.glass.step
+        hit: minecraft:block.glass.hit
+        fall: minecraft:block.glass.fall
     behavior:
       type: kaleidoscope_tavern:drink
       max_count: 1
@@ -314,6 +318,10 @@ blocks:
       item: kaleidoscope_world_liquor:gin_tonic
       sounds:
         place: minecraft:block.glass.place
+        break: minecraft:block.glass.break
+        step: minecraft:block.glass.step
+        hit: minecraft:block.glass.hit
+        fall: minecraft:block.glass.fall
     behavior:
       type: kaleidoscope_tavern:drink
       max_count: 1
@@ -350,6 +358,10 @@ blocks:
       item: kaleidoscope_world_liquor:jerk
       sounds:
         place: minecraft:block.glass.place
+        break: minecraft:block.glass.break
+        step: minecraft:block.glass.step
+        hit: minecraft:block.glass.hit
+        fall: minecraft:block.glass.fall
     behavior:
       type: kaleidoscope_tavern:drink
       max_count: 1
@@ -386,6 +398,10 @@ blocks:
       item: kaleidoscope_world_liquor:long_island_iced_tea
       sounds:
         place: minecraft:block.glass.place
+        break: minecraft:block.glass.break
+        step: minecraft:block.glass.step
+        hit: minecraft:block.glass.hit
+        fall: minecraft:block.glass.fall
     behavior:
       type: kaleidoscope_tavern:drink
       max_count: 1
@@ -422,6 +438,10 @@ blocks:
       item: kaleidoscope_world_liquor:pine_colada
       sounds:
         place: minecraft:block.glass.place
+        break: minecraft:block.glass.break
+        step: minecraft:block.glass.step
+        hit: minecraft:block.glass.hit
+        fall: minecraft:block.glass.fall
     behavior:
       type: kaleidoscope_tavern:drink
       max_count: 1
@@ -458,6 +478,10 @@ blocks:
       item: kaleidoscope_world_liquor:shrimp_cocktail
       sounds:
         place: minecraft:block.glass.place
+        break: minecraft:block.glass.break
+        step: minecraft:block.glass.step
+        hit: minecraft:block.glass.hit
+        fall: minecraft:block.glass.fall
     behavior:
       type: kaleidoscope_tavern:drink
       max_count: 1

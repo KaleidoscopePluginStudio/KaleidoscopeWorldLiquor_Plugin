@@ -16,6 +16,10 @@ items:
         settings:
           item: kaleidoscope_tavern:allium_sandwich_board
           hit_times: 3
+          sounds:
+            break: minecraft:block.wood.break
+            place: minecraft:block.wood.place
+            hit: minecraft:block.wood.hit
         variants:
           ground:
             elements: []
@@ -51,6 +55,10 @@ items:
         settings:
           item: kaleidoscope_tavern:azure_bluet_sandwich_board
           hit_times: 3
+          sounds:
+            break: minecraft:block.wood.break
+            place: minecraft:block.wood.place
+            hit: minecraft:block.wood.hit
         variants:
           ground:
             elements: []
@@ -106,6 +114,10 @@ items:
         settings:
           item: kaleidoscope_tavern:base_sandwich_board
           hit_times: 3
+          sounds:
+            break: minecraft:block.wood.break
+            place: minecraft:block.wood.place
+            hit: minecraft:block.wood.hit
         variants:
           ground:
             elements: []
@@ -253,6 +265,10 @@ items:
         settings:
           item: kaleidoscope_tavern:chalkboard
           hit_times: 3
+          sounds:
+            break: minecraft:block.wood.break
+            place: minecraft:block.wood.place
+            hit: minecraft:block.wood.hit
         variants:
           ground:
             elements:
@@ -381,6 +397,10 @@ items:
         settings:
           item: kaleidoscope_tavern:cornflower_sandwich_board
           hit_times: 3
+          sounds:
+            break: minecraft:block.wood.break
+            place: minecraft:block.wood.place
+            hit: minecraft:block.wood.hit
         variants:
           ground:
             elements: []
@@ -868,6 +888,10 @@ items:
         settings:
           item: kaleidoscope_tavern:grass_sandwich_board
           hit_times: 3
+          sounds:
+            break: minecraft:block.wood.break
+            place: minecraft:block.wood.place
+            hit: minecraft:block.wood.hit
         variants:
           ground:
             elements: []
@@ -1445,6 +1469,10 @@ items:
         settings:
           item: kaleidoscope_tavern:orchid_sandwich_board
           hit_times: 3
+          sounds:
+            break: minecraft:block.wood.break
+            place: minecraft:block.wood.place
+            hit: minecraft:block.wood.hit
         variants:
           ground:
             elements: []
@@ -1480,6 +1508,10 @@ items:
         settings:
           item: kaleidoscope_tavern:peony_sandwich_board
           hit_times: 3
+          sounds:
+            break: minecraft:block.wood.break
+            place: minecraft:block.wood.place
+            hit: minecraft:block.wood.hit
         variants:
           ground:
             elements: []
@@ -1535,6 +1567,10 @@ items:
         settings:
           item: kaleidoscope_tavern:pink_petals_sandwich_board
           hit_times: 3
+          sounds:
+            break: minecraft:block.wood.break
+            place: minecraft:block.wood.place
+            hit: minecraft:block.wood.hit
         variants:
           ground:
             elements: []
@@ -1580,6 +1616,10 @@ items:
         settings:
           item: kaleidoscope_tavern:pitcher_plant_sandwich_board
           hit_times: 3
+          sounds:
+            break: minecraft:block.wood.break
+            place: minecraft:block.wood.place
+            hit: minecraft:block.wood.hit
         variants:
           ground:
             elements: []
@@ -1615,6 +1655,10 @@ items:
         settings:
           item: kaleidoscope_tavern:poppy_sandwich_board
           hit_times: 3
+          sounds:
+            break: minecraft:block.wood.break
+            place: minecraft:block.wood.place
+            hit: minecraft:block.wood.hit
         variants:
           ground:
             elements: []
@@ -1934,6 +1978,10 @@ items:
         settings:
           item: kaleidoscope_tavern:sunflower_sandwich_board
           hit_times: 3
+          sounds:
+            break: minecraft:block.wood.break
+            place: minecraft:block.wood.place
+            hit: minecraft:block.wood.hit
         variants:
           ground:
             elements: []
@@ -2087,6 +2135,10 @@ items:
         settings:
           item: kaleidoscope_tavern:torchflower_sandwich_board
           hit_times: 3
+          sounds:
+            break: minecraft:block.wood.break
+            place: minecraft:block.wood.place
+            hit: minecraft:block.wood.hit
         variants:
           ground:
             elements: []
@@ -2122,6 +2174,10 @@ items:
         settings:
           item: kaleidoscope_tavern:tulip_sandwich_board
           hit_times: 3
+          sounds:
+            break: minecraft:block.wood.break
+            place: minecraft:block.wood.place
+            hit: minecraft:block.wood.hit
         variants:
           ground:
             elements: []
@@ -2373,6 +2429,10 @@ items:
         settings:
           item: kaleidoscope_tavern:wither_rose_sandwich_board
           hit_times: 3
+          sounds:
+            break: minecraft:block.wood.break
+            place: minecraft:block.wood.place
+            hit: minecraft:block.wood.hit
         variants:
           ground:
             elements: []
@@ -10832,6 +10892,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:bar_cabinet
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -10859,6 +10923,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:glass_bar_cabinet
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -10886,6 +10954,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:cellar_cabinet
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -10913,6 +10985,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:white_bar_stool
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -10938,6 +11014,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:orange_bar_stool
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -10963,6 +11043,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:magenta_bar_stool
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -10988,6 +11072,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:light_blue_bar_stool
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -11013,6 +11101,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:yellow_bar_stool
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -11038,6 +11130,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:lime_bar_stool
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -11063,6 +11159,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:pink_bar_stool
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -11088,6 +11188,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:gray_bar_stool
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -11113,6 +11217,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:light_gray_bar_stool
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -11138,6 +11246,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:cyan_bar_stool
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -11163,6 +11275,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:purple_bar_stool
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -11188,6 +11304,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:blue_bar_stool
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -11213,6 +11333,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:brown_bar_stool
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -11238,6 +11362,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:green_bar_stool
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -11263,6 +11391,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:red_bar_stool
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -11288,6 +11420,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:black_bar_stool
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -11313,6 +11449,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:glassware_holder
       hit_times: 3
+      sounds:
+        break: minecraft:block.metal.break
+        place: minecraft:block.metal.place
+        hit: minecraft:block.metal.hit
     variants:
       ground:
         elements:
@@ -11340,6 +11480,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:holder
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -11363,6 +11507,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:tilted_rack
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -11390,6 +11538,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:circular_rack
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -11413,6 +11565,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:white_sofa
       hit_times: 3
+      sounds:
+        break: minecraft:block.wool.break
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
     variants:
       ground:
         elements:
@@ -11438,6 +11594,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:orange_sofa
       hit_times: 3
+      sounds:
+        break: minecraft:block.wool.break
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
     variants:
       ground:
         elements:
@@ -11463,6 +11623,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:magenta_sofa
       hit_times: 3
+      sounds:
+        break: minecraft:block.wool.break
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
     variants:
       ground:
         elements:
@@ -11488,6 +11652,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:light_blue_sofa
       hit_times: 3
+      sounds:
+        break: minecraft:block.wool.break
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
     variants:
       ground:
         elements:
@@ -11513,6 +11681,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:yellow_sofa
       hit_times: 3
+      sounds:
+        break: minecraft:block.wool.break
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
     variants:
       ground:
         elements:
@@ -11538,6 +11710,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:lime_sofa
       hit_times: 3
+      sounds:
+        break: minecraft:block.wool.break
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
     variants:
       ground:
         elements:
@@ -11563,6 +11739,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:pink_sofa
       hit_times: 3
+      sounds:
+        break: minecraft:block.wool.break
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
     variants:
       ground:
         elements:
@@ -11588,6 +11768,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:gray_sofa
       hit_times: 3
+      sounds:
+        break: minecraft:block.wool.break
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
     variants:
       ground:
         elements:
@@ -11613,6 +11797,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:light_gray_sofa
       hit_times: 3
+      sounds:
+        break: minecraft:block.wool.break
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
     variants:
       ground:
         elements:
@@ -11638,6 +11826,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:cyan_sofa
       hit_times: 3
+      sounds:
+        break: minecraft:block.wool.break
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
     variants:
       ground:
         elements:
@@ -11663,6 +11855,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:purple_sofa
       hit_times: 3
+      sounds:
+        break: minecraft:block.wool.break
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
     variants:
       ground:
         elements:
@@ -11688,6 +11884,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:blue_sofa
       hit_times: 3
+      sounds:
+        break: minecraft:block.wool.break
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
     variants:
       ground:
         elements:
@@ -11713,6 +11913,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:brown_sofa
       hit_times: 3
+      sounds:
+        break: minecraft:block.wool.break
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
     variants:
       ground:
         elements:
@@ -11738,6 +11942,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:green_sofa
       hit_times: 3
+      sounds:
+        break: minecraft:block.wool.break
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
     variants:
       ground:
         elements:
@@ -11763,6 +11971,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:red_sofa
       hit_times: 3
+      sounds:
+        break: minecraft:block.wool.break
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
     variants:
       ground:
         elements:
@@ -11788,6 +12000,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:black_sofa
       hit_times: 3
+      sounds:
+        break: minecraft:block.wool.break
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
     variants:
       ground:
         elements:
@@ -11813,6 +12029,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:bar_counter
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -11836,6 +12056,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:stepladder
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -11859,6 +12083,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:table
       hit_times: 3
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
     variants:
       ground:
         elements:
@@ -11882,6 +12110,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:bell_pendant_lamp
       hit_times: 3
+      sounds:
+        break: minecraft:block.chain.break
+        place: minecraft:block.chain.place
+        hit: minecraft:block.chain.hit
     variants:
       ground:
         elements:
@@ -11905,6 +12137,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:yellow_pendant_lamp
       hit_times: 3
+      sounds:
+        break: minecraft:block.chain.break
+        place: minecraft:block.chain.place
+        hit: minecraft:block.chain.hit
     variants:
       ground:
         elements:
@@ -11928,6 +12164,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:blue_pendant_lamp
       hit_times: 3
+      sounds:
+        break: minecraft:block.chain.break
+        place: minecraft:block.chain.place
+        hit: minecraft:block.chain.hit
     variants:
       ground:
         elements:
@@ -11951,6 +12191,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:sakura_incense
       hit_times: 3
+      sounds:
+        break: minecraft:block.decorated_pot.break
+        place: minecraft:block.decorated_pot.place
+        hit: minecraft:block.decorated_pot.hit
     variants:
       ground:
         elements:
@@ -11974,6 +12218,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:pine_incense
       hit_times: 3
+      sounds:
+        break: minecraft:block.decorated_pot.break
+        place: minecraft:block.decorated_pot.place
+        hit: minecraft:block.decorated_pot.hit
     variants:
       ground:
         elements:
@@ -11997,6 +12245,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:ginkgo_incense
       hit_times: 3
+      sounds:
+        break: minecraft:block.decorated_pot.break
+        place: minecraft:block.decorated_pot.place
+        hit: minecraft:block.decorated_pot.hit
     variants:
       ground:
         elements:
@@ -12020,6 +12272,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:spore_incense
       hit_times: 3
+      sounds:
+        break: minecraft:block.decorated_pot.break
+        place: minecraft:block.decorated_pot.place
+        hit: minecraft:block.decorated_pot.hit
     variants:
       ground:
         elements:
@@ -12043,6 +12299,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:catnip_incense
       hit_times: 3
+      sounds:
+        break: minecraft:block.decorated_pot.break
+        place: minecraft:block.decorated_pot.place
+        hit: minecraft:block.decorated_pot.hit
     variants:
       ground:
         elements:
@@ -12066,6 +12326,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:snow_incense
       hit_times: 3
+      sounds:
+        break: minecraft:block.decorated_pot.break
+        place: minecraft:block.decorated_pot.place
+        hit: minecraft:block.decorated_pot.hit
     variants:
       ground:
         elements:
@@ -12089,6 +12353,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:butterfly_incense
       hit_times: 3
+      sounds:
+        break: minecraft:block.decorated_pot.break
+        place: minecraft:block.decorated_pot.place
+        hit: minecraft:block.decorated_pot.hit
     variants:
       ground:
         elements:
@@ -12112,6 +12380,10 @@ furniture:
     settings:
       item: kaleidoscope_tavern:firefly_incense
       hit_times: 3
+      sounds:
+        break: minecraft:block.decorated_pot.break
+        place: minecraft:block.decorated_pot.place
+        hit: minecraft:block.decorated_pot.hit
     variants:
       ground:
         elements:
