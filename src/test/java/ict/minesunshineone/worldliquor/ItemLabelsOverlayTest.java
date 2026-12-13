@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.zip.ZipFile;
 import org.yaml.snakeyaml.nodes.Node;
@@ -55,6 +56,8 @@ public final class ItemLabelsOverlayTest {
                 Files.createDirectories(root.resolve(path).getParent());
                 Files.copy(zip.getInputStream(zip.getEntry(path)), root.resolve(path));
             }
+            checkDrinkProperties(root.resolve(DRINKS), 18, false);
+            checkDrinkProperties(root.resolve("configuration/world_liquor/cocktails_121.yml"), 7, true);
             check(ItemLabels.migrate(root, Files.newInputStream(archive), OPTIONS) == 0, "fresh install");
             for (String path : paths) {
                 check(Arrays.equals(Files.readAllBytes(root.resolve(path)), zip.getInputStream(zip.getEntry(path)).readAllBytes()), path);
@@ -94,6 +97,21 @@ public final class ItemLabelsOverlayTest {
             }
         }
         System.out.println("WORLD_LIQUOR_ITEM_LABELS_TEST_PASS");
+    }
+
+    private static void checkDrinkProperties(Path file, int count, boolean directional) throws Exception {
+        Map<String, Object> root = yaml().load(Files.readString(file));
+        var blocks = (Map<?, ?>) root.get("blocks");
+        check(blocks.size() == count, file + " drink count");
+        if (!directional) check(blocks.containsKey("smc:ice_tea"), "fallback drink namespace");
+        for (var entry : blocks.entrySet()) {
+            var states = (Map<?, ?>) ((Map<?, ?>) entry.getValue()).get("states");
+            var props = (Map<?, ?>) states.get("properties");
+            check(props.size() == (directional ? 2 : 1)
+                    && Map.of("type", "boolean", "default", false).equals(props.get("waterlogged"))
+                    && (!directional || Map.of("type", "4-direction", "default", "north").equals(props.get("facing"))),
+                    "drink state contract: " + entry.getKey());
+        }
     }
 
     private static Node at(Node node, String... keys) throws Exception {
