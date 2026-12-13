@@ -1197,6 +1197,12 @@ blocks:
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:absolut_vodka
+      sounds:
+        break: minecraft:block.glass.break
+        step: minecraft:block.glass.step
+        place: minecraft:block.glass.place
+        hit: minecraft:block.glass.hit
+        fall: minecraft:block.glass.fall
     behavior:
       type: kaleidoscope_tavern:drink
       max_count: 4
@@ -1236,6 +1242,12 @@ blocks:
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:bacardi_carta_blanca
+      sounds:
+        break: minecraft:block.glass.break
+        step: minecraft:block.glass.step
+        place: minecraft:block.glass.place
+        hit: minecraft:block.glass.hit
+        fall: minecraft:block.glass.fall
     behavior:
       type: kaleidoscope_tavern:drink
       max_count: 4
@@ -1275,6 +1287,12 @@ blocks:
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:bamboo_leaf_green_liquor
+      sounds:
+        break: minecraft:block.glass.break
+        step: minecraft:block.glass.step
+        place: minecraft:block.glass.place
+        hit: minecraft:block.glass.hit
+        fall: minecraft:block.glass.fall
     behavior:
       type: kaleidoscope_tavern:drink
       max_count: 4
@@ -1314,6 +1332,12 @@ blocks:
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:bombay_sapphire_gin
+      sounds:
+        break: minecraft:block.glass.break
+        step: minecraft:block.glass.step
+        place: minecraft:block.glass.place
+        hit: minecraft:block.glass.hit
+        fall: minecraft:block.glass.fall
     behavior:
       type: kaleidoscope_tavern:drink
       max_count: 4
@@ -1353,6 +1377,12 @@ blocks:
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:cool_tea
+      sounds:
+        break: minecraft:block.glass.break
+        step: minecraft:block.glass.step
+        place: minecraft:block.glass.place
+        hit: minecraft:block.glass.hit
+        fall: minecraft:block.glass.fall
     behavior:
       type: kaleidoscope_tavern:drink
       max_count: 4
@@ -1392,6 +1422,12 @@ blocks:
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:dassai
+      sounds:
+        break: minecraft:block.glass.break
+        step: minecraft:block.glass.step
+        place: minecraft:block.glass.place
+        hit: minecraft:block.glass.hit
+        fall: minecraft:block.glass.fall
     behavior:
       type: kaleidoscope_tavern:drink
       max_count: 4
@@ -1431,6 +1467,12 @@ blocks:
       resistance: 0.3
       push_reaction: popped
       item: smc:ice_tea
+      sounds:
+        break: minecraft:block.glass.break
+        step: minecraft:block.glass.step
+        place: minecraft:block.glass.place
+        hit: minecraft:block.glass.hit
+        fall: minecraft:block.glass.fall
     behavior:
       type: kaleidoscope_tavern:drink
       max_count: 4
@@ -1470,6 +1512,12 @@ blocks:
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:jack_daniel
+      sounds:
+        break: minecraft:block.glass.break
+        step: minecraft:block.glass.step
+        place: minecraft:block.glass.place
+        hit: minecraft:block.glass.hit
+        fall: minecraft:block.glass.fall
     behavior:
       type: kaleidoscope_tavern:drink
       max_count: 4
@@ -1509,6 +1557,12 @@ blocks:
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:johnnie_walker
+      sounds:
+        break: minecraft:block.glass.break
+        step: minecraft:block.glass.step
+        place: minecraft:block.glass.place
+        hit: minecraft:block.glass.hit
+        fall: minecraft:block.glass.fall
     behavior:
       type: kaleidoscope_tavern:drink
       max_count: 4
@@ -1548,6 +1602,12 @@ blocks:
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:kwas_chlebowy
+      sounds:
+        break: minecraft:block.glass.break
+        step: minecraft:block.glass.step
+        place: minecraft:block.glass.place
+        hit: minecraft:block.glass.hit
+        fall: minecraft:block.glass.fall
     behavior:
       type: kaleidoscope_tavern:drink
       max_count: 4
@@ -1587,6 +1647,12 @@ blocks:
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:lafite_1982
+      sounds:
+        break: minecraft:block.glass.break
+        step: minecraft:block.glass.step
+        place: minecraft:block.glass.place
+        hit: minecraft:block.glass.hit
+        fall: minecraft:block.glass.fall
     behavior:
       type: kaleidoscope_tavern:drink
       max_count: 4
@@ -1626,6 +1692,12 @@ blocks:
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:maotai
+      sounds:
+        break: minecraft:block.glass.break
+        step: minecraft:block.glass.step
+        place: minecraft:block.glass.place
+        hit: minecraft:block.glass.hit
+        fall: minecraft:block.glass.fall
     behavior:
       type: kaleidoscope_tavern:drink
       max_count: 4
@@ -1665,6 +1737,12 @@ blocks:
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:pina_colada
+      sounds:
+        break: minecraft:block.glass.break
+        step: minecraft:block.glass.step
+        place: minecraft:block.glass.place
+        hit: minecraft:block.glass.hit
+        fall: minecraft:block.glass.fall
     behavior:
       type: kaleidoscope_tavern:drink
       max_count: 4
@@ -1704,6 +1782,12 @@ blocks:
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:skyy_vodka
+      sounds:
+        break: minecraft:block.glass.break
+        step: minecraft:block.glass.step
+        place: minecraft:block.glass.place
+        hit: minecraft:block.glass.hit
+        fall: minecraft:block.glass.fall
     behavior:
       type: kaleidoscope_tavern:drink
       max_count: 4
@@ -1743,6 +1827,12 @@ blocks:
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:smirnoff_red_vodka
+      sounds:
+        break: minecraft:block.glass.break
+        step: minecraft:block.glass.step
+        place: minecraft:block.glass.place
+        hit: minecraft:block.glass.hit
+        fall: minecraft:block.glass.fall
     behavior:
       type: kaleidoscope_tavern:drink
       max_count: 4
@@ -1782,6 +1872,12 @@ blocks:
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:sour_plum
+      sounds:
+        break: minecraft:block.glass.break
+        step: minecraft:block.glass.step
+        place: minecraft:block.glass.place
+        hit: minecraft:block.glass.hit
+        fall: minecraft:block.glass.fall
     behavior:
       type: kaleidoscope_tavern:drink
       max_count: 4
@@ -1821,6 +1917,12 @@ blocks:
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:spiryt_vodka
+      sounds:
+        break: minecraft:block.glass.break
+        step: minecraft:block.glass.step
+        place: minecraft:block.glass.place
+        hit: minecraft:block.glass.hit
+        fall: minecraft:block.glass.fall
     behavior:
       type: kaleidoscope_tavern:drink
       max_count: 4
@@ -1860,6 +1962,12 @@ blocks:
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:strongbow
+      sounds:
+        break: minecraft:block.glass.break
+        step: minecraft:block.glass.step
+        place: minecraft:block.glass.place
+        hit: minecraft:block.glass.hit
+        fall: minecraft:block.glass.fall
     behavior:
       type: kaleidoscope_tavern:drink
       max_count: 4
