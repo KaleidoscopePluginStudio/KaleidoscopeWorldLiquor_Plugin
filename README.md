@@ -1,37 +1,66 @@
-# 森罗物语 · 世界名酒（私有）
+<div align="center">
 
-此仓库存放世界名酒独立附属插件（`KaleidoscopeWorldLiquorPlugin`）的专有源码、资源包与数据包内容。
+<img src="docs/assets/banner.jpg" width="840" alt="森罗物语 · 世界名酒" />
 
-该插件为**独立附属插件**，运行时依赖前置插件：
-- `CraftEngine`（26.11）
-- `KaleidoscopeCookeryPlugin`（提供共享库 `kaleidoscope-lib`）
-- `KaleidoscopeTavernPlugin`（提供酒馆基础功能与扩展 API）
+# 🍸 森罗物语 · 世界名酒（Kaleidoscope World Liquor）
 
-## 构建与发布
+**基于 [CraftEngine](https://github.com/Xiao-MoMi/craft-engine) 的 Minecraft Java 服务端独立附属插件**
 
-使用 JDK 25 和已准备好的 Minecraft 26.3 编译依赖，输出 Java 21（major 65）字节码，面向 MC 1.21.1–26.3 Paper/Folia。Windows 使用 `gradlew.bat`。总仓组合构建执行 `sh ./gradlew :worldliquor:build -PserverDir=/path/to/initialized-26.3-server`，直接依赖 `:tavern` 和厨房 `:lib`，不需要手工发布到 Maven。
+[![CI & Release](https://github.com/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/actions/workflows/ci-release.yml/badge.svg)](https://github.com/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/actions/workflows/ci-release.yml)
+[![Version](https://img.shields.io/badge/Version-26.12.11-blue?style=flat-square)](https://github.com/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/releases)
+![Visibility](https://img.shields.io/badge/Repo-Private-555555?style=flat-square)
+![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1--26.3-4CAF50?style=flat-square)
+![Platform](https://img.shields.io/badge/Paper%20%7C%20Folia-Java%2021-EF6C00?style=flat-square)
+![CraftEngine](https://img.shields.io/badge/CraftEngine-26.11-4C8BF5?style=flat-square)
+![License](https://img.shields.io/badge/Upstream-All%20Rights%20Reserved-D32F2F?style=flat-square)
 
-独立构建时，先将厨房、基础酒馆和本仓检出到同一版本的 `v<版本>` 标签，以下在三个仓库的共同父目录执行（目录名分别为 `kitchen`、`tavern`、`worldliquor`）：
+[📦 下载发布版](https://github.com/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/releases) · [🎨 外置资源包 (`external-pack`)](https://github.com/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/tree/external-pack) · [🔧 独立构建与迁移指南](docs/MIGRATION_AND_BUILD.md) · [📖 MC百科原版资料](https://www.mcmod.cn/class/25477.html) · [🌐 Modrinth 原版模组](https://modrinth.com/mod/kaleidoscope-world-liquor)
 
-```sh
-set -e
-SERVER=/path/to/initialized-26.3-server
-TAG=$(git -C worldliquor describe --tags --exact-match --match 'v*')
-for repo in kitchen tavern; do
-  test "$(git -C "$repo" rev-parse HEAD)" = "$(git -C "$repo" rev-parse --verify "refs/tags/$TAG^{commit}")"
-done
-VER=${TAG#v}
-(cd kitchen && sh ./gradlew :lib:publishToMavenLocal -PserverDir="$SERVER" -Pversion="$VER" -PlibVersion="$VER")
-(cd tavern && ./gradlew publishToMavenLocal -PserverDir="$SERVER" -Pversion="$VER" -PkaleidoscopeLibVersion="$VER")
-(cd worldliquor && ./gradlew build -PserverDir="$SERVER" -Pversion="$VER" \
-  -PkaleidoscopeLibVersion="$VER" -PkaleidoscopeTavernVersion="$VER")
-```
+</div>
 
-编译和测试从 `mavenLocal()` 读取 `net.kaleidoscope:kaleidoscope-lib` 与 `ict.minesunshineone:kaleidoscope-tavern`，不会把基础酒馆打进 `build/libs/KaleidoscopeWorldLiquorPlugin-<版本>.jar`。正式发布（包括手动 `create_release`）要求三个仓库都已有同名标签；缺失时失败，不使用 `main` 替代。旧合并版标签不提供这套独立构建契约。
+---
 
-## 部署与旧服升级
+## 简介
 
-- 全量版和 `-slim.jar` 二选一。精简版不带 `resourcepack/`，需另行提供同版本资源。两种版本均须与同版本厨房、基础酒馆及 CraftEngine 26.11 同装。各上游许可和归属随资源包及 JAR 保留。
-- 从旧合并版迁移时，先停服并备份世界、插件和 CraftEngine 数据。旧合并版即使文件名带 `WorldLiquor`，插件名也是 `KaleidoscopeTavernPlugin`。移出旧合并 JAR，将旧合并包 `plugins/CraftEngine/resources/kaleidoscope_tavern/` 归档到扫描路径外。不要把已有的独立基础酒馆目录当作合并包移走。
-- 在备份副本上验证，分别生成 `kaleidoscope_tavern/` 和 `kaleidoscope_world_liquor/`，按命名空间合并自定义配置及 `.new` 差异，重新生成并验证资源包。不要把合并包整体复制回去，也不要假设切换插件会自动迁移存档。
-- `configuration/world_liquor/cocktails_121.yml` 的载体迁移只更新已识别的完整旧六杯（缺 `highball`）或七杯配置中的旧干湿状态对。改写前保留 `.pre-glass-carriers-*.bak`；不自动补杯。其他缺杯、重复杯或自定义载体需人工核对。
+本插件（`KaleidoscopeWorldLiquorPlugin` / `kaleidoscope_world_liquor`）将原版模组《森罗物语：世界名酒》的特色佳酿、鸡尾酒调配、冰柜与酒馆家具完整迁移至 Paper / Folia + CraftEngine 服务端。插件采用**独立附属架构**，与基础酒馆（`KaleidoscopeTavern_Plugin`）和厨房核心（`KaleidoscopeCookery_Plugin`）共同安装协作，**不再替换或覆盖基础酒馆**。原版客户端通过服务端资源包即可游玩，可选搭配统一客户端增强模组获得 HUD 与特效预测体验。
+
+## 核心特性
+
+- **世界名酒与鸡尾酒体系**：完整收录各国经典烈酒、酿造饮品与调酒配方，同步上游 `1.2.0` 新增的嗨棒（Highball）与七杯鸡尾酒载体、交替摇酒器路由。
+- **冰柜与多色酒馆家具**：新增制冷冰柜、地窖酒柜、吧台柜、5 款玻璃酒柜、4 套新色系家具、高脚吧台凳与 2 款垂灯装饰，打造沉浸式酒廊。
+- **特色效果、画作与唱片**：内置定制饮酒状态效果、敌意/寻宝感知、斩首战利品机制、主题酒馆画作（含画框重塑）与自定义音乐唱片。
+- **解耦式酒馆扩展架构**：直接基于基础酒馆公开扩展 API 与厨房共享库运行，零侵入基础酒馆资源命名空间。
+
+## 依赖与安装
+
+| 依赖项 | 类型 | 版本要求 | 说明 |
+| --- | --- | --- | --- |
+| [CraftEngine](https://github.com/Xiao-MoMi/craft-engine) | **必需前置** | `26.11` | 自定义方块、物品与资源包核心框架 |
+| [KaleidoscopeCookery_Plugin](https://github.com/KaleidoscopePluginStudio/KaleidoscopeCookery_Plugin) | **必需前置** | **与本插件同版本**（如 `v26.12.11`） | 森罗物语厨房核心插件，提供共享库 `kaleidoscope-lib` |
+| [KaleidoscopeTavern_Plugin](https://github.com/KaleidoscopePluginStudio/KaleidoscopeTavern_Plugin) | **必需前置** | **与本插件同版本**（如 `v26.12.11`） | 基础酒馆插件（同装协作，**不再被本插件替换**） |
+| [KaleidoscopeClientEnhanced_Mod](https://github.com/KaleidoscopePluginStudio/KaleidoscopeClientEnhanced_Mod) | 可选增强 | MC `1.21–26.3` | 统一 Fabric 客户端增强模组（状态效果 HUD、方块注视卡片、酒杯形状连接与微醺体验，无需 Fabric API） |
+
+**安装方式（二选一）**：
+1. **完整版（推荐，开箱即用）**：从 [Releases](https://github.com/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/releases) 下载 `KaleidoscopeWorldLiquorPlugin-<版本>.jar`（内置 CraftEngine 资源包），与上述三项必需前置一同放入 `plugins/` 重启即可。
+2. **精简版 + 外置资源包**：下载 `-slim.jar`，并从 [`external-pack`](https://github.com/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/tree/external-pack) 分支获取同版本资源包手动合入 CraftEngine 资源目录。
+
+> 多款森罗插件联装时，建议在 `plugins/CraftEngine/config.yml` 中将 `block.serverside-blocks` 调至 `16000` 及以上并冷启动（已有更高值请勿下调）。
+> 从早期合并版酒馆迁移的旧服，请务必先阅读 [**独立构建与迁移指南**](docs/MIGRATION_AND_BUILD.md) 中的停服备份、目录拆分与 `cocktails_121.yml` 载体迁移说明。
+
+## 版本与构建
+
+- **运行要求**：Minecraft **`1.21.1–26.3`**（Paper / Folia）、Java **21+**（构建使用 **JDK 25**，统一输出 Java 21 `major 65` 字节码）。
+- **对标上游版本**：`Kaleidoscope World Liquor` **`1.2.0-neoforge+1.21.1-fix`**（NeoForge 1.21.1 官方正式版）。
+- **总仓组合构建**（Windows 请使用 `gradlew.bat`）：
+  ```sh
+  ./gradlew :worldliquor:build -PserverDir=/path/to/initialized-26.3-server
+  ```
+  > 产物输出至 `build/libs/`；无总仓环境下的同标签独立构建脚本、Maven 本地坐标与旧合并版迁移步骤详见 [`docs/MIGRATION_AND_BUILD.md`](docs/MIGRATION_AND_BUILD.md)。
+
+---
+
+## 版权、许可与致谢
+
+- **服务端移植维护**：[KaleidoscopePluginStudio](https://github.com/KaleidoscopePluginStudio)（`MineSunshineOne`）
+- **原版模组与版权归属**：[**森罗物语：世界名酒 (Kaleidoscope World Liquor)**](https://modrinth.com/mod/kaleidoscope-world-liquor) · 作者：`BmtUltra, Chenjdy, Bfxm` · [MC百科 #25477](https://www.mcmod.cn/class/25477.html)
+- **许可与隐私声明**：原版模组为 **`All Rights Reserved`**（闭源），原始归属与声明见 [`pack/licenses/WORLD_LIQUOR_NOTICE.txt`](pack/licenses/WORLD_LIQUOR_NOTICE.txt) 及产物 JAR 内 `licenses/`。本私有仓库仅用于内部学习、服务端适配与受控测试，**严禁公开再分发上游闭源资源**。
