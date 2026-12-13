@@ -45,8 +45,8 @@ VER=${TAG#v}
 
 ### 3.1 产物选择
 
-- **全量版**（`KaleidoscopeWorldLiquorPlugin-<版本>.jar`）与 **精简版**（`-slim.jar`）二选一。
-- 精简版不含 `resourcepack/`，需从 [`external-pack`](https://github.com/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/tree/external-pack) 分支另行提供同版本资源包。
+- **全量版**（`KaleidoscopeWorldLiquorPlugin-<版本>.jar`）与 **精简版 + 外置资源包**（`KaleidoscopeWorldLiquorPlugin-<版本>-slim.jar` + `KaleidoscopeWorldLiquorPlugin-<版本>-resourcepack.zip`）二选一，均在同版本 GitHub Releases 附件中提供。
+- 精简版不含 `resourcepack/`，下载同版本 `*-resourcepack.zip` 直接解压至 `plugins/CraftEngine/resources/`（压缩包内已自带 `kaleidoscope_world_liquor/resourcepack/` 顶层目录前缀）后执行 `/ce reload all` 即可。
 - 两种版本均须与**同版本**厨房（`KaleidoscopeCookeryPlugin`）、基础酒馆（`KaleidoscopeTavernPlugin`）及 CraftEngine `26.11` 共同安装；各上游许可和归属随资源包及 JAR 保留。
 
 ### 3.2 从历史合并版迁移
