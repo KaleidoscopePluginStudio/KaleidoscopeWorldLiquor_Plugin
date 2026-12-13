@@ -117,7 +117,7 @@ public final class FreezerController extends BlockEntityController {
         ItemStack held=player.getInventory().getItem(hand).clone();
         if (state.hasOutput()) {
             if (!state.batch().carriers().isEmpty() && !state.batch().carriers().contains(Items.id(held))) {
-                player.sendActionBar(Component.translatable("message.kaleidoscope_world_liquor.freezer.need_item",Component.text(String.join("/",state.batch().carriers())))); return true;
+                player.sendActionBar(Component.translatable("message.kaleidoscope_world_liquor.freezer.need_item",carrierLabel(state.batch().carriers()))); return true;
             }
             ItemStack result=product.asOne();
             boolean delivered=deliver(player,List.of(result),state.batch().carriers().isEmpty()?null:hand,()->state.take(1));
@@ -156,6 +156,23 @@ public final class FreezerController extends BlockEntityController {
             if(transfer(player,()->inputs[index]=added,(allowed,commit)->PreparedPlayerOutput.replaceHand(player,hand,held,remaining,List.of(),plugin,allowed,commit)))sound("minecraft:entity.item_frame.add_item");return true;
         }
         return false;
+    }
+    private static Component carrierLabel(Set<String> carriers) {
+        var builder = Component.text();
+        boolean first = true;
+        for (String id : carriers) {
+            if (!first) {
+                builder.append(Component.text("/"));
+            }
+            first = false;
+            ItemStack sample = Items.create(id, 1);
+            if (sample != null && !sample.isEmpty()) {
+                builder.append(ict.minesunshineone.tavern.item.TavernDataComponents.effectiveName(sample));
+            } else {
+                builder.append(Component.text(id));
+            }
+        }
+        return builder.build();
     }
     private boolean deliver(Player player,List<ItemStack> rewards,EquipmentSlot hand,Runnable remove) {
         return transfer(player,remove,(allowed,commit)->hand==null?PreparedPlayerOutput.claim(player,rewards,plugin,allowed,commit):PreparedPlayerOutput.exchange(player,hand,rewards.getFirst(),plugin,allowed,commit));

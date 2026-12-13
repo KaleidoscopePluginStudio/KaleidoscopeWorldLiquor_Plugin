@@ -14,7 +14,7 @@ public final class FreezerLayout {
         if (slot<0 || slot>=4) throw new IllegalArgumentException("Invalid freezer display slot");
         int seed=(pos.y()+pos.z()*31)*31+pos.x();
         var random=new java.util.Random((long)seed+slot*999L);
-        float yaw=(float)Math.toRadians(switch(facing) { case NORTH->180; case EAST->90; case WEST->270; default->0; });
+        float yaw=(float)Math.toRadians(switch(facing) { case NORTH->0; case EAST->270; case SOUTH->180; case WEST->90; default->0; });
         float x=.15625f+(slot%2)*.34375f+.075f+random.nextFloat()*(.34375f-.15f);
         float z=.1875f+(slot/2)*.28125f+.075f+random.nextFloat()*(.28125f-.15f);
         return new Input(x-.5f,(fluid?block?.55f:.65f:.28f)-.5f,z-.5f,yaw,random.nextFloat()*(float)(Math.PI*2),block?.4f:.25f);

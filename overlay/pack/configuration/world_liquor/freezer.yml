@@ -665,97 +665,97 @@ blocks:
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/world_liquor/freezer_closed
-            yaw: 0
+            yaw: 180
         facing=north,open=false,working=true:
           state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/world_liquor/freezer_closed
-            yaw: 0
+            yaw: 180
         facing=north,open=true,working=false:
           state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/world_liquor/freezer_open
-            yaw: 0
+            yaw: 180
         facing=north,open=true,working=true:
           state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/world_liquor/freezer_open
-            yaw: 0
+            yaw: 180
         facing=east,open=false,working=false:
           state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/world_liquor/freezer_closed
-            yaw: 90
+            yaw: 270
         facing=east,open=false,working=true:
           state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/world_liquor/freezer_closed
-            yaw: 90
+            yaw: 270
         facing=east,open=true,working=false:
           state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/world_liquor/freezer_open
-            yaw: 90
+            yaw: 270
         facing=east,open=true,working=true:
           state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/world_liquor/freezer_open
-            yaw: 90
+            yaw: 270
         facing=south,open=false,working=false:
           state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/world_liquor/freezer_closed
-            yaw: 180
+            yaw: 0
         facing=south,open=false,working=true:
           state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/world_liquor/freezer_closed
-            yaw: 180
+            yaw: 0
         facing=south,open=true,working=false:
           state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/world_liquor/freezer_open
-            yaw: 180
+            yaw: 0
         facing=south,open=true,working=true:
           state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/world_liquor/freezer_open
-            yaw: 180
+            yaw: 0
         facing=west,open=false,working=false:
           state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/world_liquor/freezer_closed
-            yaw: 270
+            yaw: 90
         facing=west,open=false,working=true:
           state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/world_liquor/freezer_closed
-            yaw: 270
+            yaw: 90
         facing=west,open=true,working=false:
           state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/world_liquor/freezer_open
-            yaw: 270
+            yaw: 90
         facing=west,open=true,working=true:
           state: minecraft:barrier
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/world_liquor/freezer_open
-            yaw: 270
+            yaw: 90
       variants:
         facing=north,open=false,working=false:
           appearance: facing=north,open=false,working=false

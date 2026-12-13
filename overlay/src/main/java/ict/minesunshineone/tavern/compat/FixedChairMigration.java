@@ -1,5 +1,6 @@
 package ict.minesunshineone.tavern.compat;
 
+import net.kaleidoscope.lib.plugin.ContentInstaller;
 import net.kaleidoscope.lib.util.AtomicFiles;
 import org.yaml.snakeyaml.nodes.MappingNode;
 import org.yaml.snakeyaml.nodes.ScalarNode;
@@ -20,7 +21,8 @@ public final class FixedChairMigration {
         var target=pack.resolve("configuration/world_liquor/stools.yml");
         if(!Files.exists(target))return 0;
         var file=target.toRealPath();
-        if(!file.startsWith(pack.toRealPath()))throw new IOException("Fixed chair configuration points outside the pack");
+        var packRoot=pack.toRealPath();
+        if(!file.startsWith(packRoot))throw new IOException("Fixed chair configuration points outside the pack");
         var before=Files.readAllBytes(file);
         var yaml=yaml();
         var root=load(yaml,new String(before,StandardCharsets.UTF_8));
@@ -48,10 +50,10 @@ public final class FixedChairMigration {
         }
         if(changed==0)return 0;
         var output=new StringWriter(); yaml.serialize(root,output);
-        save(file,before,output.toString());
+        save(packRoot,file,before,output.toString());
         return changed;
     }
-    private static void save(Path file,byte[] before,String result)throws IOException {
+    private static void save(Path packRoot,Path file,byte[] before,String result)throws IOException {
         String fingerprint;
         try{fingerprint=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(before)).substring(0,16);}
         catch(NoSuchAlgorithmException impossible){throw new IllegalStateException(impossible);}
@@ -59,11 +61,13 @@ public final class FixedChairMigration {
         if(Files.exists(backup)){
             if(!Arrays.equals(Files.readAllBytes(backup),before))throw new IOException("Conflicting chair schema backup");
         }else Files.write(backup,before,StandardOpenOption.CREATE_NEW);
+        byte[] after=result.getBytes(StandardCharsets.UTF_8);
         var temp=Files.createTempFile(file.getParent(),"fixed-chair-",".tmp");
         try{
-            Files.writeString(temp,result,StandardCharsets.UTF_8);
+            Files.write(temp,after);
             if(!Arrays.equals(Files.readAllBytes(file),before))throw new IOException("Chair configuration changed during migration");
             AtomicFiles.moveReplace(temp,file);
         }finally{Files.deleteIfExists(temp);}
+        ContentInstaller.recordMigration(packRoot,file,before,after);
     }
 }
