@@ -1,0 +1,86 @@
+images:
+  kaleidoscope_world_liquor:status/kaleidoscope_world_liquor/beheading:
+    font: kaleidoscope_world_liquor:effects
+    file: kaleidoscope_world_liquor:mob_effect/beheading.png
+    height: 12
+    ascent: 10
+  kaleidoscope_world_liquor:status/kaleidoscope_world_liquor/boating_master:
+    font: kaleidoscope_world_liquor:effects
+    file: kaleidoscope_world_liquor:mob_effect/boating_master.png
+    height: 12
+    ascent: 10
+  kaleidoscope_world_liquor:status/kaleidoscope_world_liquor/bonemeal_spreader:
+    font: kaleidoscope_world_liquor:effects
+    file: kaleidoscope_world_liquor:mob_effect/bonemeal_spreader.png
+    height: 12
+    ascent: 10
+  kaleidoscope_world_liquor:status/kaleidoscope_world_liquor/captain_gift:
+    font: kaleidoscope_world_liquor:effects
+    file: kaleidoscope_world_liquor:mob_effect/captain_gift.png
+    height: 12
+    ascent: 10
+  kaleidoscope_world_liquor:status/kaleidoscope_world_liquor/creative_flight:
+    font: kaleidoscope_world_liquor:effects
+    file: kaleidoscope_world_liquor:mob_effect/creative_flight.png
+    height: 12
+    ascent: 10
+  kaleidoscope_world_liquor:status/kaleidoscope_world_liquor/double_damage:
+    font: kaleidoscope_world_liquor:effects
+    file: kaleidoscope_world_liquor:mob_effect/double_damage.png
+    height: 12
+    ascent: 10
+  kaleidoscope_world_liquor:status/kaleidoscope_world_liquor/frost_walker:
+    font: kaleidoscope_world_liquor:effects
+    file: kaleidoscope_world_liquor:mob_effect/frost_walker.png
+    height: 12
+    ascent: 10
+  kaleidoscope_world_liquor:status/kaleidoscope_world_liquor/ground_crit:
+    font: kaleidoscope_world_liquor:effects
+    file: kaleidoscope_world_liquor:mob_effect/ground_crit.png
+    height: 12
+    ascent: 10
+  kaleidoscope_world_liquor:status/kaleidoscope_world_liquor/hostile_detection:
+    font: kaleidoscope_world_liquor:effects
+    file: kaleidoscope_world_liquor:mob_effect/hostile_detection.png
+    height: 12
+    ascent: 10
+  kaleidoscope_world_liquor:status/kaleidoscope_world_liquor/luck:
+    font: kaleidoscope_world_liquor:effects
+    file: kaleidoscope_world_liquor:mob_effect/luck.png
+    height: 12
+    ascent: 10
+  kaleidoscope_world_liquor:status/kaleidoscope_world_liquor/multi_jump:
+    font: kaleidoscope_world_liquor:effects
+    file: kaleidoscope_world_liquor:mob_effect/multi_jump.png
+    height: 12
+    ascent: 10
+  kaleidoscope_world_liquor:status/kaleidoscope_world_liquor/reverse_gravity:
+    font: kaleidoscope_world_liquor:effects
+    file: kaleidoscope_world_liquor:mob_effect/reverse_gravity.png
+    height: 12
+    ascent: 10
+  kaleidoscope_world_liquor:status/kaleidoscope_world_liquor/tequila:
+    font: kaleidoscope_world_liquor:effects
+    file: kaleidoscope_world_liquor:mob_effect/tequila.png
+    height: 12
+    ascent: 10
+  kaleidoscope_world_liquor:status/kaleidoscope_world_liquor/treasure_guide:
+    font: kaleidoscope_world_liquor:effects
+    file: kaleidoscope_world_liquor:mob_effect/treasure_guide.png
+    height: 12
+    ascent: 10
+  kaleidoscope_world_liquor:status/kaleidoscope_world_liquor/treasure_sense:
+    font: kaleidoscope_world_liquor:effects
+    file: kaleidoscope_world_liquor:mob_effect/treasure_sense.png
+    height: 12
+    ascent: 10
+  kaleidoscope_world_liquor:status/smc/elbow_strike:
+    font: kaleidoscope_world_liquor:effects
+    file: smc:mob_effect/elbow_strike.png
+    height: 12
+    ascent: 10
+  kaleidoscope_world_liquor:status/smc/ohh_ye_ye:
+    font: kaleidoscope_world_liquor:effects
+    file: smc:mob_effect/ohh_ye_ye.png
+    height: 12
+    ascent: 10

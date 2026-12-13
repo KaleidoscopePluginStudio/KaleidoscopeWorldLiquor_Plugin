@@ -1,0 +1,243 @@
+package ict.minesunshineone.worldliquor.effect;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
+import net.kaleidoscope.lib.compat.RegistryCompat;
+import net.kaleidoscope.lib.effect.EffectCategory;
+import net.kaleidoscope.lib.effect.EffectTooltipText;
+import net.kaleidoscope.lib.effect.LivingEffects;
+import net.kaleidoscope.lib.effect.TrackedLivingEffect;
+import net.kaleidoscope.lib.hud.ClientEnhancedHandshake;
+import net.kaleidoscope.lib.plugin.AddonPlugin;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
+
+/**
+ * Standalone LivingEffects manager owning all World Liquor and optional fallback status effects.
+ * Registers all effects into {@link net.kaleidoscope.lib.effect.EffectService} automatically.
+ */
+public final class WorldLiquorEffectManager extends LivingEffects implements AutoCloseable {
+    public static final double ELBOW_KNOCKBACK = 1.0;
+    private static final Attribute ATTACK_KNOCKBACK = Objects.requireNonNull(
+            RegistryCompat.attribute("attack_knockback", "generic.attack_knockback"),
+            "Cannot resolve Bukkit attribute: attack_knockback");
+
+    private static final Set<String> IDS = WorldLiquorEffects.IDS;
+    private static final Set<String> INSTANT_IDS = Set.of(
+            WorldLiquorEffects.LEVEL_BOOST,
+            WorldLiquorEffects.CRAZY,
+            WorldLiquorEffects.EXPLODE,
+            WorldLiquorEffects.RESPAWN);
+    private static final Set<String> FULL_IDS = IDS.stream()
+            .filter(id -> !id.equals(CaptainGift.EFFECT) && !id.equals(ReverseGravity.EFFECT))
+            .collect(Collectors.toUnmodifiableSet());
+
+    private final TrackedLivingEffect ohhYeYeProjection;
+    private final CocktailRespawn cocktailRespawn;
+    private final WorldLiquorMotion motion;
+    private final HostileDetection hostile;
+    private final TreasureSense treasure;
+    private final WorldLiquorEffects liquorEffects;
+    private final CaptainGift captain;
+    private final ReverseGravity reverse;
+    private final CreativeFlight creativeFlight;
+
+    public WorldLiquorEffectManager(AddonPlugin plugin) {
+        super(plugin, plugin.namespace());
+        this.ohhYeYeProjection = new TrackedLivingEffect(plugin, "ohh_ye_ye/tracked_v1");
+        List<AutoCloseable> created = new ArrayList<>();
+        try {
+            this.cocktailRespawn = new CocktailRespawn(plugin);
+            created.add(this.cocktailRespawn);
+            this.motion = new WorldLiquorMotion(plugin, this);
+            created.add(this.motion);
+            this.hostile = new HostileDetection(plugin, this);
+            created.add(this.hostile);
+            this.treasure = new TreasureSense(plugin, this);
+            created.add(this.treasure);
+            this.liquorEffects = new WorldLiquorEffects(plugin, this);
+            created.add(this.liquorEffects);
+            this.captain = new CaptainGift(plugin, this);
+            created.add(this.captain);
+            this.reverse = new ReverseGravity(plugin, this);
+            created.add(this.reverse);
+            this.creativeFlight = new CreativeFlight(plugin, this);
+            created.add(this.creativeFlight);
+        } catch (RuntimeException | Error failure) {
+            for (AutoCloseable resource : created.reversed()) {
+                try {
+                    resource.close();
+                } catch (Exception | LinkageError cleanup) {
+                    failure.addSuppressed(cleanup);
+                }
+            }
+            throw failure;
+        }
+    }
+
+    @Override
+    public EffectCategory effectCategory(String id) {
+        return switch (id) {
+            case WorldLiquorEffects.CRAZY, WorldLiquorEffects.EXPLODE, ReverseGravity.EFFECT -> EffectCategory.NEUTRAL;
+            default -> EffectCategory.BENEFICIAL;
+        };
+    }
+
+    @Override
+    public Set<String> fullySupportedIds() {
+        return FULL_IDS;
+    }
+
+    public boolean captainGiftReady() {
+        return this.captain.ready();
+    }
+
+    boolean predictsLiquorMotion(Player player) {
+        return this.reverse.predicts(player);
+    }
+
+    public boolean reverseGravityReady() {
+        return this.reverse.ready();
+    }
+
+    public boolean creativeFlightEnabled() {
+        return this.creativeFlight.enabled();
+    }
+
+    public void reloadConfig() {
+        this.creativeFlight.reloadConfig();
+    }
+
+    @Override
+    public void start() {
+        this.ohhYeYeProjection.start();
+        this.reverse.start();
+        this.captain.start();
+        ClientEnhancedHandshake.instance().onEnhanced(this.plugin, this::onEnhanced);
+        super.start();
+        this.hostile.start();
+    }
+
+    private void onEnhanced(Player player) {
+        this.hostile.onEnhanced(player);
+        this.treasure.onEnhanced(player);
+        this.motion.onEnhanced(player);
+    }
+
+    public int effectLevel(LivingEntity entity, String id) {
+        return amplifier(entity, id);
+    }
+
+    public int luckAmplifier(LivingEntity entity) {
+        return amplifier(entity, "kaleidoscope_world_liquor:luck");
+    }
+
+    public static void addTooltipBonuses(String id, int amplifier, List<EffectTooltipText.Bonus> bonuses) {
+        if ("smc:elbow_strike".equals(id)) {
+            bonuses.add(new EffectTooltipText.Bonus("attribute.name.attack_knockback", ELBOW_KNOCKBACK * (amplifier + 1), 0));
+        }
+    }
+
+    @Override
+    protected int effectColor(String id) {
+        return color(id);
+    }
+
+    public static int color(String id) {
+        return switch (id) {
+            case "kaleidoscope_world_liquor:tequila" -> 16766720;
+            case "kaleidoscope_world_liquor:ground_crit" -> 16737095;
+            case "kaleidoscope_world_liquor:treasure_guide" -> 16766720;
+            case "kaleidoscope_world_liquor:luck" -> 3978097;
+            case "kaleidoscope_world_liquor:captain_gift" -> 2003199;
+            case "kaleidoscope_world_liquor:frost_walker" -> 8900331;
+            case "kaleidoscope_world_liquor:multi_jump", "kaleidoscope_world_liquor:boating_master" -> 52945;
+            case "kaleidoscope_world_liquor:reverse_gravity" -> 65535;
+            case "kaleidoscope_world_liquor:beheading" -> 9109504;
+            case "kaleidoscope_world_liquor:treasure_sense" -> 16753920;
+            case "kaleidoscope_world_liquor:hostile_detection" -> 16729344;
+            case WorldLiquorEffects.CONTINUOUS_HEAL -> 16711680;
+            case WorldLiquorEffects.DOUBLE_DAMAGE -> 16729344;
+            case CreativeFlight.EFFECT -> CreativeFlight.COLOR;
+            case "smc:elbow_strike" -> 16762624;
+            case WorldLiquorEffects.OHH_YE_YE -> 0x65534F;
+            default -> 0x385DC6;
+        };
+    }
+
+    @Override
+    protected Set<String> supported() {
+        return IDS;
+    }
+
+    @Override
+    public boolean instant(String id) {
+        return INSTANT_IDS.contains(id);
+    }
+
+    @Override
+    protected void departed(LivingEntity entity) {
+        this.ohhYeYeProjection.departed(entity);
+        this.motion.departed(entity.getUniqueId());
+        this.hostile.departed(entity);
+        this.treasure.clear(entity);
+        this.captain.departed(entity);
+        this.reverse.departed(entity);
+        this.creativeFlight.departed(entity);
+    }
+
+    @Override
+    protected void changed(LivingEntity entity) {
+        this.ohhYeYeProjection.update(entity, has(entity, WorldLiquorEffects.OHH_YE_YE));
+        this.motion.changed(entity);
+        this.hostile.changed(entity);
+        this.treasure.changed(entity);
+        this.captain.changed(entity);
+        this.reverse.changed(entity);
+        this.creativeFlight.changed(entity);
+        attribute(entity, ATTACK_KNOCKBACK, "world_liquor_elbow_strike",
+                ELBOW_KNOCKBACK * (amplifier(entity, "smc:elbow_strike") + 1));
+    }
+
+    @Override
+    protected void tick(LivingEntity entity, int tick) {
+        this.motion.tick(entity);
+        this.creativeFlight.tick(entity);
+        this.hostile.tick(entity);
+        this.treasure.tick(entity, tick);
+        WorldLiquorEffects.continuousHeal(entity, amplifier(entity, WorldLiquorEffects.CONTINUOUS_HEAL));
+    }
+
+    @Override
+    protected void performInstant(LivingEntity entity, String id, int amplifier) {
+        switch (id) {
+            case WorldLiquorEffects.LEVEL_BOOST -> WorldLiquorEffects.levelBoost(entity, amplifier);
+            case WorldLiquorEffects.CRAZY -> WorldLiquorEffects.crazy(entity, amplifier);
+            case WorldLiquorEffects.EXPLODE -> WorldLiquorEffects.explode(entity, amplifier);
+            case WorldLiquorEffects.RESPAWN -> this.cocktailRespawn.apply(entity);
+            default -> throw new IllegalArgumentException("Unknown instant World Liquor effect: " + id);
+        }
+    }
+
+    @Override
+    public void close() {
+        ClientEnhancedHandshake.instance().unregisterCallbacks(this.plugin);
+        try (var flight = this.creativeFlight;
+             var movement = this.motion;
+             var enemies = this.hostile;
+             var containers = this.treasure;
+             var liquor = this.liquorEffects;
+             var water = this.captain;
+             var gravity = this.reverse;
+             var returnHome = this.cocktailRespawn;
+             var ohhYeYe = this.ohhYeYeProjection) {
+            // Preserve shutdown order while attempting every cleanup after any failure.
+        } finally {
+            super.close();
+        }
+    }
+}

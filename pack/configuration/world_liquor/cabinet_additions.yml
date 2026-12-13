@@ -1,0 +1,13 @@
+kaleidoscope_tavern:cabinet_items:
+  kaleidoscope_world_liquor:cellar_cabinet_blocked:
+    extend: kaleidoscope_tavern:cellar_cabinet
+    blocked:
+      - kaleidoscope_world_liquor:bombay_sapphire_gin
+      - kaleidoscope_world_liquor:jack_daniel
+      - kaleidoscope_world_liquor:absolut_vodka
+      - kaleidoscope_world_liquor:maotai
+      - kaleidoscope_world_liquor:bamboo_leaf_green_liquor
+      - kaleidoscope_world_liquor:kwas_chlebowy
+      - kaleidoscope_world_liquor:cool_tea
+      - kaleidoscope_world_liquor:sour_plum
+      - smc:ice_tea

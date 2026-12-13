@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#kaleidoscope_tavern:cocktail_ingredient_brown",
+    "#kaleidoscope_tavern:cocktail_ingredient_orange",
+    "#kaleidoscope_tavern:cocktail_ingredient_light_blue",
+    "#kaleidoscope_tavern:cocktail_ingredient_pink"
+  ]
+}
