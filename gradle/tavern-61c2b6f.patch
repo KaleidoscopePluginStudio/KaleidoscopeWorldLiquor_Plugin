@@ -1,0 +1,904 @@
+--- a/pack/configuration/appliance/board_anchors.yml
++++ b/pack/configuration/appliance/board_anchors.yml
+@@ -38,7 +38,5 @@
+           transparent: true
+         wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+--- a/pack/configuration/appliance/drinks.yml
++++ b/pack/configuration/appliance/drinks.yml
+@@ -23,7 +23,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -59,7 +57,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -100,7 +96,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -136,7 +130,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -177,7 +169,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -218,7 +208,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -254,7 +242,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -291,7 +277,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -327,7 +311,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -363,7 +345,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -399,7 +379,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -440,7 +418,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -476,7 +452,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -512,7 +486,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -549,7 +521,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -590,7 +560,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -631,7 +599,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -672,7 +638,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -713,7 +677,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -754,7 +716,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -790,7 +750,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -827,7 +785,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -868,7 +824,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -904,7 +858,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -940,7 +892,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -981,7 +931,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -1022,7 +970,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -1059,7 +1005,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -1100,7 +1044,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -1141,7 +1083,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -1182,7 +1122,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -1223,7 +1161,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -1264,7 +1200,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -1300,7 +1234,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -1336,7 +1268,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -1377,7 +1307,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -1413,7 +1341,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -1454,7 +1380,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -1495,7 +1419,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -1536,7 +1458,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -1577,7 +1497,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -1614,7 +1532,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -1655,7 +1571,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -1696,7 +1610,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -1732,7 +1644,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -1773,7 +1683,5 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+       variants:
+@@ -1810,15 +1718,13 @@
+           transparent: true
+         'true':
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
+-          transparent: true
+-      variants:
+-        waterlogged=false:
+-          appearance: 'false'
+-        waterlogged=true:
+-          appearance: 'true'
+-          settings:
+-            fluid_state: water
+-    loot:
+-      pools: []
++          state: minecraft:barrier[waterlogged=true]
++          transparent: true
++      variants:
++        waterlogged=false:
++          appearance: 'false'
++        waterlogged=true:
++          appearance: 'true'
++          settings:
++            fluid_state: water
++    loot:
++      pools: []
+--- a/pack/configuration/appliance/workstations.yml
++++ b/pack/configuration/appliance/workstations.yml
+@@ -208,7 +208,5 @@
+             yaw: 0
+         facing=north,tilt=false,waterlogged=true:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -222,7 +220,5 @@
+             yaw: 0
+         facing=north,tilt=true,waterlogged=true:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -236,7 +232,5 @@
+             yaw: 90
+         facing=east,tilt=false,waterlogged=true:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -250,7 +244,5 @@
+             yaw: 90
+         facing=east,tilt=true,waterlogged=true:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -264,7 +256,5 @@
+             yaw: 180
+         facing=south,tilt=false,waterlogged=true:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -278,7 +268,5 @@
+             yaw: 180
+         facing=south,tilt=true,waterlogged=true:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -292,7 +280,5 @@
+             yaw: 270
+         facing=west,tilt=false,waterlogged=true:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -306,7 +292,5 @@
+             yaw: 270
+         facing=west,tilt=true,waterlogged=true:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+--- a/pack/configuration/crop/crops.yml
++++ b/pack/configuration/crop/crops.yml
+@@ -80,7 +80,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/grapevine_trellis/cross_east_west/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -97,7 +95,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/grapevine_trellis/cross_north_south/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -114,7 +110,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/grapevine_trellis/cross_up_down/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -131,7 +125,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/grapevine_trellis/east_west/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -148,7 +140,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/grapevine_trellis/north_south/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -165,7 +155,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/grapevine_trellis/single_stage0/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -182,7 +170,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/grapevine_trellis/six_direction/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -199,7 +185,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/grapevine_trellis/single_stage1/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -216,7 +200,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/grapevine_trellis/single_stage2/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -233,7 +215,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/grapevine_trellis/single_stage3/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -566,7 +546,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/ice_grapevine_trellis/cross_east_west/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -583,7 +561,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/ice_grapevine_trellis/cross_north_south/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -600,7 +576,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/ice_grapevine_trellis/cross_up_down/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -617,7 +591,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/ice_grapevine_trellis/east_west/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -634,7 +606,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/ice_grapevine_trellis/north_south/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -651,7 +621,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/ice_grapevine_trellis/single_stage0/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -668,7 +636,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/ice_grapevine_trellis/six_direction/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -685,7 +651,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/ice_grapevine_trellis/single_stage1/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -702,7 +666,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/ice_grapevine_trellis/single_stage2/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -719,7 +681,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/ice_grapevine_trellis/single_stage3/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -1054,7 +1014,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/gold_grapevine_trellis/cross_east_west/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -1071,7 +1029,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/gold_grapevine_trellis/cross_north_south/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -1088,7 +1044,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/gold_grapevine_trellis/cross_up_down/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -1105,7 +1059,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/gold_grapevine_trellis/east_west/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -1122,7 +1074,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/gold_grapevine_trellis/north_south/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -1139,7 +1089,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/gold_grapevine_trellis/single_stage0/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -1156,7 +1104,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/gold_grapevine_trellis/six_direction/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -1173,7 +1119,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/gold_grapevine_trellis/single_stage1/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -1190,7 +1134,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/gold_grapevine_trellis/single_stage2/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -1207,7 +1149,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/gold_grapevine_trellis/single_stage3/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -1551,7 +1491,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/trellis/cross_east_west/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -1568,7 +1506,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/trellis/cross_north_south/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -1585,7 +1521,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/trellis/cross_up_down/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -1602,7 +1536,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/trellis/east_west/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -1619,7 +1551,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/trellis/north_south/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -1636,7 +1566,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/trellis/single/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+@@ -1653,7 +1581,5 @@
+             yaw: 0
+         kaleidoscope_tavern:block/plant/trellis/six_direction/wet:
+-          state:
+-            $$>=1.21.4: minecraft:pale_oak_slab[type=double,waterlogged=true]
+-            $$<1.21.4: minecraft:bamboo_slab[type=double,waterlogged=true]
++          state: minecraft:barrier[waterlogged=true]
+           transparent: true
+           entity_renderer:
+--- a/src/main/java/ict/minesunshineone/tavern/item/DrinkTooltips.java
++++ b/src/main/java/ict/minesunshineone/tavern/item/DrinkTooltips.java
+@@ -92,4 +92,5 @@
+     }
+     @EventHandler public void reloaded(CraftEngineReloadEvent event) { rebuild(); refresh(plugin); }
++    public void reloadConfig() { rebuild(); refresh(plugin); }
+     private void rebuild() {
+         try { rebuildSnapshot(); } catch (RuntimeException | LinkageError error) { report(error); }
+@@ -177,5 +178,6 @@
+             }
+             var definition = view.definitions.get(id);
+-            boolean sneakPlaceable = item.getBehavior().orElse(null) instanceof DrinkItemBehavior drink && drink.isDrinkable();
++            DrinkItemBehavior drink = item.getBehavior().map(behavior -> behavior.getFirst(DrinkItemBehavior.class)).orElse(null);
++            boolean sneakPlaceable = drink != null && drink.isDrinkable();
+             if (definition == null && !sneakPlaceable) return false;
+             JsonArray current = item.loreJson().orElseGet(JsonArray::new);
+--- a/src/main/java/ict/minesunshineone/tavern/item/DrinkTooltipText.java
++++ b/src/main/java/ict/minesunshineone/tavern/item/DrinkTooltipText.java
+@@ -36,7 +36,8 @@
+ 
+     static Component grade(int quality) {
++        int clamped = Math.max(1, Math.min(6, quality));
+         // Let the existing language pack translate the tier, with readable defaults if it is missing.
+-        var tier = Component.translatable("message.kaleidoscope_tavern.barrel.brew_level." + quality);
+-        Component name = switch (quality) {
++        var tier = Component.translatable("message.kaleidoscope_tavern.barrel.brew_level." + clamped);
++        Component name = switch (clamped) {
+             case 1 -> tier.fallback("难以下咽").color(NamedTextColor.DARK_GRAY);
+             case 2 -> tier.fallback("劣质").color(NamedTextColor.GRAY);
+@@ -45,9 +46,9 @@
+             case 5 -> tier.fallback("精酿").color(NamedTextColor.RED);
+             case 6 -> tier.fallback("典藏").color(NamedTextColor.GOLD).decorate(TextDecoration.BOLD);
+-            default -> throw new IllegalArgumentException("Not a bottle grade: " + quality);
++            default -> throw new IllegalArgumentException("Not a bottle grade: " + clamped);
+         };
+         return plain(Component.translatable("tooltip.kaleidoscope_tavern.bottle_block.brew_level", name)
+                 .fallback("品质：%s").color(NamedTextColor.DARK_GRAY)
+-                .append(Component.text("  " + quality + "/6", NamedTextColor.GRAY)));
++                .append(Component.text("  " + clamped + "/6", NamedTextColor.GRAY)));
+     }
+ 

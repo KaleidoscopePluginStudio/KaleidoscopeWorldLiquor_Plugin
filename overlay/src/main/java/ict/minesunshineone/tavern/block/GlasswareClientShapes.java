@@ -56,7 +56,7 @@ public final class GlasswareClientShapes implements Listener, AutoCloseable {
         int wet = blocks.createVanillaBlockState(WorldLiquorGlassware.carrier(true)).registryId();
         int n = blocks.vanillaBlockStateCount();
         if (dry == wet || Math.min(dry, wet) < 0 || Math.max(dry, wet) >= n) return false;
-        // Check every vanilla input, not just that the two original slab IDs are remapped away.
+        // Check every vanilla input, not just that the two original grate IDs are remapped away.
         for (int i = 0; i < n; i++) {
             int outbound = network.remapBlockState(i, false);
             if (outbound == dry || outbound == wet) return false;
@@ -100,7 +100,8 @@ public final class GlasswareClientShapes implements Listener, AutoCloseable {
     }
 
     private static void send(BukkitServerPlayer user, boolean active) {
-        byte[] bytes = new byte[]{(byte) (active ? 1 : 0)};
+        // 1 was the old double slab. Older companions must not resize an ordinary slab.
+        byte[] bytes = new byte[]{(byte) (active ? 2 : 0)};
         Object data = DiscardedPayloadProxy.PAPER_PATCH ? bytes : Unpooled.wrappedBuffer(bytes);
         Object payload = DiscardedPayloadProxy.CONSTRUCTOR.newInstance(STATUS, data);
         user.sendPacket(ClientboundCustomPayloadPacketProxy.INSTANCE.newInstance(payload), false);

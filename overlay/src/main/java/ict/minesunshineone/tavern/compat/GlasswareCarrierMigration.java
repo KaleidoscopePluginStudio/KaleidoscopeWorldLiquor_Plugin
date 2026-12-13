@@ -1,6 +1,7 @@
 package ict.minesunshineone.tavern.compat;
 
 import ict.minesunshineone.tavern.block.WorldLiquorGlassware;
+import net.kaleidoscope.lib.plugin.ContentInstaller;
 import net.kaleidoscope.lib.util.AtomicFiles;
 import org.yaml.snakeyaml.nodes.MappingNode;
 import org.yaml.snakeyaml.nodes.ScalarNode;
@@ -34,7 +35,8 @@ public final class GlasswareCarrierMigration {
         var target = pack.resolve("configuration/world_liquor/cocktails_121.yml");
         if (!Files.exists(target)) return 0;
         var file = target.toRealPath();
-        if (!file.startsWith(pack.toRealPath())) throw new IOException("Glassware configuration points outside the pack");
+        var packRoot = pack.toRealPath();
+        if (!file.startsWith(packRoot)) throw new IOException("Glassware configuration points outside the pack");
         byte[] before = Files.readAllBytes(file);
         var yaml = yaml();
         var root = load(yaml, new String(before, StandardCharsets.UTF_8));
@@ -57,7 +59,8 @@ public final class GlasswareCarrierMigration {
                         || !(child(options, "transparent") instanceof ScalarNode transparent) || !"true".equals(transparent.getValue())
                         || !(child(options, "state") instanceof ScalarNode state)) return 0;
                 var legacy = wet ? "minecraft:pale_oak_slab[type=double,waterlogged=true]" : "minecraft:barrier";
-                if (state.getValue().equals(legacy)) {
+                String slab = "minecraft:oxidized_cut_copper_slab[type=double,waterlogged=" + wet + "]";
+                if (state.getValue().equals(legacy) || state.getValue().equals(slab)) {
                     var next = copy(options);
                     put(next, "state", load(yaml, WorldLiquorGlassware.carrier(wet)));
                     put(updatedMap, Boolean.toString(wet), next);
@@ -79,13 +82,13 @@ public final class GlasswareCarrierMigration {
         put((MappingNode) root, "blocks", updatedBlocks);
         var output = new StringWriter();
         yaml.serialize(root, output);
-        save(file, before, output.toString());
+        save(packRoot, file, before, output.toString());
         return changes.size();
     }
 
     private record Change(String id, MappingNode block) { }
 
-    private static void save(Path file, byte[] before, String content) throws IOException {
+    private static void save(Path packRoot, Path file, byte[] before, String content) throws IOException {
         String hash;
         try { hash = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(before)).substring(0, 16); }
         catch (NoSuchAlgorithmException impossible) { throw new IllegalStateException(impossible); }
@@ -93,11 +96,13 @@ public final class GlasswareCarrierMigration {
         if (Files.exists(backup)) {
             if (!Arrays.equals(before, Files.readAllBytes(backup))) throw new IOException("Conflicting glassware carrier backup");
         } else Files.write(backup, before, StandardOpenOption.CREATE_NEW);
+        byte[] after = content.getBytes(StandardCharsets.UTF_8);
         var temp = Files.createTempFile(file.getParent(), "glass-carriers-", ".tmp");
         try {
-            Files.writeString(temp, content, StandardCharsets.UTF_8);
+            Files.write(temp, after);
             if (!Arrays.equals(before, Files.readAllBytes(file))) throw new IOException("Glassware configuration changed during migration");
             AtomicFiles.moveReplace(temp, file);
         } finally { Files.deleteIfExists(temp); }
+        ContentInstaller.recordMigration(packRoot, file, before, after);
     }
 }

@@ -157,6 +157,7 @@ public class KaleidoscopeTavernPlugin extends AddonPlugin {
         return sourceDrinkEffects::matches;
     }
     @Override public void onLoad() {
+        checkDuplicatePluginJars();
         super.onLoad();
         try {
             ict.minesunshineone.tavern.compat.FallbackProviders.reconcileParkedAssets(
@@ -261,7 +262,7 @@ public class KaleidoscopeTavernPlugin extends AddonPlugin {
         catch(java.io.IOException error){throw new IllegalStateException("Cannot select World Liquor fallback providers; retained configurations/backups",error);}
         try{int labels=ict.minesunshineone.tavern.compat.ItemLabels.migrate(content,getResource("pack.zip"));if(labels>0)getLogger().info("Filled "+labels+" missing item labels/use components; custom names/configuration backups retained.");}
         catch(java.io.IOException error){getLogger().log(java.util.logging.Level.WARNING,"Cannot migrate item labels; original configuration retained",error);}
-        try{int count=net.kaleidoscope.lib.consumption.ConsumptionGuards.apply(content,java.util.Set.of(namespace(),"kaleidoscope_world_liquor","kaleidoscope_twilight","smc"),namespace());if(count>0)getLogger().info("Protected "+count+" Tavern/World Liquor consumables with CE provider guards; original files backed up.");}
+        try{int count=applyConsumptionGuards(content,java.util.Set.of(namespace(),"kaleidoscope_world_liquor","kaleidoscope_twilight","smc"),namespace());if(count>0)getLogger().info("Protected "+count+" Tavern/World Liquor consumables with CE provider guards; original files backed up.");}
         catch(java.io.IOException error){throw new IllegalStateException("Cannot migrate Tavern consumption guards; original configuration retained",error);}
         super.onEnable();
         getServer().getPluginManager().registerEvents(new ict.minesunshineone.tavern.recipe.TavernRecipeDiscovery(this),this);
@@ -377,6 +378,120 @@ public class KaleidoscopeTavernPlugin extends AddonPlugin {
         molotovs.start();
         getServer().getPluginManager().registerEvents(new MolotovListener(this), this);
         registerTavernRecipeHub();
+    }
+
+    private void checkDuplicatePluginJars() {
+        java.nio.file.Path pluginsDir = getDataFolder().toPath().getParent();
+        if (pluginsDir == null || !java.nio.file.Files.isDirectory(pluginsDir)) {
+            return;
+        }
+        java.util.List<String> tavernJars = new java.util.ArrayList<>();
+        java.util.List<String> worldLiquorJars = new java.util.ArrayList<>();
+        java.util.List<String> sameNameJars = new java.util.ArrayList<>();
+        String selfName = getName();
+        try (java.util.stream.Stream<java.nio.file.Path> entries = java.nio.file.Files.list(pluginsDir)) {
+            for (java.nio.file.Path entry : entries.sorted().toList()) {
+                if (!java.nio.file.Files.isRegularFile(entry)) {
+                    continue;
+                }
+                String fileName = entry.getFileName().toString();
+                String lower = fileName.toLowerCase(java.util.Locale.ROOT);
+                if (!lower.endsWith(".jar")) {
+                    continue;
+                }
+                if (lower.startsWith("kaleidoscopetavernplugin")) {
+                    tavernJars.add(fileName);
+                } else if (lower.startsWith("kaleidoscopeworldliquorplugin")) {
+                    worldLiquorJars.add(fileName);
+                }
+                if (jarDeclaresPluginName(entry, selfName)) {
+                    sameNameJars.add(fileName);
+                }
+            }
+        } catch (java.io.IOException ignored) {
+            return;
+        }
+        if ((!tavernJars.isEmpty() && !worldLiquorJars.isEmpty()) || sameNameJars.size() > 1) {
+            java.util.Set<String> conflictFiles = new java.util.LinkedHashSet<>();
+            conflictFiles.addAll(tavernJars);
+            conflictFiles.addAll(worldLiquorJars);
+            conflictFiles.addAll(sameNameJars);
+            getLogger().severe("================================================================");
+            getLogger().severe("[冲突告警] 检测到 KaleidoscopeTavernPlugin 与 KaleidoscopeWorldLiquorPlugin 同时安装：" + String.join(" / ", conflictFiles));
+            getLogger().severe("世界名酒（KaleidoscopeWorldLiquorPlugin）已完整包含森罗酒馆全部内容，二者严禁共存！");
+            getLogger().severe("同时安装会导致配置互相覆盖、模型错乱、汉化丢失或 CraftEngine 仅显示原版酒馆！");
+            getLogger().severe("请立即删除 plugins/ 中的 KaleidoscopeTavernPlugin*.jar，仅保留单个 KaleidoscopeWorldLiquorPlugin*.jar 后重启服务器。");
+            getLogger().severe("================================================================");
+        }
+    }
+
+    private static boolean jarDeclaresPluginName(java.nio.file.Path jarPath, String expectedName) {
+        try (java.util.zip.ZipFile zip = new java.util.zip.ZipFile(jarPath.toFile())) {
+            java.util.zip.ZipEntry entry = zip.getEntry("paper-plugin.yml");
+            if (entry == null) {
+                entry = zip.getEntry("plugin.yml");
+            }
+            if (entry == null) {
+                return false;
+            }
+            try (java.io.BufferedReader reader = new java.io.BufferedReader(
+                    new java.io.InputStreamReader(zip.getInputStream(entry), java.nio.charset.StandardCharsets.UTF_8))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    String trimmed = line.trim();
+                    if (trimmed.startsWith("name:")) {
+                        String declared = trimmed.substring(5).trim();
+                        if ((declared.startsWith("'") && declared.endsWith("'")) || (declared.startsWith("\"") && declared.endsWith("\""))) {
+                            declared = declared.substring(1, declared.length() - 1);
+                        }
+                        return expectedName.equals(declared);
+                    }
+                }
+            }
+        } catch (java.io.IOException ignored) {
+            return false;
+        }
+        return false;
+    }
+
+    private static int applyConsumptionGuards(java.nio.file.Path content, java.util.Set<String> namespaces, String ownerNamespace) throws java.io.IOException {
+        java.nio.file.Path root = content.toRealPath();
+        java.nio.file.Path configDir = root.resolve("configuration");
+        java.util.Map<java.nio.file.Path, byte[]> beforeByFile = new java.util.LinkedHashMap<>();
+        if (java.nio.file.Files.isDirectory(configDir)) {
+            try (java.util.stream.Stream<java.nio.file.Path> files = java.nio.file.Files.walk(configDir)) {
+                for (java.nio.file.Path file : files.filter(java.nio.file.Files::isRegularFile)
+                        .filter(p -> p.toString().endsWith(".yml") || p.toString().endsWith(".yaml"))
+                        .sorted().toList()) {
+                    java.nio.file.Path real = file.toRealPath();
+                    if (real.startsWith(root)) {
+                        beforeByFile.put(real, java.nio.file.Files.readAllBytes(real));
+                    }
+                }
+            }
+        }
+        int count = net.kaleidoscope.lib.consumption.ConsumptionGuards.apply(content, namespaces, ownerNamespace);
+        if (count > 0) {
+            for (java.util.Map.Entry<java.nio.file.Path, byte[]> entry : beforeByFile.entrySet()) {
+                java.nio.file.Path file = entry.getKey();
+                if (!java.nio.file.Files.isRegularFile(file)) {
+                    continue;
+                }
+                byte[] after = java.nio.file.Files.readAllBytes(file);
+                if (!java.util.Arrays.equals(entry.getValue(), after)) {
+                    net.kaleidoscope.lib.plugin.ContentInstaller.recordMigration(root, file, entry.getValue(), after);
+                }
+            }
+        }
+        return count;
+    }
+
+    @Override
+    public void reloadConfig() {
+        super.reloadConfig();
+        if (drinkTooltips != null) {
+            drinkTooltips.reloadConfig();
+        }
     }
 
     @Override public void onDisable() {

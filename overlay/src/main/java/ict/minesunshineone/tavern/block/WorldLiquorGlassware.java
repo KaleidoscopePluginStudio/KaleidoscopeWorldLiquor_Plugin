@@ -13,7 +13,7 @@ public final class WorldLiquorGlassware {
     public static boolean isFixedSourceGlass(String id) { return ORIGINAL_GLASSES.contains(id); }
 
     public static String carrier(boolean waterlogged) {
-        return "minecraft:oxidized_cut_copper_slab[type=double,waterlogged=" + waterlogged + "]";
+        return "minecraft:oxidized_copper_grate[waterlogged=" + waterlogged + "]";
     }
 
     /** The original empty-hand use sets AIR; breaking and shattering still preserve native fluid. */

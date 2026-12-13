@@ -1,7 +1,7 @@
 plugins { id 'java' }
 
 group = 'ict.minesunshineone'
-version = providers.gradleProperty('version').orElse('26.12.7').get()
+version = providers.gradleProperty('version').orElse('26.12.8').get()
 
 repositories {
     mavenLocal()
@@ -11,7 +11,7 @@ repositories {
 }
 
 def craftEngineVersion = providers.gradleProperty('craftEngineVersion').orElse('26.11').get()
-def kaleidoscopeLibVersion = providers.gradleProperty('kaleidoscopeLibVersion').orElse('26.12.7').get()
+def kaleidoscopeLibVersion = providers.gradleProperty('kaleidoscopeLibVersion').orElse('26.12.8').get()
 def serverDir = providers.gradleProperty('serverDir').orElse(providers.environmentVariable('KALEIDOSCOPE_SERVER_DIR'))
 def serverHome = file(serverDir.orElse('local-server').get())
 def detectServerJar = { File home ->
@@ -52,6 +52,11 @@ def needsBrewUpdate = !baseTavern.file('src/main/java/ict/minesunshineone/tavern
 def baseDeltas = []
 if (legacyBase) baseDeltas.add(layout.projectDirectory.file('gradle/tavern-7f958dc.patch'))
 if (needsBrewUpdate) baseDeltas.add(layout.projectDirectory.file('gradle/tavern-38d713d.patch'))
+// The pinned release predates the wet visual fixes and the overlay's drink reload entry point.
+def drinkProcessor = baseTavern.file('src/main/java/ict/minesunshineone/tavern/item/DrinkTooltips.java').asFile
+if (!drinkProcessor.isFile() || !drinkProcessor.getText('UTF-8').contains('public void reloadConfig()')) {
+    baseDeltas.add(layout.projectDirectory.file('gradle/tavern-61c2b6f.patch'))
+}
 def generateSource = tasks.register('generateWorldLiquorSource', Sync) {
     inputs.files(baseDeltas)
     // The pinned public Tavern submodule supplies shared code; private overrides restore the
@@ -156,10 +161,15 @@ tasks.named('compileCompatJava') {
 }
 
 def includeResourcePack = providers.gradleProperty('includeResourcePack').map { it.toBoolean() }.orElse(true).get()
+def retiredAssets = overlay.file('src/main/resources/retired-assets.list').asFile.readLines('UTF-8')
 def bundleCraftEnginePack = tasks.register('bundleCraftEnginePack', Zip) {
+    inputs.property('retiredAssets', retiredAssets)
     dependsOn generateSource
     inputs.property('includeResourcePack', includeResourcePack)
     from(assembledTree.map { it.dir('pack') }) {
+        // Cabinet support consumes the owning addon's items. These unreferenced copies have
+        // no local item definitions and would otherwise bypass that addon's doll switch.
+        exclude(retiredAssets)
         if (!includeResourcePack) {
             exclude 'resourcepack/**'
         }

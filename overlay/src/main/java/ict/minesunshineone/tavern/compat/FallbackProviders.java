@@ -1,5 +1,6 @@
 package ict.minesunshineone.tavern.compat;
 
+import net.kaleidoscope.lib.plugin.ContentInstaller;
 import net.kaleidoscope.lib.util.AtomicFiles;
 import org.yaml.snakeyaml.DumperOptions;
 import org.yaml.snakeyaml.nodes.*;
@@ -91,7 +92,7 @@ public final class FallbackProviders {
         }
         List<Move> moves=assetMoves(root,assets);
         int changed=0;
-        for(Update update:updates) {save(update);changed+=update.count;}
+        for(Update update:updates) {save(root,update);changed+=update.count;}
         for(Move move:moves) {
             Files.createDirectories(move.to.getParent());inside(root,move.to.getParent());
             Files.move(move.from,move.to);changed++;
@@ -218,18 +219,20 @@ public final class FallbackProviders {
         }else if(node instanceof SequenceNode list)for(Node value:list.getValue())validate(value,visited);
         visited.put(node,false);
     }
-    private static void save(Update update)throws IOException {
+    private static void save(Path root,Update update)throws IOException {
         String hash;
         try{hash=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(update.before)).substring(0,16);}
         catch(NoSuchAlgorithmException error){throw new IllegalStateException(error);}
         Path file=update.file,backup=file.resolveSibling(file.getFileName()+".pre-fallback-provider-"+hash+".bak");
         if(Files.exists(backup)){if(!Arrays.equals(Files.readAllBytes(backup),update.before))throw new IOException("Conflicting fallback-provider backup");}
         else Files.write(backup,update.before,StandardOpenOption.CREATE_NEW);
+        byte[] after=update.after.getBytes(StandardCharsets.UTF_8);
         Path temporary=Files.createTempFile(file.getParent(),"fallback-provider-",".tmp");
         try {
-            Files.writeString(temporary,update.after,StandardCharsets.UTF_8);
+            Files.write(temporary,after);
             if(!Arrays.equals(Files.readAllBytes(file),update.before))throw new IOException("Fallback configuration changed during selection");
             AtomicFiles.moveReplace(temporary,file);
         } finally {Files.deleteIfExists(temporary);}
+        ContentInstaller.recordMigration(root,file,update.before,after);
     }
 }

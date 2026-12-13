@@ -4,6 +4,7 @@ import ict.minesunshineone.tavern.plugin.KaleidoscopeTavernPlugin;
 import ict.minesunshineone.tavern.recipe.StringLightRules;
 import io.papermc.paper.event.player.PlayerInventorySlotChangeEvent;
 import net.kaleidoscope.lib.compat.DataComponentCompat;
+import net.kaleidoscope.lib.plugin.ContentInstaller;
 import net.kaleidoscope.lib.scheduler.SafeScheduler;
 import net.kaleidoscope.lib.util.AtomicFiles;
 import net.kyori.adventure.text.Component;
@@ -169,7 +170,7 @@ public final class ItemLabels implements Listener, AutoCloseable {
                 if(replacement instanceof SequenceNode list&&list.getValue().stream().anyMatch(node->node instanceof ScalarNode value&&(value.getValue().equals("#c:fruits/grapes")||value.getValue().equals("#forge:fruits/grapes")))){
                     byte[] before=Files.readAllBytes(file);Node current=load(yaml,new String(before,StandardCharsets.UTF_8)),recipes=child(current,section),installed=child(recipes,recipe),ingredients=child(installed,"ingredients");
                     if(installed instanceof MappingNode original&&ingredients instanceof SequenceNode old&&old.getValue().size()==1&&old.getValue().getFirst() instanceof ScalarNode id&&(id.getValue().equals("kaleidoscope_tavern:grape")||id.getValue().equals("#forge:fruits/grapes"))){
-                        var next=copy(original);put(next,"ingredients",replacement);put((MappingNode)recipes,recipe,next);var output=new StringWriter();yaml.serialize(current,output);save(file,before,output.toString());count++;
+                        var next=copy(original);put(next,"ingredients",replacement);put((MappingNode)recipes,recipe,next);var output=new StringWriter();yaml.serialize(current,output);save(root,file,before,output.toString());count++;
                     }
                 }
                 continue;
@@ -213,7 +214,7 @@ public final class ItemLabels implements Listener, AutoCloseable {
                 if (componentsChanged && output.equals(render(yaml, defaults))
                         && original.equals(render(yaml, load(yaml, original)))) output = text;
                 if (output.equals(original)) count = previousCount;
-                else save(file, before, output);
+                else save(root, file, before, output);
             }
         }}return count+migrateCocktailTraits(root,cocktailTemplates);
     }
@@ -242,7 +243,7 @@ public final class ItemLabels implements Listener, AutoCloseable {
                 boolean same=true;for(NodeTuple field:known.getValue())if(!(field.getKeyNode() instanceof ScalarNode name)||!(field.getValueNode() instanceof ScalarNode value)||!(child(old,name.getValue()) instanceof ScalarNode actual)||!actual.getValue().equals(value.getValue())){same=false;break;}
                 if(!same)continue;var replacement=copy(original);replacement.getValue().removeIf(field->field.getKeyNode() instanceof ScalarNode name&&name.getValue().equals("color"));put(replacement,"metadata_only",flag);put(current,id,replacement);update=true;changed++;
             }
-            if(update){var output=new StringWriter();yaml.serialize(document,output);save(file,before,output.toString());}
+            if(update){var output=new StringWriter();yaml.serialize(document,output);save(root,file,before,output.toString());}
         }
         return changed;
     }
@@ -406,9 +407,11 @@ public final class ItemLabels implements Listener, AutoCloseable {
     static Node child(Node parent,String name)throws IOException{if(!(parent instanceof MappingNode map))return null;Node found=null;for(NodeTuple pair:map.getValue())if(pair.getKeyNode() instanceof ScalarNode key&&key.getValue().equals(name)){if(found!=null)throw new IOException("Duplicate item configuration key: "+name);found=pair.getValueNode();}return found;}
     static MappingNode copy(MappingNode node){var copy=new MappingNode(node.getTag(),new ArrayList<>(node.getValue()),node.getFlowStyle());copy.setBlockComments(node.getBlockComments());copy.setInLineComments(node.getInLineComments());copy.setEndComments(node.getEndComments());return copy;}
     static void put(MappingNode map,String name,Node value){var entries=map.getValue();for(int i=0;i<entries.size();i++)if(entries.get(i).getKeyNode() instanceof ScalarNode key&&key.getValue().equals(name)){entries.set(i,new NodeTuple(key,value));return;}entries.add(new NodeTuple(new ScalarNode(Tag.STR,name,null,null,DumperOptions.ScalarStyle.PLAIN),value));}
-    private static void save(Path file,byte[] before,String value)throws IOException{
+    private static void save(Path root,Path file,byte[] before,String value)throws IOException{
         String hash;try{hash=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(before)).substring(0,16);}catch(NoSuchAlgorithmException error){throw new IllegalStateException(error);}
         Path backup=file.resolveSibling(file.getFileName()+".pre-item-labels-"+hash+".bak");if(Files.exists(backup)){if(!Arrays.equals(Files.readAllBytes(backup),before))throw new IOException("Conflicting item-label backup");}else Files.write(backup,before,StandardOpenOption.CREATE_NEW);
-        Path temp=Files.createTempFile(file.getParent(),"item-labels-",".tmp");try{Files.writeString(temp,value,StandardCharsets.UTF_8);if(!Arrays.equals(Files.readAllBytes(file),before))throw new IOException("Item configuration changed during migration");AtomicFiles.moveReplace(temp,file);}finally{Files.deleteIfExists(temp);}
+        byte[] after=value.getBytes(StandardCharsets.UTF_8);
+        Path temp=Files.createTempFile(file.getParent(),"item-labels-",".tmp");try{Files.write(temp,after);if(!Arrays.equals(Files.readAllBytes(file),before))throw new IOException("Item configuration changed during migration");AtomicFiles.moveReplace(temp,file);}finally{Files.deleteIfExists(temp);}
+        ContentInstaller.recordMigration(root,file,before,after);
     }
 }
