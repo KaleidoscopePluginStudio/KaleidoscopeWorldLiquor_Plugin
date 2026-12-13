@@ -1,12 +1,11 @@
 package ict.minesunshineone.worldliquor.command;
 
 import ict.minesunshineone.tavern.block.behavior.BarrelBehavior;
-import ict.minesunshineone.tavern.block.entity.BarrelController;
 import ict.minesunshineone.worldliquor.plugin.KaleidoscopeWorldLiquorPlugin;
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import net.kyori.adventure.text.Component;
-import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
+import net.kaleidoscope.lib.block.BlockControllers;
 import net.momirealms.craftengine.bukkit.api.CraftEngineBlocks;
 import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
 import net.momirealms.craftengine.core.plugin.CraftEngine;
@@ -43,17 +42,18 @@ public final class BrewCommand implements BasicCommand {
         var eye=player.getEyeLocation();var direction=eye.getDirection();var end=eye.clone().add(direction.clone().multiply(5));var world=player.getWorld();
         int minX=(int)Math.floor(Math.min(eye.getX(),end.getX())-1)>>4,maxX=(int)Math.floor(Math.max(eye.getX(),end.getX())+1)>>4;
         int minZ=(int)Math.floor(Math.min(eye.getZ(),end.getZ())-1)>>4,maxZ=(int)Math.floor(Math.max(eye.getZ(),end.getZ())+1)>>4;
-        for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++)if(!Bukkit.isOwnedByCurrentRegion(world,x,z)||!world.isChunkLoaded(x,z)){message(player,"command.not_barrel");return;}
+        for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++)if(!BlockControllers.ownedChunk(world,x,z)){message(player,"command.not_barrel");return;}
         var hit=world.rayTraceBlocks(eye,direction,5,FluidCollisionMode.NEVER,false);
         if(hit==null||hit.getHitBlock()==null){message(player,maximum?"command.no_target":"command.not_barrel");return;}
         var block=hit.getHitBlock();var state=CraftEngineBlocks.getCustomBlockState(block);
-        if(state==null||state.behavior().getFirst(BarrelBehavior.class)==null){message(player,"command.not_barrel");return;}
-        var origin=BarrelBehavior.origin(new BlockPos(block.getX(),block.getY(),block.getZ()),state);
+        if(!BarrelBehavior.isBarrel(state)){message(player,"command.not_barrel");return;}
+        var clicked = new BlockPos(block.getX(), block.getY(), block.getZ());
+        var origin = BarrelBehavior.origin(world, clicked, state);
         if(!BarrelBehavior.owned(world,origin)){message(player,"command.barrel_invalid");return;}
         var location=new Location(world,origin.x(),origin.y(),origin.z());
         if(!BukkitCraftEngine.instance().antiGriefProvider().test(player,Flag.INTERACT,location)){message(player,"command.error");return;}
-        var storage=BukkitAdaptor.adapt(world).storageWorld();var entity=storage==null?null:storage.getBlockEntityAtIfLoaded(origin);
-        var controller=entity==null||!entity.isValid()?null:entity.controller.get(BarrelController.class,0);
+        if (!Bukkit.isOwnedByCurrentRegion(player) || player.getWorld() != world) return;
+        var controller = BarrelBehavior.controllerAt(world, clicked, state, origin);
         if(controller==null){message(player,"command.barrel_invalid");return;}
         switch(controller.accelerate(maximum)){
             case NOT_BREWING->message(player,"brew_accelerator.not_brewing");

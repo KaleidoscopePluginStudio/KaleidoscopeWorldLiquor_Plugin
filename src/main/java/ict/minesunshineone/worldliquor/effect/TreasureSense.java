@@ -1,5 +1,6 @@
 package ict.minesunshineone.worldliquor.effect;
 
+import net.kaleidoscope.lib.scheduler.SafeScheduler;
 import net.kaleidoscope.lib.hud.ClientEnhancedHandshake;
 import net.kaleidoscope.lib.plugin.AddonPlugin;
 import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
@@ -166,13 +167,13 @@ final class TreasureSense implements Listener,AutoCloseable {
         AtomicInteger remaining=new AtomicInteger(chunkCount);AtomicBoolean failed=new AtomicBoolean();
         Runnable finish=()->{
             if(remaining.decrementAndGet()!=0) return;
-            try {row.player.getScheduler().run(plugin,task->{
+            if (!SafeScheduler.runEntity(plugin, row.player, () -> {
                 try {
                     if(closed || row.closed || failed.get() || row.version.get()!=version || !effects.has(row.player.getUniqueId(),EFFECT) || row.player.getWorld()!=world) return;
                     BlockPos current=new BlockPos((int)Math.floor(row.player.getX()),(int)Math.floor(row.player.getY()),(int)Math.floor(row.player.getZ()));
                     found.removeIf(block->!TreasureAccess.within(current,block));row.display(found,foundCarts);
                 } finally {row.scanning.set(false);}
-            },()->row.scanning.set(false));}catch(org.bukkit.plugin.IllegalPluginAccessException disabled){row.scanning.set(false);}
+            }, () -> row.scanning.set(false))) row.scanning.set(false);
         };
         for(int i=0;i<chunkCount;i++) {
             int cx=(int)(keys[i]>>32),cz=(int)keys[i];
@@ -181,7 +182,9 @@ final class TreasureSense implements Listener,AutoCloseable {
                     if(!closed && !row.closed && row.version.get()==version && world.isChunkLoaded(cx,cz) && Bukkit.isOwnedByCurrentRegion(world,cx,cz)) {
                         found.addAll(TreasureAccess.scan(world,cx,cz,center));
                         if(enhanced) {
-                            for(Entity entity:world.getChunkAt(cx,cz).getEntities()) {
+                            var chunk = world.getChunkAt(cx, cz, false);
+                            if (!chunk.isEntitiesLoaded()) return;
+                            for(Entity entity:chunk.getEntities()) {
                                 if(Bukkit.isOwnedByCurrentRegion(entity) && entity.isValid() && !entity.isDead()
                                         && TreasureAccess.cart(entity) && TreasureAccess.unopened(entity)) {
                                     BlockPos entityPos=new BlockPos((int)Math.floor(entity.getX()),(int)Math.floor(entity.getY()),(int)Math.floor(entity.getZ()));

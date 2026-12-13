@@ -101,7 +101,7 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
 
     @Override
     protected int requiredLibApiLevel() {
-        return 4;
+        return 5;
     }
 
     @Override

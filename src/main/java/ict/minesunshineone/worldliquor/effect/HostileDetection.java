@@ -1,5 +1,6 @@
 package ict.minesunshineone.worldliquor.effect;
 
+import net.kaleidoscope.lib.scheduler.SafeScheduler;
 import net.kaleidoscope.lib.effect.TrackedLivingEffect;
 import ict.minesunshineone.tavern.effect.GoldTeams;
 import net.kaleidoscope.lib.hud.ClientEnhancedHandshake;
@@ -113,15 +114,16 @@ final class HostileDetection implements Listener,AutoCloseable {
         }
         void kick() {
             if(closed || disposed || !kicking.compareAndSet(false,true)) return;
-            try { entity.getScheduler().run(plugin,run->{
+            if (!SafeScheduler.runEntity(plugin, entity, () -> {
                 kicking.set(false); if(disposed || closed) return;
                 update(this);
                 if(!disposed && active(this) && task==null) {
-                    task=entity.getScheduler().runAtFixedRate(plugin,tick->update(this),()->retire(this),2,2);
-                    if(disposed && task!=null) task.cancel();
+                    ScheduledTask next = SafeScheduler.runEntityAtFixedRate(plugin, entity, tick -> update(this), () -> retire(this), 2, 2);
+                    task = next;
+                    if (next == null) retire(this);
+                    else if (disposed) next.cancel();
                 }
-            },()->retire(this)); }
-            catch(org.bukkit.plugin.IllegalPluginAccessException disabled) { kicking.set(false);retire(this); }
+            }, () -> retire(this))) { kicking.set(false); retire(this); }
         }
     }
     private final class Seen {
@@ -189,8 +191,7 @@ final class HostileDetection implements Listener,AutoCloseable {
     }
     private static boolean eligible(Entity entity) {return entity instanceof Mob && EntityFlagPackets.enemy(entity) || entity instanceof org.bukkit.entity.Minecart && TreasureAccess.cart(entity);}
     private void track(Viewer viewer,Entity entity) {
-        if(closed || viewer.disposed || viewers.get(viewer.id)!=viewer || !eligible(entity)) return;
-        attach(viewer);
+        if(closed || viewer.disposed || viewers.get(viewer.id)!=viewer) return;
         Target target=targets.computeIfAbsent(entity.getUniqueId(),id->new Target(entity));
         if(target.disposed) {
             targets.remove(target.id,target);
@@ -215,7 +216,9 @@ final class HostileDetection implements Listener,AutoCloseable {
                 int x=cx,z=cz;
                 Runnable scan=()->{
                     if(closed || viewer.disposed || viewers.get(viewer.id)!=viewer || !world.isChunkLoaded(x,z)) return;
-                    for(Entity entity:world.getChunkAt(x,z).getEntities()) {
+                    var chunk = world.getChunkAt(x, z, false);
+                    if (!chunk.isEntitiesLoaded()) return;
+                    for(Entity entity:chunk.getEntities()) {
                         if(Bukkit.isOwnedByCurrentRegion(entity) && eligible(entity) && entity.getTrackedBy().contains(viewer.player)) {
                             track(viewer,entity);
                         }
@@ -234,7 +237,15 @@ final class HostileDetection implements Listener,AutoCloseable {
         if(closed || viewers.isEmpty()) return;
         Viewer viewer=viewers.get(event.getPlayer().getUniqueId());
         if(viewer==null || viewer.disposed || viewer.player!=event.getPlayer()) return;
-        Entity mob=event.getEntity();if(!eligible(mob)) return;
+        Entity mob = event.getEntity();
+        if (!Bukkit.isOwnedByCurrentRegion(mob)) {
+            SafeScheduler.runEntity(plugin, mob, () -> {
+                if (!closed && !viewer.disposed && mob.isValid() && eligible(mob)
+                        && mob.getTrackedBy().contains(viewer.player)) track(viewer, mob);
+            });
+            return;
+        }
+        if (!eligible(mob)) return;
         Seen previous=viewer.seen.get(mob.getEntityId());if(previous!=null) untrack(previous);
         track(viewer,mob);
     }
@@ -272,14 +283,16 @@ final class HostileDetection implements Listener,AutoCloseable {
         boolean anyActive=false;
         for(int i=0;i<list.length;i++) {
             Seen seen=list[i];
-            if(seen.viewer.disposed || !seen.viewer.player.isOnline() || (tracked!=null && !tracked.contains(seen.viewer.player))) {untrack(seen);continue;}
+            if(seen.viewer.disposed || (tracked!=null && !tracked.contains(seen.viewer.player))) {untrack(seen);continue;}
             if(seen.viewer.context!=null && (target.enemy && seen.viewer.point!=null || target.cart && seen.viewer.treasure!=null)) anyActive=true;
             boolean wanted=seen.wanted();
             boolean yellow=target.cart && seen.treasure();
             if(wanted!=seen.layer || yellow!=seen.gold) seen.refresh();
         }
         if(!anyActive) {
-            if(target.task!=null) {target.task.cancel();target.task=null;}
+            ScheduledTask previous = target.task;
+            target.task = null;
+            if (previous != null) previous.cancel();
             if(target.viewerSnapshot.length==0) retire(target);
         }
     }
@@ -383,7 +396,10 @@ final class HostileDetection implements Listener,AutoCloseable {
         }
     }
     private void retire(Target target) {
-        target.disposed=true;targets.remove(target.id,target);if(target.task!=null) {target.task.cancel();target.task=null;}
+        target.disposed=true;targets.remove(target.id,target);
+        ScheduledTask previous = target.task;
+        target.task = null;
+        if (previous != null) previous.cancel();
         Seen[] list=target.drainViewers();
         for(int i=0;i<list.length;i++) { Seen seen=list[i]; seen.viewer.seen.remove(target.networkId,seen); }
     }
