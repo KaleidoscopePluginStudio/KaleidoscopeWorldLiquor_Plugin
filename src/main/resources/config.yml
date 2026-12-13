@@ -1,0 +1,6 @@
+# 世界名酒专属配置
+world_liquor:
+  # 是否启用「那个，我也想喝喝看」（kaleidoscope_world_liquor:creative_flight，饮用嗨棒获得 30 秒）的创造模式飞行能力。
+  # 默认关闭（false），以保障生存服平衡与防作弊安全；服主如需开启请手动改为 true 并重载配置或重启服务器。
+  # 关闭时，饮用嗨棒仍会正常生效并显示效果提示，但绝不会授予玩家飞行权限。
+  creative_flight_enabled: false

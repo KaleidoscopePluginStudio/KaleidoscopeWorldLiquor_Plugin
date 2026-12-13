@@ -1,14 +1,18 @@
 # 森罗物语 · 世界名酒（私有）
 
-此仓库存放世界名酒专有源码、资源、附魔和与酒馆共用的覆盖配置；公开的基础酒馆仓库不含这些内容。
+此仓库存放世界名酒独立附属插件（`KaleidoscopeWorldLiquorPlugin`）的专有源码、资源包与数据包内容。
 
-目前的产物是**世界名酒＋基础酒馆的联装版**，不是可与基础酒馆 JAR 同时加载的第二个运行时插件。它使用固定提交的公共酒馆底座，构建时合并私有覆盖层，不改基础酒馆仓库。服务器应在基础版和此联装版之间选择其一。
+该插件为**独立附属插件**，运行时依赖前置插件：
+- `CraftEngine`（26.11）
+- `KaleidoscopeCookeryPlugin`（提供共享库 `kaleidoscope-lib`）
+- `KaleidoscopeTavernPlugin`（提供酒馆基础功能与扩展 API）
+
+无需再与 `KaleidoscopeTavernPlugin` 互斥安装，直接与森罗厨房、森罗酒馆同时部署即可。
 
 ```sh
-git submodule update --init --recursive
 ./gradlew build -PserverDir=/path/to/initialized-server
 ```
 
-Windows 上若提示 "Filename too long"，用 `git -c core.longpaths=true submodule update --init --recursive`，或把仓库放在较短的路径。
+独立仓构建前，请先发布或准备 `net.kaleidoscope:kaleidoscope-lib` 与 `ict.minesunshineone:kaleidoscope-tavern` 至本地 Maven 仓库（或在根组合构建中直接执行 `./gradlew :worldliquor:build -PserverDir=...`）。
 
-使用 Java 25 工具链产出 Java 21（major 65）字节码，面向 MC 1.21.1–26.3 Paper/Folia、CraftEngine 26.11 与前置插件 `KaleidoscopeCookeryPlugin`（提供 `kaleidoscope-lib`），Windows 用 `gradlew.bat`。产物在 `build/libs/`；各上游许可和归属随资源包及 JAR 保留。
+使用 Java 25 工具链产出 Java 21（major 65）字节码，面向 MC 1.21.1–26.3 Paper/Folia 与 CraftEngine 26.11，Windows 用 `gradlew.bat`。产物在 `build/libs/`；各上游许可和归属随资源包及 JAR 保留。

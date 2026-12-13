@@ -1,4 +1,0 @@
-[submodule "base-tavern"]
-	path = base-tavern
-	url = https://github.com/KaleidoscopePluginStudio/KaleidoscopeTavern_Plugin.git
-	branch = main

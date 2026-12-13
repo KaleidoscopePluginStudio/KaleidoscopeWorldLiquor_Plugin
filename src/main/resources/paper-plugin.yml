@@ -1,0 +1,40 @@
+name: KaleidoscopeWorldLiquorPlugin
+version: '${version}'
+main: ict.minesunshineone.worldliquor.plugin.KaleidoscopeWorldLiquorPlugin
+bootstrapper: ict.minesunshineone.worldliquor.plugin.WorldLiquorBootstrap
+api-version: '1.21'
+folia-supported: true
+authors: [MineSunshineOne]
+description: 森罗物语：世界名酒扩展（独立附属插件，依赖 KaleidoscopeCookeryPlugin 与 KaleidoscopeTavernPlugin）
+dependencies:
+  bootstrap:
+    CraftEngine:
+      load: BEFORE
+      required: true
+      join-classpath: false
+    KaleidoscopeCookeryPlugin:
+      load: BEFORE
+      required: true
+      join-classpath: true
+    KaleidoscopeTavernPlugin:
+      load: BEFORE
+      required: true
+      join-classpath: true
+  server:
+    CraftEngine:
+      load: BEFORE
+      required: true
+      join-classpath: true
+    KaleidoscopeCookeryPlugin:
+      load: BEFORE
+      required: true
+      join-classpath: true
+    KaleidoscopeTavernPlugin:
+      load: BEFORE
+      required: true
+      join-classpath: true
+permissions:
+  kaleidoscope_world_liquor.recipe.browse:
+    default: op
+  kaleidoscope_world_liquor.admin:
+    default: op

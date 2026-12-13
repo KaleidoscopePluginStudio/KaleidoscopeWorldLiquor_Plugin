@@ -12,6 +12,7 @@ repositories {
 
 def craftEngineVersion = providers.gradleProperty('craftEngineVersion').orElse('26.11').get()
 def kaleidoscopeLibVersion = providers.gradleProperty('kaleidoscopeLibVersion').orElse('26.12.9').get()
+def kaleidoscopeTavernVersion = providers.gradleProperty('kaleidoscopeTavernVersion').orElse(version.toString()).get()
 def serverDir = providers.gradleProperty('serverDir').orElse(providers.environmentVariable('KALEIDOSCOPE_SERVER_DIR'))
 def serverHome = file(serverDir.orElse('local-server').get())
 def detectServerJar = { File home ->
@@ -30,6 +31,7 @@ def detectServerJar = { File home ->
 }
 def nativeRuntimePath = providers.gradleProperty('nativeServerJar').orElse(detectServerJar(serverHome)).get()
 def nativeRuntimeFile = nativeRuntimePath ? file(nativeRuntimePath) : null
+def hasTavernSubproject = findProject(':tavern') != null
 
 java {
     toolchain { languageVersion = JavaLanguageVersion.of(25) }
@@ -41,84 +43,24 @@ tasks.withType(JavaCompile).configureEach {
     options.release.set(21)
 }
 
-def baseTavernPath = providers.gradleProperty('baseTavernDir').orElse('base-tavern').get()
-def baseTavern = layout.projectDirectory.dir(baseTavernPath ? baseTavernPath : 'base-tavern')
-def overlay = layout.projectDirectory.dir('overlay')
-def assembledTree = layout.buildDirectory.dir('generated/world-liquor-source')
-// Backport only to the pinned trees. Once the gitlink contains the new implementation,
-// use its sources directly. Never apply changes to the submodule checkout itself.
-def legacyBase = !baseTavern.file('src/main/java/ict/minesunshineone/tavern/recipe/TavernRecipeHub.java').asFile.isFile()
-def needsBrewUpdate = !baseTavern.file('src/main/java/ict/minesunshineone/tavern/item/DrinkLore.java').asFile.isFile()
-def baseDeltas = []
-if (legacyBase) baseDeltas.add(layout.projectDirectory.file('gradle/tavern-7f958dc.patch'))
-if (needsBrewUpdate) baseDeltas.add(layout.projectDirectory.file('gradle/tavern-38d713d.patch'))
-// The pinned release predates the wet visual fixes and the overlay's drink reload entry point.
-def drinkProcessor = baseTavern.file('src/main/java/ict/minesunshineone/tavern/item/DrinkTooltips.java').asFile
-if (!drinkProcessor.isFile() || !drinkProcessor.getText('UTF-8').contains('public void reloadConfig()')) {
-    baseDeltas.add(layout.projectDirectory.file('gradle/tavern-61c2b6f.patch'))
-}
-def generateSource = tasks.register('generateWorldLiquorSource', Sync) {
-    inputs.files(baseDeltas)
-    // The pinned public Tavern submodule supplies shared code; private overrides restore the
-    // integrated World Liquor providers and mixed definitions without vendoring base code.
-    doFirst {
-        if (!baseTavern.file('README.md').asFile.isFile()) {
-            throw new GradleException('Run git submodule update --init --recursive inside this repository.')
-        }
-    }
-    for (def subtree : ['src/main/java', 'src/compat/java', 'src/main/resources', 'pack']) {
-        def replacements = overlay.dir(subtree).asFile
-        into(subtree) {
-            if (baseTavern.dir(subtree).asFile.isDirectory()) {
-                from(baseTavern.dir(subtree)) {
-                    exclude { f -> !f.directory && new File(replacements, f.path).isFile() }
-                }
-            }
-            if (replacements.isDirectory()) {
-                from(replacements)
-            }
-        }
-    }
-    into assembledTree
-    if (!baseDeltas.isEmpty()) {
-        doLast {
-            def tree = assembledTree.get().asFile
-            baseDeltas.each { baseDelta ->
-                // Windows checkouts may use CRLF. Normalize only the generated files covered by the delta.
-                baseDelta.asFile.readLines('UTF-8').findAll { it.startsWith('--- a/') }.each { header ->
-                    def target = tree.toPath().resolve(header.substring(6)).normalize()
-                    if (!target.startsWith(tree.toPath())) throw new GradleException('Invalid backport path')
-                    def source = target.toFile().getText('UTF-8')
-                    if (source.contains('\r\n')) target.toFile().setText(source.replace('\r\n', '\n'), 'UTF-8')
-                }
-                providers.exec {
-                    workingDir layout.projectDirectory.asFile
-                    commandLine 'git', 'apply', '--whitespace=nowarn',
-                            '--directory=' + layout.projectDirectory.asFile.toPath().relativize(tree.toPath()).toString().replace('\\','/'),
-                            baseDelta.asFile.absolutePath
-                }.result.get().assertNormalExitValue()
-            }
-        }
-    }
-}
-
 sourceSets {
-    main {
-        java.setSrcDirs([assembledTree.map { it.dir('src/main/java') }])
-        resources.setSrcDirs([assembledTree.map { it.dir('src/main/resources') }])
-    }
     compat {
-        java.setSrcDirs([assembledTree.map { it.dir('src/compat/java') }])
+        java.srcDir('src/compat/java')
     }
 }
 
 dependencies {
-    // Main sourceSet strictly targets Paper 1.21.1 + CraftEngine 26.11 + kaleidoscope-lib (Java 21 bytecode).
+    // Main sourceSet strictly targets Paper 1.21.1 + CraftEngine 26.11 + kaleidoscope-lib + kaleidoscope-tavern.
     compileOnly 'io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT'
     compileOnly "net.momirealms:craft-engine-core:${craftEngineVersion}"
     compileOnly "net.momirealms:craft-engine-bukkit:${craftEngineVersion}"
     compileOnly "net.momirealms:craft-engine-bukkit-proxy:${craftEngineVersion}"
     compileOnly "net.kaleidoscope:kaleidoscope-lib:${kaleidoscopeLibVersion}"
+    if (hasTavernSubproject) {
+        compileOnly project(':tavern')
+    } else {
+        compileOnly "ict.minesunshineone:kaleidoscope-tavern:${kaleidoscopeTavernVersion}"
+    }
     compileOnly fileTree(new File(serverHome, 'plugins/CraftEngine/libs')) {
         include 'net/kyori/**/*-remapped.jar', 'org/snakeyaml/**/*-remapped.jar'
     }
@@ -142,6 +84,23 @@ dependencies {
     }
     compatCompileOnly fileTree(new File(serverHome, 'libraries/com/mojang/datafixerupper')) { include '**/*.jar' }
     compatCompileOnly fileTree(new File(serverHome, 'libraries/it/unimi/dsi/fastutil')) { include '**/*.jar' }
+
+    // Test sourceSet runs pure-JVM unit & contract tests against compiled main + tavern + lib + CE APIs.
+    testImplementation 'io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT'
+    testImplementation "net.momirealms:craft-engine-core:${craftEngineVersion}"
+    testImplementation "net.momirealms:craft-engine-bukkit:${craftEngineVersion}"
+    testImplementation "net.momirealms:craft-engine-bukkit-proxy:${craftEngineVersion}"
+    testImplementation "net.kaleidoscope:kaleidoscope-lib:${kaleidoscopeLibVersion}"
+    if (hasTavernSubproject) {
+        testImplementation project(':tavern')
+    } else {
+        testImplementation "ict.minesunshineone:kaleidoscope-tavern:${kaleidoscopeTavernVersion}"
+    }
+    testImplementation fileTree(new File(serverHome, 'plugins/CraftEngine/libs')) {
+        include 'net/kyori/**/*-remapped.jar', 'org/snakeyaml/**/*-remapped.jar'
+    }
+    testImplementation fileTree(new File(serverHome, 'libraries/com/mojang/datafixerupper')) { include '**/*.jar' }
+    testImplementation fileTree(new File(serverHome, 'libraries/it/unimi/dsi/fastutil')) { include '**/*.jar' }
 }
 
 sourceSets.named('compat') {
@@ -149,9 +108,7 @@ sourceSets.named('compat') {
     runtimeClasspath = output + compileClasspath
 }
 
-tasks.named('compileJava') { dependsOn generateSource }
 tasks.named('compileCompatJava') {
-    dependsOn generateSource
     doFirst {
         if (!serverDir.isPresent() || !new File(serverHome, 'plugins/CraftEngine/libs').isDirectory()
                 || nativeRuntimeFile == null || !nativeRuntimeFile.isFile()) {
@@ -161,15 +118,9 @@ tasks.named('compileCompatJava') {
 }
 
 def includeResourcePack = providers.gradleProperty('includeResourcePack').map { it.toBoolean() }.orElse(true).get()
-def retiredAssets = overlay.file('src/main/resources/retired-assets.list').asFile.readLines('UTF-8')
 def bundleCraftEnginePack = tasks.register('bundleCraftEnginePack', Zip) {
-    inputs.property('retiredAssets', retiredAssets)
-    dependsOn generateSource
     inputs.property('includeResourcePack', includeResourcePack)
-    from(assembledTree.map { it.dir('pack') }) {
-        // Cabinet support consumes the owning addon's items. These unreferenced copies have
-        // no local item definitions and would otherwise bypass that addon's doll switch.
-        exclude(retiredAssets)
+    from(layout.projectDirectory.dir('pack')) {
         if (!includeResourcePack) {
             exclude 'resourcepack/**'
         }
@@ -180,20 +131,44 @@ def bundleCraftEnginePack = tasks.register('bundleCraftEnginePack', Zip) {
     reproducibleFileOrder = true
 }
 def bundleSourceData = tasks.register('bundleSourceData', Zip) {
-    dependsOn generateSource
-    from assembledTree.map { it.dir('src/main/resources/datapack') }
+    from layout.projectDirectory.dir('src/main/resources/datapack')
     destinationDirectory = layout.buildDirectory.dir('generated/datapack')
     archiveFileName = 'source-data.zip'
     preserveFileTimestamps = false
     reproducibleFileOrder = true
 }
 processResources {
-    dependsOn generateSource
     exclude 'datapack/**'
     from(bundleCraftEnginePack.flatMap { it.archiveFile })
     from(bundleSourceData.flatMap { it.archiveFile })
     filesMatching('paper-plugin.yml') { expand(version: project.version) }
 }
+
+def verifyWorldLiquorContracts = tasks.register('verifyWorldLiquorContracts', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'ict.minesunshineone.worldliquor.WorldLiquorContractsTest'
+}
+
+def verifyItemLabelsOverlay = tasks.register('verifyItemLabelsOverlay', JavaExec) {
+    dependsOn tasks.named('testClasses'), bundleCraftEnginePack
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'ict.minesunshineone.worldliquor.ItemLabelsOverlayTest'
+    argumentProviders.add({ [bundleCraftEnginePack.get().archiveFile.get().asFile.absolutePath] } as CommandLineArgumentProvider)
+}
+
+tasks.named('test') {
+    failOnNoDiscoveredTests = false
+}
+
+tasks.named('test') {
+    failOnNoDiscoveredTests = false
+}
+
+tasks.named('check') {
+    dependsOn verifyWorldLiquorContracts, verifyItemLabelsOverlay
+}
+
 jar {
     archiveBaseName = 'KaleidoscopeWorldLiquorPlugin'
     from(sourceSets.compat.output)

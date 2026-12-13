@@ -1,0 +1,285 @@
+items:
+  kaleidoscope_world_liquor:green_pendant_lamp:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.green_pendant_lamp>
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
+    model: kaleidoscope_world_liquor:item/green_pendant_lamp
+    behavior:
+      type: block_item
+      block: kaleidoscope_world_liquor:green_pendant_lamp
+  kaleidoscope_world_liquor:pink_pendant_lamp:
+    material: minecraft:paper
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.pink_pendant_lamp>
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
+    model: kaleidoscope_world_liquor:item/pink_pendant_lamp
+    behavior:
+      type: block_item
+      block: kaleidoscope_world_liquor:pink_pendant_lamp
+blocks:
+  kaleidoscope_world_liquor:green_pendant_lamp:
+    settings:
+      item: kaleidoscope_world_liquor:green_pendant_lamp
+      hardness: 0.8
+      resistance: 0.8
+      map_color: metal
+      instrument: harp
+      burnable: false
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      light_block: 0
+      block_light: 0
+      sounds:
+        place: minecraft:block.chain.place
+        break: minecraft:block.chain.break
+        hit: minecraft:block.chain.hit
+        step: minecraft:block.chain.step
+        fall: minecraft:block.chain.fall
+    behavior:
+      type: kaleidoscope_tavern:pendant_lamp
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        half:
+          type: double_block_half
+          default: lower
+      appearances:
+        facing=east,half=lower:
+          auto_state: higher_tripwire
+          model:
+            path: kaleidoscope_world_liquor:block/deco/green_pendant_lamp/bottom
+            y: 90
+        facing=east,half=upper:
+          auto_state: higher_tripwire
+          model:
+            path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
+            y: 90
+        facing=north,half=lower:
+          auto_state: higher_tripwire
+          model:
+            path: kaleidoscope_world_liquor:block/deco/green_pendant_lamp/bottom
+        facing=north,half=upper:
+          auto_state: higher_tripwire
+          model:
+            path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
+        facing=south,half=lower:
+          auto_state: higher_tripwire
+          model:
+            path: kaleidoscope_world_liquor:block/deco/green_pendant_lamp/bottom
+            y: 180
+        facing=south,half=upper:
+          auto_state: higher_tripwire
+          model:
+            path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
+            y: 180
+        facing=west,half=lower:
+          auto_state: higher_tripwire
+          model:
+            path: kaleidoscope_world_liquor:block/deco/green_pendant_lamp/bottom
+            y: 270
+        facing=west,half=upper:
+          auto_state: higher_tripwire
+          model:
+            path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
+            y: 270
+      variants:
+        facing=east,half=lower:
+          appearance: facing=east,half=lower
+          settings:
+            luminance: 13
+        facing=east,half=upper:
+          appearance: facing=east,half=upper
+          settings:
+            luminance: 0
+        facing=north,half=lower:
+          appearance: facing=north,half=lower
+          settings:
+            luminance: 13
+        facing=north,half=upper:
+          appearance: facing=north,half=upper
+          settings:
+            luminance: 0
+        facing=south,half=lower:
+          appearance: facing=south,half=lower
+          settings:
+            luminance: 13
+        facing=south,half=upper:
+          appearance: facing=south,half=upper
+          settings:
+            luminance: 0
+        facing=west,half=lower:
+          appearance: facing=west,half=lower
+          settings:
+            luminance: 13
+        facing=west,half=upper:
+          appearance: facing=west,half=upper
+          settings:
+            luminance: 0
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+            - type: match_block_property
+              properties:
+                half: lower
+          entries:
+            - type: item
+              item: kaleidoscope_world_liquor:green_pendant_lamp
+  kaleidoscope_world_liquor:pink_pendant_lamp:
+    settings:
+      item: kaleidoscope_world_liquor:pink_pendant_lamp
+      hardness: 0.8
+      resistance: 0.8
+      map_color: metal
+      instrument: harp
+      burnable: false
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      light_block: 0
+      block_light: 0
+      sounds:
+        place: minecraft:block.chain.place
+        break: minecraft:block.chain.break
+        hit: minecraft:block.chain.hit
+        step: minecraft:block.chain.step
+        fall: minecraft:block.chain.fall
+    behavior:
+      type: kaleidoscope_tavern:pendant_lamp
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: north
+        half:
+          type: double_block_half
+          default: lower
+      appearances:
+        facing=east,half=lower:
+          auto_state: higher_tripwire
+          model:
+            path: kaleidoscope_world_liquor:block/deco/pink_pendant_lamp/bottom
+            y: 90
+        facing=east,half=upper:
+          auto_state: higher_tripwire
+          model:
+            path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
+            y: 90
+        facing=north,half=lower:
+          auto_state: higher_tripwire
+          model:
+            path: kaleidoscope_world_liquor:block/deco/pink_pendant_lamp/bottom
+        facing=north,half=upper:
+          auto_state: higher_tripwire
+          model:
+            path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
+        facing=south,half=lower:
+          auto_state: higher_tripwire
+          model:
+            path: kaleidoscope_world_liquor:block/deco/pink_pendant_lamp/bottom
+            y: 180
+        facing=south,half=upper:
+          auto_state: higher_tripwire
+          model:
+            path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
+            y: 180
+        facing=west,half=lower:
+          auto_state: higher_tripwire
+          model:
+            path: kaleidoscope_world_liquor:block/deco/pink_pendant_lamp/bottom
+            y: 270
+        facing=west,half=upper:
+          auto_state: higher_tripwire
+          model:
+            path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
+            y: 270
+      variants:
+        facing=east,half=lower:
+          appearance: facing=east,half=lower
+          settings:
+            luminance: 13
+        facing=east,half=upper:
+          appearance: facing=east,half=upper
+          settings:
+            luminance: 0
+        facing=north,half=lower:
+          appearance: facing=north,half=lower
+          settings:
+            luminance: 13
+        facing=north,half=upper:
+          appearance: facing=north,half=upper
+          settings:
+            luminance: 0
+        facing=south,half=lower:
+          appearance: facing=south,half=lower
+          settings:
+            luminance: 13
+        facing=south,half=upper:
+          appearance: facing=south,half=upper
+          settings:
+            luminance: 0
+        facing=west,half=lower:
+          appearance: facing=west,half=lower
+          settings:
+            luminance: 13
+        facing=west,half=upper:
+          appearance: facing=west,half=upper
+          settings:
+            luminance: 0
+    loot:
+      pools:
+        - rolls: 1
+          conditions:
+            - type: survives_explosion
+            - type: match_block_property
+              properties:
+                half: lower
+          entries:
+            - type: item
+              item: kaleidoscope_world_liquor:pink_pendant_lamp
+recipes:
+  kaleidoscope_world_liquor:green_pendant_lamp:
+    type: shaped
+    pattern:
+      - ' L '
+      - LGL
+      - ' L '
+    ingredients:
+      G: minecraft:lime_dye
+      L: kaleidoscope_tavern:yellow_pendant_lamp
+    result:
+      id: kaleidoscope_world_liquor:green_pendant_lamp
+      count: 4
+  kaleidoscope_world_liquor:pink_pendant_lamp:
+    type: shaped
+    pattern:
+      - ' L '
+      - LGL
+      - ' L '
+    ingredients:
+      G: minecraft:pink_dye
+      L: kaleidoscope_tavern:yellow_pendant_lamp
+    result:
+      id: kaleidoscope_world_liquor:pink_pendant_lamp
+      count: 4
+  kaleidoscope_world_liquor:blue_pendant_lamp:
+    type: shaped
+    pattern:
+      - ' L '
+      - LGL
+      - ' L '
+    ingredients:
+      G: minecraft:blue_dye
+      L: kaleidoscope_tavern:yellow_pendant_lamp
+    result:
+      id: kaleidoscope_tavern:blue_pendant_lamp
+      count: 4
