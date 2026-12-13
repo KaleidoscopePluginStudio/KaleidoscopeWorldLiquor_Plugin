@@ -161,10 +161,6 @@ tasks.named('test') {
     failOnNoDiscoveredTests = false
 }
 
-tasks.named('test') {
-    failOnNoDiscoveredTests = false
-}
-
 tasks.named('check') {
     dependsOn verifyWorldLiquorContracts, verifyItemLabelsOverlay
 }
