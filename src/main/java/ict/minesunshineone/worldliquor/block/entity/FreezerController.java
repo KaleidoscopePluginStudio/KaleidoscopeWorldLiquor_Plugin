@@ -119,7 +119,7 @@ public final class FreezerController extends BlockEntityController {
     public boolean fillTap(String fluid) { if (!acceptsTap(fluid)) return false; state.fill(fluid,1000,false); changed(); return true; }
     public int fill(String fluid,int amount,boolean simulate) {
         if (!owned()) return 0;
-        net.momirealms.craftengine.core.util.Key.of(fluid);
+        java.util.Objects.requireNonNull(fluid, "fluid");
         int filled=state.fill(fluid,amount,simulate); if (!simulate && filled>0) changed(); return filled;
     }
     private void match() {
@@ -163,7 +163,8 @@ public final class FreezerController extends BlockEntityController {
             }
             return true;
         }
-        BarrelFluids.Container filled=plugin.tavern().barrelFluids().filled(Items.id(held));
+        String heldId = Items.id(held);
+        BarrelFluids.Container filled=plugin.tavern().barrelFluids().filled(heldId);
         String fluid=held.getType()==org.bukkit.Material.MILK_BUCKET ? "minecraft:milk" : filled==null ? "" : filled.fluid();
         int amount=held.getType()==org.bukkit.Material.MILK_BUCKET ? 1000 : filled==null ? 0 : filled.amount();
         if (!fluid.isEmpty() && state.fill(fluid,amount,true)==amount) {
@@ -174,7 +175,7 @@ public final class FreezerController extends BlockEntityController {
             if (!delivered) return true;
             sound("minecraft:item.bucket.empty"); return true;
         }
-        var drained=plugin.tavern().barrelFluids().empty(Items.id(held),state.fluid(),state.amount());
+        var drained=plugin.tavern().barrelFluids().empty(heldId,state.fluid(),state.amount());
         if (drained!=null) {
             ItemStack result=Items.create(drained.filled(),1); if (result==null) return false;
             boolean creative=player.getGameMode()==GameMode.CREATIVE;

@@ -1019,6 +1019,7 @@ kaleidoscope_tavern:cabinet_items:
       kaleidoscope_world_liquor:cool_tea: show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/cool_tea/1
       kaleidoscope_world_liquor:dassai: show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/dassai/1
       smc:ice_tea: show:kaleidoscope_tavern/drink/smc/ice_tea/1
+      smc:friends_drink: show:kaleidoscope_tavern/drink/smc/friends_drink/1
       kaleidoscope_world_liquor:jack_daniel: show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/jack_daniel/1
       kaleidoscope_world_liquor:johnnie_walker: show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/johnnie_walker/1
       kaleidoscope_world_liquor:kwas_chlebowy: show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/kwas_chlebowy/1

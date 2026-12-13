@@ -14,7 +14,11 @@ import static ict.minesunshineone.worldliquor.compat.YamlNodes.*;
 /** Mirrors the source mod's startup-only optional-provider selection without deleting operator data. */
 public final class FallbackProviders {
     private static final String PARKED="kaleidoscope_tavern:inactive_fallbacks";
-    static final Set<String> IDS=Set.of("smc:ice_tea","kaleidoscope_twilight:liangshan_ice_cone",
+    // A provider may supply any subset of the bottle, block and count-specific display items.
+    private static final String FRIENDS_DISPLAY = "show:kaleidoscope_tavern/drink/smc/friends_drink/";
+    static final Set<String> IDS=Set.of("smc:ice_tea","smc:friends_drink",
+            FRIENDS_DISPLAY+1, FRIENDS_DISPLAY+2, FRIENDS_DISPLAY+3, FRIENDS_DISPLAY+4,
+            "kaleidoscope_twilight:liangshan_ice_cone",
             "kaleidoscope_twilight:kita_stuffed_crisp","kaleidoscope_twilight:pochi_pudding","kaleidoscope_twilight:magic_crispy_corner");
     private static final List<String> FILES=List.of("configuration/world_liquor/drinks.yml","configuration/world_liquor/freezer.yml");
     private record Definition(String section,String id) { }

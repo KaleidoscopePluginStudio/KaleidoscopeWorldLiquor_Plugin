@@ -101,7 +101,7 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
 
     @Override
     protected int requiredLibApiLevel() {
-        return 3;
+        return 5;
     }
 
     @Override
@@ -189,22 +189,7 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
                     return completeCommand(source.getSender(), args);
                 }
             });
-            event.registrar().register(commandName() + "recipe", "打开世界名酒配方图鉴", List.of(), new BasicCommand() {
-                @Override
-                public void execute(CommandSourceStack source, String[] args) {
-                    openRecipeCommand(source.getSender(), args);
-                }
-
-                @Override
-                public Collection<String> suggest(CommandSourceStack source, String[] args) {
-                    return completeRecipeCommand(source.getSender(), args);
-                }
-
-                @Override
-                public String permission() {
-                    return namespace() + ".recipe.browse";
-                }
-            });
+            event.registrar().register(commandName() + "recipe", "打开世界名酒配方图鉴", List.of(), recipeBrowserCommand());
         });
     }
 
@@ -233,45 +218,6 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
             return List.copyOf(this.brewCommand.suggestions(sender, Arrays.copyOfRange(args, 1, args.length)));
         }
         return super.completeCommand(sender, args);
-    }
-
-    private void openRecipeCommand(CommandSender sender, String[] args) {
-        if (!sender.hasPermission(namespace() + ".recipe.browse")) {
-            sender.sendMessage("没有配方浏览权限");
-            return;
-        }
-        if (!(sender instanceof org.bukkit.entity.Player player)) {
-            sender.sendMessage("该命令仅限玩家使用");
-            return;
-        }
-        String station = args.length > 0 ? args[0].toLowerCase(java.util.Locale.ROOT) : "";
-        Runnable open = () -> {
-            if (!isEnabled()) {
-                return;
-            }
-            if (!station.isEmpty() && RecipeHub.hasStation(namespace(), station)) {
-                RecipeHub.openStation(player, namespace(), station);
-            } else {
-                RecipeHub.openAddon(player, namespace());
-            }
-        };
-        if (Bukkit.isOwnedByCurrentRegion(player)) {
-            open.run();
-        } else {
-            net.kaleidoscope.lib.scheduler.SafeScheduler.runEntity(this, player, open);
-        }
-    }
-
-    private List<String> completeRecipeCommand(CommandSender sender, String[] args) {
-        if (!sender.hasPermission(namespace() + ".recipe.browse") || args.length != 1) {
-            return List.of();
-        }
-        String prefix = args[0].toLowerCase(java.util.Locale.ROOT);
-        List<String> stations = new ArrayList<>(additionalStations());
-        if (recipes() != null) {
-            recipes().all().forEach(recipe -> stations.add(recipe.station()));
-        }
-        return stations.stream().distinct().sorted().filter(id -> id.startsWith(prefix)).toList();
     }
 
     @Override

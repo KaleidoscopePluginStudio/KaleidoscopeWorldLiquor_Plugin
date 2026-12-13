@@ -94,7 +94,7 @@ kaleidoscope_world_liquor/
 │       ├── freezer.yml                       冰柜方块/配方 + 液面展示模型 + 5 条冰柜配方 + 4 款联动冰品
 │       ├── stools.yml                        16 色世界名酒高脚方凳（legacy_chair_water 属性）与合成配方
 │       ├── pendant_lamps.yml                 绿/粉 2 款垂灯（共享 tavern 顶槽）与染色合成配方
-│       ├── drinks.yml                        18 种瓶装世界名酒 + 可乐/汤力水 + 18 条酒桶配方 + 品质效果表
+│       ├── drinks.yml                        19 种瓶装世界名酒 + 可乐/汤力水 + 19 条酒桶配方 + 品质效果表
 │       ├── cocktails_121.yml                 7 款玻璃杯特调鸡尾酒（含嗨棒）方块、独占载体与效果表
 │       ├── cocktail_ingredients.yml          4 新色系调酒标签注册 + 名酒容器/最低品质元数据 + 3 款基酒色系覆写
 │       ├── shaker_recipes.yml                18 条摇酒器特调与交替配方（支持 #tag|item 备选语法）
@@ -189,10 +189,14 @@ kaleidoscope_tavern:cabinet_items:
 
 ### 🔄 可选外部提供者自动回退（`FallbackProviders`）
 
-世界名酒内置了 5 个上游联动回退物品：`smc:ice_tea`（冰红茶）、`kaleidoscope_twilight:liangshan_ice_cone`（凉山田筒）、`kita_stuffed_crisp`（喜多夹心脆）、`pochi_pudding`（波奇布丁）、`magic_crispy_corner`（妙脆角）。
+世界名酒内置了 6 个上游联动回退物品：`smc:ice_tea`（冰红茶）、`smc:friends_drink`（朋友的酒）、`kaleidoscope_twilight:liangshan_ice_cone`（凉山田筒）、`kita_stuffed_crisp`（喜多夹心脆）、`pochi_pudding`（波奇布丁）、`magic_crispy_corner`（妙脆角）。
 - 启动时 `FallbackProviders` 会自动扫描 `plugins/CraftEngine/resources/` 下的其他已启用内容包；
 - 若检测到外部内容包已定义同名物品/资源，插件会自动将内置回退条目迁移至 `kaleidoscope_tavern:inactive_fallbacks` 并将冲突贴图/模型停放至 `inactive-fallback-assets/`，避免重复注册；
 - 当外部内容包被移除后，下一次启动会自动从停放区无损恢复，不丢失服主自定义数据。
+
+**朋友的酒**：酒桶用水、小麦、甘蔗酿造，`unit_time: 2400`，用酒馆空瓶取出。潜行放置可同格堆叠 1～4 瓶，吧台酒柜、玻璃酒柜和地窖柜均可收纳（不同于冰红茶，不在地窖黑名单）。饮用返还空瓶；品质 1 为饥饿 30 秒，2～6 为微醺 45/30/30/20/10 秒，3～6 另有 `smc:ohh_ye_ye` 187/374/561/748 秒。三份品质至少为 4 的朋友的酒可按原深绿色标签配方调制 `jerk`。回退外观沿用包内 `lafite_1982` 瓶型，使用独立绘制的绿色瓶贴和物品图标，不附带音乐。
+
+外部包可分别提供 `smc:friends_drink` 物品、同名方块或 `show:kaleidoscope_tavern/drink/smc/friends_drink/1`～`4` 展示条目。静态定义按项停放，CE 工厂生成的定义在解析阶段避让。外部物品须保留 `kaleidoscope_tavern:cocktail_ingredient_dark_green` 标签和饮用、放置行为；同名方块须使用 `kaleidoscope_tavern:drink` 且 `bottled: true`，才能保留品质与酒柜逻辑。插件不会改写外部定义。切换提供方后重启；若服主自定义过旧版配置，请合并新增条目并更新资源包。
 
 ---
 
@@ -290,7 +294,7 @@ states:
 
 | 分类 | 配置文件 | 数量与说明 |
 | --- | --- | --- |
-| **瓶装世界名酒方块** | `drinks.yml` | **18 种**可潜行放置方块（`absolut_vodka`、`bacardi_carta_blanca`、`bamboo_leaf_green_liquor`、`bombay_sapphire_gin`、`cool_tea`、`dassai`、`smc:ice_tea`、`jack_daniel`、`johnnie_walker`、`kwas_chlebowy`、`lafite_1982`、`maotai`、`pina_colada`、`skyy_vodka`、`smirnoff_red_vodka`、`sour_plum`、`spiryt_vodka`、`strongbow`），采用 `kaleidoscope_tavern:drink`，支持 1~4 瓶同格堆叠展示；另含 `cola`、`tonic_water` 2 款调酒基液物品。 |
+| **瓶装世界名酒方块** | `drinks.yml` | **19 种**可潜行放置方块（`absolut_vodka`、`bacardi_carta_blanca`、`bamboo_leaf_green_liquor`、`bombay_sapphire_gin`、`cool_tea`、`dassai`、`smc:ice_tea`、`smc:friends_drink`、`jack_daniel`、`johnnie_walker`、`kwas_chlebowy`、`lafite_1982`、`maotai`、`pina_colada`、`skyy_vodka`、`smirnoff_red_vodka`、`sour_plum`、`spiryt_vodka`、`strongbow`），采用 `kaleidoscope_tavern:drink`，支持 1~4 瓶同格堆叠展示；另含 `cola`、`tonic_water` 2 款调酒基液物品。 |
 | **固定玻璃杯特调方块** | `cocktails_121.yml` | **7 种**（`around_the_world`、`gin_tonic`、`highball`、`jerk`、`long_island_iced_tea`、`pine_colada`、`shrimp_cocktail`），全部绑定独占原版载体 `minecraft:oxidized_copper_grate[waterlogged=false/true]`；当 `GlasswareClientShapes` 验证该干/湿载体被严格独占时，会向装有客户端增强模组的玩家推送 `ict_kaleidoscope:glassware_shape/v1` 以渲染精确酒杯轮廓碰撞箱。 |
 
 > 所有可饮用物品均通过 `events` 挂载 `conditions: ['!kaleidoscope_world_liquor:enabled']` 的消费守卫（`ConsumptionGuards`），避免插件未启用时误食造成无效果消耗。
@@ -307,7 +311,7 @@ states:
 
 ### 1. 酒桶酿造配方 `kaleidoscope_tavern:barrel_recipes`（`drinks.yml`）
 
-共 18 条，配置格式与基础酒馆一致：
+共 19 条，配置格式与基础酒馆一致：
 
 ```yaml
 kaleidoscope_tavern:barrel_recipes:
@@ -324,7 +328,7 @@ kaleidoscope_tavern:barrel_recipes:
 
 ### 2. 调酒基液与 4 种新色系 `kaleidoscope_tavern:cocktail_ingredients`（`cocktail_ingredients.yml`）
 
-世界名酒向基础酒馆调酒体系新增 4 个颜色分组（同时覆写基础酒馆的 `mother_snow`、`sakura_wine`、`sunset_glow` 归入对应新色系），并为 18 款世界名酒声明 `minimum_quality: 4`（仅 4~5 星成品可入摇酒器）与退还容器：
+世界名酒向基础酒馆调酒体系新增 4 个颜色分组（同时覆写基础酒馆的 `mother_snow`、`sakura_wine`、`sunset_glow` 归入对应新色系），并为 19 款瓶装饮品声明 `minimum_quality: 4`（品质等级 4～6 可入摇酒器）与退还容器：
 
 | 色系标签 | RGB（十进制 / Hex） | 默认中文名 |
 | --- | --- | --- |
@@ -367,7 +371,7 @@ kaleidoscope_tavern:recipes:
 
 ### 5. 饮品品质效果配置与 21 种专属状态效果
 
-饮品按品质星级（`'1'`~`'5'`）配置在 `kaleidoscope_tavern:effects:` 段中，`duration-unit: seconds`（与上游对齐，单位为秒）。全部 21 种世界名酒自定义状态效果由 `WorldLiquorEffectManager` 统一托管并自动注册进共享核心库 `EffectService`，支持与厨房/基础酒馆的喝牛奶清除、跨插件效果查询与统一 HUD 显示：
+瓶装饮品按品质等级（`'1'`~`'6'`）配置在 `kaleidoscope_tavern:effects:` 段中，`duration-unit: seconds`（与上游对齐，单位为秒）。全部 21 种世界名酒自定义状态效果由 `WorldLiquorEffectManager` 统一托管并自动注册进共享核心库 `EffectService`，支持与厨房/基础酒馆的喝牛奶清除、跨插件效果查询与统一 HUD 显示：
 
 | 效果 ID | 类别 / 触发 | 对应酒品（示例） | 核心机制与客户端增强联动 |
 | --- | --- | --- | --- |
@@ -391,7 +395,7 @@ kaleidoscope_tavern:recipes:
 | `kaleidoscope_world_liquor:level_boost` | 有益 / 即时 | 鲜虾鸡尾酒 | 立即增加 `3 + 3 × amplifier` 级经验等级 |
 | `kaleidoscope_world_liquor:respawn` | 有益 / 即时 | 长岛冰茶 | 跨维度异步安全搜点并传送回玩家重生点，传送后附加 15 秒饥饿 |
 | `smc:elbow_strike` | 有益 / 持续 | 冰红茶 | 提供 `+(amplifier + 1)` 攻击击退属性与击打音效 |
-| `smc:ohh_ye_ye` | 有益 / 持续 | 联动扩展 | 同步 `ohh_ye_ye/tracked_v1` 供客户端增强模组触发专属动作表现 |
+| `smc:ohh_ye_ye` | 有益 / 持续 | 朋友的酒 | 同步 `ohh_ye_ye/tracked_v1` 供客户端增强模组触发专属动作表现 |
 
 > 客户端增强协议清单声明于 `META-INF/kaleidoscope/KaleidoscopeWorldLiquorPlugin.channels`（共 10 条频道），与公开模组 [**KaleidoscopeClientEnhanced_Mod**](https://github.com/KaleidoscopePluginStudio/KaleidoscopeClientEnhanced_Mod)（支持 MC `1.21–26.3`）开箱即用。
 
@@ -439,7 +443,7 @@ kaleidoscope_tavern:freezer_recipes:
 
 ### 3. 调整饮酒效果时长或新增名酒配方
 
-- **调整效果**：编辑 `world_liquor/drinks.yml` 或 `cocktails_121.yml` 中 `kaleidoscope_tavern:effects:` 对应酒品 ID 下的 `levels: '1'..'5'`，注意 `duration-unit: seconds` 下 `duration` 单位为**秒**。
+- **调整效果**：编辑 `world_liquor/drinks.yml` 或 `cocktails_121.yml` 中 `kaleidoscope_tavern:effects:` 对应酒品 ID 下的 `levels`（瓶装饮品为 `'1'..'6'`），注意 `duration-unit: seconds` 下 `duration` 单位为**秒**。
 - **新增名酒**：参考 `drinks.yml` 补齐 4 个部分——① `items:` 物品与 `1..4` 展示模型（含 `kaleidoscope_tavern:drink` 行为和标签）、② `blocks:` 4 态方块、③ `kaleidoscope_tavern:barrel_recipes:` 酿造配方、④ `kaleidoscope_tavern:effects:` 品质效果；若同时作为调酒基液，再于 `cocktail_ingredients.yml` 补充容器与 `minimum_quality`。
 
 ### 4. 调整斩首 Boss 排除列表与幸运重抽概率
