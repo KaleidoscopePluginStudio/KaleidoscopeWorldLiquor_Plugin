@@ -128,267 +128,120 @@ blocks:
             - middle
             - right
           default: single
-        powered:
-          type: boolean
-          default: false
       appearances:
-        facing=east,position=left,powered=false:
+        facing=east,position=left:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/left
             yaw: 270
-        facing=east,position=left,powered=true:
+        facing=east,position=middle:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/left
-            yaw: 270
-        facing=east,position=middle,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/middle
             yaw: 270
-        facing=east,position=middle,powered=true:
+        facing=east,position=right:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/middle
-            yaw: 270
-        facing=east,position=right,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/right
             yaw: 270
-        facing=east,position=right,powered=true:
+        facing=east,position=single:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/right
-            yaw: 270
-        facing=east,position=single,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/single
             yaw: 270
-        facing=east,position=single,powered=true:
+        facing=north,position=left:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/single
-            yaw: 270
-        facing=north,position=left,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/left
             yaw: 180
-        facing=north,position=left,powered=true:
+        facing=north,position=middle:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/left
-            yaw: 180
-        facing=north,position=middle,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/middle
             yaw: 180
-        facing=north,position=middle,powered=true:
+        facing=north,position=right:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/middle
-            yaw: 180
-        facing=north,position=right,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/right
             yaw: 180
-        facing=north,position=right,powered=true:
+        facing=north,position=single:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/right
-            yaw: 180
-        facing=north,position=single,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/single
             yaw: 180
-        facing=north,position=single,powered=true:
+        facing=south,position=left:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/single
-            yaw: 180
-        facing=south,position=left,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/left
             yaw: 0
-        facing=south,position=left,powered=true:
+        facing=south,position=middle:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/left
-            yaw: 0
-        facing=south,position=middle,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/middle
             yaw: 0
-        facing=south,position=middle,powered=true:
+        facing=south,position=right:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/middle
-            yaw: 0
-        facing=south,position=right,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/right
             yaw: 0
-        facing=south,position=right,powered=true:
+        facing=south,position=single:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/right
-            yaw: 0
-        facing=south,position=single,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/single
             yaw: 0
-        facing=south,position=single,powered=true:
+        facing=west,position=left:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/single
-            yaw: 0
-        facing=west,position=left,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/left
             yaw: 90
-        facing=west,position=left,powered=true:
+        facing=west,position=middle:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/left
-            yaw: 90
-        facing=west,position=middle,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/middle
             yaw: 90
-        facing=west,position=middle,powered=true:
+        facing=west,position=right:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/middle
-            yaw: 90
-        facing=west,position=right,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/right
             yaw: 90
-        facing=west,position=right,powered=true:
+        facing=west,position=single:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/right
-            yaw: 90
-        facing=west,position=single,powered=false:
-          state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/single
-            yaw: 90
-        facing=west,position=single,powered=true:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/oak_cellar_cabinet/single
             yaw: 90
       variants:
-        facing=east,position=left,powered=false:
-          appearance: facing=east,position=left,powered=false
-        facing=east,position=left,powered=true:
-          appearance: facing=east,position=left,powered=true
-        facing=east,position=middle,powered=false:
-          appearance: facing=east,position=middle,powered=false
-        facing=east,position=middle,powered=true:
-          appearance: facing=east,position=middle,powered=true
-        facing=east,position=right,powered=false:
-          appearance: facing=east,position=right,powered=false
-        facing=east,position=right,powered=true:
-          appearance: facing=east,position=right,powered=true
-        facing=east,position=single,powered=false:
-          appearance: facing=east,position=single,powered=false
-        facing=east,position=single,powered=true:
-          appearance: facing=east,position=single,powered=true
-        facing=north,position=left,powered=false:
-          appearance: facing=north,position=left,powered=false
-        facing=north,position=left,powered=true:
-          appearance: facing=north,position=left,powered=true
-        facing=north,position=middle,powered=false:
-          appearance: facing=north,position=middle,powered=false
-        facing=north,position=middle,powered=true:
-          appearance: facing=north,position=middle,powered=true
-        facing=north,position=right,powered=false:
-          appearance: facing=north,position=right,powered=false
-        facing=north,position=right,powered=true:
-          appearance: facing=north,position=right,powered=true
-        facing=north,position=single,powered=false:
-          appearance: facing=north,position=single,powered=false
-        facing=north,position=single,powered=true:
-          appearance: facing=north,position=single,powered=true
-        facing=south,position=left,powered=false:
-          appearance: facing=south,position=left,powered=false
-        facing=south,position=left,powered=true:
-          appearance: facing=south,position=left,powered=true
-        facing=south,position=middle,powered=false:
-          appearance: facing=south,position=middle,powered=false
-        facing=south,position=middle,powered=true:
-          appearance: facing=south,position=middle,powered=true
-        facing=south,position=right,powered=false:
-          appearance: facing=south,position=right,powered=false
-        facing=south,position=right,powered=true:
-          appearance: facing=south,position=right,powered=true
-        facing=south,position=single,powered=false:
-          appearance: facing=south,position=single,powered=false
-        facing=south,position=single,powered=true:
-          appearance: facing=south,position=single,powered=true
-        facing=west,position=left,powered=false:
-          appearance: facing=west,position=left,powered=false
-        facing=west,position=left,powered=true:
-          appearance: facing=west,position=left,powered=true
-        facing=west,position=middle,powered=false:
-          appearance: facing=west,position=middle,powered=false
-        facing=west,position=middle,powered=true:
-          appearance: facing=west,position=middle,powered=true
-        facing=west,position=right,powered=false:
-          appearance: facing=west,position=right,powered=false
-        facing=west,position=right,powered=true:
-          appearance: facing=west,position=right,powered=true
-        facing=west,position=single,powered=false:
-          appearance: facing=west,position=single,powered=false
-        facing=west,position=single,powered=true:
-          appearance: facing=west,position=single,powered=true
+        facing=east,position=left:
+          appearance: facing=east,position=left
+        facing=east,position=middle:
+          appearance: facing=east,position=middle
+        facing=east,position=right:
+          appearance: facing=east,position=right
+        facing=east,position=single:
+          appearance: facing=east,position=single
+        facing=north,position=left:
+          appearance: facing=north,position=left
+        facing=north,position=middle:
+          appearance: facing=north,position=middle
+        facing=north,position=right:
+          appearance: facing=north,position=right
+        facing=north,position=single:
+          appearance: facing=north,position=single
+        facing=south,position=left:
+          appearance: facing=south,position=left
+        facing=south,position=middle:
+          appearance: facing=south,position=middle
+        facing=south,position=right:
+          appearance: facing=south,position=right
+        facing=south,position=single:
+          appearance: facing=south,position=single
+        facing=west,position=left:
+          appearance: facing=west,position=left
+        facing=west,position=middle:
+          appearance: facing=west,position=middle
+        facing=west,position=right:
+          appearance: facing=west,position=right
+        facing=west,position=single:
+          appearance: facing=west,position=single
     loot:
       pools:
         - rolls: 1
@@ -433,267 +286,120 @@ blocks:
             - middle
             - right
           default: single
-        powered:
-          type: boolean
-          default: false
       appearances:
-        facing=east,position=left,powered=false:
+        facing=east,position=left:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/left
             yaw: 270
-        facing=east,position=left,powered=true:
+        facing=east,position=middle:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/left
-            yaw: 270
-        facing=east,position=middle,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/middle
             yaw: 270
-        facing=east,position=middle,powered=true:
+        facing=east,position=right:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/middle
-            yaw: 270
-        facing=east,position=right,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/right
             yaw: 270
-        facing=east,position=right,powered=true:
+        facing=east,position=single:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/right
-            yaw: 270
-        facing=east,position=single,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/single
             yaw: 270
-        facing=east,position=single,powered=true:
+        facing=north,position=left:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/single
-            yaw: 270
-        facing=north,position=left,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/left
             yaw: 180
-        facing=north,position=left,powered=true:
+        facing=north,position=middle:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/left
-            yaw: 180
-        facing=north,position=middle,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/middle
             yaw: 180
-        facing=north,position=middle,powered=true:
+        facing=north,position=right:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/middle
-            yaw: 180
-        facing=north,position=right,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/right
             yaw: 180
-        facing=north,position=right,powered=true:
+        facing=north,position=single:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/right
-            yaw: 180
-        facing=north,position=single,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/single
             yaw: 180
-        facing=north,position=single,powered=true:
+        facing=south,position=left:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/single
-            yaw: 180
-        facing=south,position=left,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/left
             yaw: 0
-        facing=south,position=left,powered=true:
+        facing=south,position=middle:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/left
-            yaw: 0
-        facing=south,position=middle,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/middle
             yaw: 0
-        facing=south,position=middle,powered=true:
+        facing=south,position=right:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/middle
-            yaw: 0
-        facing=south,position=right,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/right
             yaw: 0
-        facing=south,position=right,powered=true:
+        facing=south,position=single:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/right
-            yaw: 0
-        facing=south,position=single,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/single
             yaw: 0
-        facing=south,position=single,powered=true:
+        facing=west,position=left:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/single
-            yaw: 0
-        facing=west,position=left,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/left
             yaw: 90
-        facing=west,position=left,powered=true:
+        facing=west,position=middle:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/left
-            yaw: 90
-        facing=west,position=middle,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/middle
             yaw: 90
-        facing=west,position=middle,powered=true:
+        facing=west,position=right:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/middle
-            yaw: 90
-        facing=west,position=right,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/right
             yaw: 90
-        facing=west,position=right,powered=true:
+        facing=west,position=single:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/right
-            yaw: 90
-        facing=west,position=single,powered=false:
-          state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/single
-            yaw: 90
-        facing=west,position=single,powered=true:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/birch_cellar_cabinet/single
             yaw: 90
       variants:
-        facing=east,position=left,powered=false:
-          appearance: facing=east,position=left,powered=false
-        facing=east,position=left,powered=true:
-          appearance: facing=east,position=left,powered=true
-        facing=east,position=middle,powered=false:
-          appearance: facing=east,position=middle,powered=false
-        facing=east,position=middle,powered=true:
-          appearance: facing=east,position=middle,powered=true
-        facing=east,position=right,powered=false:
-          appearance: facing=east,position=right,powered=false
-        facing=east,position=right,powered=true:
-          appearance: facing=east,position=right,powered=true
-        facing=east,position=single,powered=false:
-          appearance: facing=east,position=single,powered=false
-        facing=east,position=single,powered=true:
-          appearance: facing=east,position=single,powered=true
-        facing=north,position=left,powered=false:
-          appearance: facing=north,position=left,powered=false
-        facing=north,position=left,powered=true:
-          appearance: facing=north,position=left,powered=true
-        facing=north,position=middle,powered=false:
-          appearance: facing=north,position=middle,powered=false
-        facing=north,position=middle,powered=true:
-          appearance: facing=north,position=middle,powered=true
-        facing=north,position=right,powered=false:
-          appearance: facing=north,position=right,powered=false
-        facing=north,position=right,powered=true:
-          appearance: facing=north,position=right,powered=true
-        facing=north,position=single,powered=false:
-          appearance: facing=north,position=single,powered=false
-        facing=north,position=single,powered=true:
-          appearance: facing=north,position=single,powered=true
-        facing=south,position=left,powered=false:
-          appearance: facing=south,position=left,powered=false
-        facing=south,position=left,powered=true:
-          appearance: facing=south,position=left,powered=true
-        facing=south,position=middle,powered=false:
-          appearance: facing=south,position=middle,powered=false
-        facing=south,position=middle,powered=true:
-          appearance: facing=south,position=middle,powered=true
-        facing=south,position=right,powered=false:
-          appearance: facing=south,position=right,powered=false
-        facing=south,position=right,powered=true:
-          appearance: facing=south,position=right,powered=true
-        facing=south,position=single,powered=false:
-          appearance: facing=south,position=single,powered=false
-        facing=south,position=single,powered=true:
-          appearance: facing=south,position=single,powered=true
-        facing=west,position=left,powered=false:
-          appearance: facing=west,position=left,powered=false
-        facing=west,position=left,powered=true:
-          appearance: facing=west,position=left,powered=true
-        facing=west,position=middle,powered=false:
-          appearance: facing=west,position=middle,powered=false
-        facing=west,position=middle,powered=true:
-          appearance: facing=west,position=middle,powered=true
-        facing=west,position=right,powered=false:
-          appearance: facing=west,position=right,powered=false
-        facing=west,position=right,powered=true:
-          appearance: facing=west,position=right,powered=true
-        facing=west,position=single,powered=false:
-          appearance: facing=west,position=single,powered=false
-        facing=west,position=single,powered=true:
-          appearance: facing=west,position=single,powered=true
+        facing=east,position=left:
+          appearance: facing=east,position=left
+        facing=east,position=middle:
+          appearance: facing=east,position=middle
+        facing=east,position=right:
+          appearance: facing=east,position=right
+        facing=east,position=single:
+          appearance: facing=east,position=single
+        facing=north,position=left:
+          appearance: facing=north,position=left
+        facing=north,position=middle:
+          appearance: facing=north,position=middle
+        facing=north,position=right:
+          appearance: facing=north,position=right
+        facing=north,position=single:
+          appearance: facing=north,position=single
+        facing=south,position=left:
+          appearance: facing=south,position=left
+        facing=south,position=middle:
+          appearance: facing=south,position=middle
+        facing=south,position=right:
+          appearance: facing=south,position=right
+        facing=south,position=single:
+          appearance: facing=south,position=single
+        facing=west,position=left:
+          appearance: facing=west,position=left
+        facing=west,position=middle:
+          appearance: facing=west,position=middle
+        facing=west,position=right:
+          appearance: facing=west,position=right
+        facing=west,position=single:
+          appearance: facing=west,position=single
     loot:
       pools:
         - rolls: 1
@@ -738,267 +444,120 @@ blocks:
             - middle
             - right
           default: single
-        powered:
-          type: boolean
-          default: false
       appearances:
-        facing=east,position=left,powered=false:
+        facing=east,position=left:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/left
             yaw: 270
-        facing=east,position=left,powered=true:
+        facing=east,position=middle:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/left
-            yaw: 270
-        facing=east,position=middle,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/middle
             yaw: 270
-        facing=east,position=middle,powered=true:
+        facing=east,position=right:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/middle
-            yaw: 270
-        facing=east,position=right,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/right
             yaw: 270
-        facing=east,position=right,powered=true:
+        facing=east,position=single:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/right
-            yaw: 270
-        facing=east,position=single,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/single
             yaw: 270
-        facing=east,position=single,powered=true:
+        facing=north,position=left:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/single
-            yaw: 270
-        facing=north,position=left,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/left
             yaw: 180
-        facing=north,position=left,powered=true:
+        facing=north,position=middle:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/left
-            yaw: 180
-        facing=north,position=middle,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/middle
             yaw: 180
-        facing=north,position=middle,powered=true:
+        facing=north,position=right:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/middle
-            yaw: 180
-        facing=north,position=right,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/right
             yaw: 180
-        facing=north,position=right,powered=true:
+        facing=north,position=single:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/right
-            yaw: 180
-        facing=north,position=single,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/single
             yaw: 180
-        facing=north,position=single,powered=true:
+        facing=south,position=left:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/single
-            yaw: 180
-        facing=south,position=left,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/left
             yaw: 0
-        facing=south,position=left,powered=true:
+        facing=south,position=middle:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/left
-            yaw: 0
-        facing=south,position=middle,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/middle
             yaw: 0
-        facing=south,position=middle,powered=true:
+        facing=south,position=right:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/middle
-            yaw: 0
-        facing=south,position=right,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/right
             yaw: 0
-        facing=south,position=right,powered=true:
+        facing=south,position=single:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/right
-            yaw: 0
-        facing=south,position=single,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/single
             yaw: 0
-        facing=south,position=single,powered=true:
+        facing=west,position=left:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/single
-            yaw: 0
-        facing=west,position=left,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/left
             yaw: 90
-        facing=west,position=left,powered=true:
+        facing=west,position=middle:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/left
-            yaw: 90
-        facing=west,position=middle,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/middle
             yaw: 90
-        facing=west,position=middle,powered=true:
+        facing=west,position=right:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/middle
-            yaw: 90
-        facing=west,position=right,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/right
             yaw: 90
-        facing=west,position=right,powered=true:
+        facing=west,position=single:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/right
-            yaw: 90
-        facing=west,position=single,powered=false:
-          state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/single
-            yaw: 90
-        facing=west,position=single,powered=true:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/spruce_cellar_cabinet/single
             yaw: 90
       variants:
-        facing=east,position=left,powered=false:
-          appearance: facing=east,position=left,powered=false
-        facing=east,position=left,powered=true:
-          appearance: facing=east,position=left,powered=true
-        facing=east,position=middle,powered=false:
-          appearance: facing=east,position=middle,powered=false
-        facing=east,position=middle,powered=true:
-          appearance: facing=east,position=middle,powered=true
-        facing=east,position=right,powered=false:
-          appearance: facing=east,position=right,powered=false
-        facing=east,position=right,powered=true:
-          appearance: facing=east,position=right,powered=true
-        facing=east,position=single,powered=false:
-          appearance: facing=east,position=single,powered=false
-        facing=east,position=single,powered=true:
-          appearance: facing=east,position=single,powered=true
-        facing=north,position=left,powered=false:
-          appearance: facing=north,position=left,powered=false
-        facing=north,position=left,powered=true:
-          appearance: facing=north,position=left,powered=true
-        facing=north,position=middle,powered=false:
-          appearance: facing=north,position=middle,powered=false
-        facing=north,position=middle,powered=true:
-          appearance: facing=north,position=middle,powered=true
-        facing=north,position=right,powered=false:
-          appearance: facing=north,position=right,powered=false
-        facing=north,position=right,powered=true:
-          appearance: facing=north,position=right,powered=true
-        facing=north,position=single,powered=false:
-          appearance: facing=north,position=single,powered=false
-        facing=north,position=single,powered=true:
-          appearance: facing=north,position=single,powered=true
-        facing=south,position=left,powered=false:
-          appearance: facing=south,position=left,powered=false
-        facing=south,position=left,powered=true:
-          appearance: facing=south,position=left,powered=true
-        facing=south,position=middle,powered=false:
-          appearance: facing=south,position=middle,powered=false
-        facing=south,position=middle,powered=true:
-          appearance: facing=south,position=middle,powered=true
-        facing=south,position=right,powered=false:
-          appearance: facing=south,position=right,powered=false
-        facing=south,position=right,powered=true:
-          appearance: facing=south,position=right,powered=true
-        facing=south,position=single,powered=false:
-          appearance: facing=south,position=single,powered=false
-        facing=south,position=single,powered=true:
-          appearance: facing=south,position=single,powered=true
-        facing=west,position=left,powered=false:
-          appearance: facing=west,position=left,powered=false
-        facing=west,position=left,powered=true:
-          appearance: facing=west,position=left,powered=true
-        facing=west,position=middle,powered=false:
-          appearance: facing=west,position=middle,powered=false
-        facing=west,position=middle,powered=true:
-          appearance: facing=west,position=middle,powered=true
-        facing=west,position=right,powered=false:
-          appearance: facing=west,position=right,powered=false
-        facing=west,position=right,powered=true:
-          appearance: facing=west,position=right,powered=true
-        facing=west,position=single,powered=false:
-          appearance: facing=west,position=single,powered=false
-        facing=west,position=single,powered=true:
-          appearance: facing=west,position=single,powered=true
+        facing=east,position=left:
+          appearance: facing=east,position=left
+        facing=east,position=middle:
+          appearance: facing=east,position=middle
+        facing=east,position=right:
+          appearance: facing=east,position=right
+        facing=east,position=single:
+          appearance: facing=east,position=single
+        facing=north,position=left:
+          appearance: facing=north,position=left
+        facing=north,position=middle:
+          appearance: facing=north,position=middle
+        facing=north,position=right:
+          appearance: facing=north,position=right
+        facing=north,position=single:
+          appearance: facing=north,position=single
+        facing=south,position=left:
+          appearance: facing=south,position=left
+        facing=south,position=middle:
+          appearance: facing=south,position=middle
+        facing=south,position=right:
+          appearance: facing=south,position=right
+        facing=south,position=single:
+          appearance: facing=south,position=single
+        facing=west,position=left:
+          appearance: facing=west,position=left
+        facing=west,position=middle:
+          appearance: facing=west,position=middle
+        facing=west,position=right:
+          appearance: facing=west,position=right
+        facing=west,position=single:
+          appearance: facing=west,position=single
     loot:
       pools:
         - rolls: 1
@@ -1043,267 +602,120 @@ blocks:
             - middle
             - right
           default: single
-        powered:
-          type: boolean
-          default: false
       appearances:
-        facing=east,position=left,powered=false:
+        facing=east,position=left:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/left
             yaw: 270
-        facing=east,position=left,powered=true:
+        facing=east,position=middle:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/left
-            yaw: 270
-        facing=east,position=middle,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/middle
             yaw: 270
-        facing=east,position=middle,powered=true:
+        facing=east,position=right:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/middle
-            yaw: 270
-        facing=east,position=right,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/right
             yaw: 270
-        facing=east,position=right,powered=true:
+        facing=east,position=single:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/right
-            yaw: 270
-        facing=east,position=single,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/single
             yaw: 270
-        facing=east,position=single,powered=true:
+        facing=north,position=left:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/single
-            yaw: 270
-        facing=north,position=left,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/left
             yaw: 180
-        facing=north,position=left,powered=true:
+        facing=north,position=middle:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/left
-            yaw: 180
-        facing=north,position=middle,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/middle
             yaw: 180
-        facing=north,position=middle,powered=true:
+        facing=north,position=right:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/middle
-            yaw: 180
-        facing=north,position=right,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/right
             yaw: 180
-        facing=north,position=right,powered=true:
+        facing=north,position=single:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/right
-            yaw: 180
-        facing=north,position=single,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/single
             yaw: 180
-        facing=north,position=single,powered=true:
+        facing=south,position=left:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/single
-            yaw: 180
-        facing=south,position=left,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/left
             yaw: 0
-        facing=south,position=left,powered=true:
+        facing=south,position=middle:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/left
-            yaw: 0
-        facing=south,position=middle,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/middle
             yaw: 0
-        facing=south,position=middle,powered=true:
+        facing=south,position=right:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/middle
-            yaw: 0
-        facing=south,position=right,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/right
             yaw: 0
-        facing=south,position=right,powered=true:
+        facing=south,position=single:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/right
-            yaw: 0
-        facing=south,position=single,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/single
             yaw: 0
-        facing=south,position=single,powered=true:
+        facing=west,position=left:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/single
-            yaw: 0
-        facing=west,position=left,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/left
             yaw: 90
-        facing=west,position=left,powered=true:
+        facing=west,position=middle:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/left
-            yaw: 90
-        facing=west,position=middle,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/middle
             yaw: 90
-        facing=west,position=middle,powered=true:
+        facing=west,position=right:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/middle
-            yaw: 90
-        facing=west,position=right,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/right
             yaw: 90
-        facing=west,position=right,powered=true:
+        facing=west,position=single:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/right
-            yaw: 90
-        facing=west,position=single,powered=false:
-          state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/single
-            yaw: 90
-        facing=west,position=single,powered=true:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/dark_oak_cellar_cabinet/single
             yaw: 90
       variants:
-        facing=east,position=left,powered=false:
-          appearance: facing=east,position=left,powered=false
-        facing=east,position=left,powered=true:
-          appearance: facing=east,position=left,powered=true
-        facing=east,position=middle,powered=false:
-          appearance: facing=east,position=middle,powered=false
-        facing=east,position=middle,powered=true:
-          appearance: facing=east,position=middle,powered=true
-        facing=east,position=right,powered=false:
-          appearance: facing=east,position=right,powered=false
-        facing=east,position=right,powered=true:
-          appearance: facing=east,position=right,powered=true
-        facing=east,position=single,powered=false:
-          appearance: facing=east,position=single,powered=false
-        facing=east,position=single,powered=true:
-          appearance: facing=east,position=single,powered=true
-        facing=north,position=left,powered=false:
-          appearance: facing=north,position=left,powered=false
-        facing=north,position=left,powered=true:
-          appearance: facing=north,position=left,powered=true
-        facing=north,position=middle,powered=false:
-          appearance: facing=north,position=middle,powered=false
-        facing=north,position=middle,powered=true:
-          appearance: facing=north,position=middle,powered=true
-        facing=north,position=right,powered=false:
-          appearance: facing=north,position=right,powered=false
-        facing=north,position=right,powered=true:
-          appearance: facing=north,position=right,powered=true
-        facing=north,position=single,powered=false:
-          appearance: facing=north,position=single,powered=false
-        facing=north,position=single,powered=true:
-          appearance: facing=north,position=single,powered=true
-        facing=south,position=left,powered=false:
-          appearance: facing=south,position=left,powered=false
-        facing=south,position=left,powered=true:
-          appearance: facing=south,position=left,powered=true
-        facing=south,position=middle,powered=false:
-          appearance: facing=south,position=middle,powered=false
-        facing=south,position=middle,powered=true:
-          appearance: facing=south,position=middle,powered=true
-        facing=south,position=right,powered=false:
-          appearance: facing=south,position=right,powered=false
-        facing=south,position=right,powered=true:
-          appearance: facing=south,position=right,powered=true
-        facing=south,position=single,powered=false:
-          appearance: facing=south,position=single,powered=false
-        facing=south,position=single,powered=true:
-          appearance: facing=south,position=single,powered=true
-        facing=west,position=left,powered=false:
-          appearance: facing=west,position=left,powered=false
-        facing=west,position=left,powered=true:
-          appearance: facing=west,position=left,powered=true
-        facing=west,position=middle,powered=false:
-          appearance: facing=west,position=middle,powered=false
-        facing=west,position=middle,powered=true:
-          appearance: facing=west,position=middle,powered=true
-        facing=west,position=right,powered=false:
-          appearance: facing=west,position=right,powered=false
-        facing=west,position=right,powered=true:
-          appearance: facing=west,position=right,powered=true
-        facing=west,position=single,powered=false:
-          appearance: facing=west,position=single,powered=false
-        facing=west,position=single,powered=true:
-          appearance: facing=west,position=single,powered=true
+        facing=east,position=left:
+          appearance: facing=east,position=left
+        facing=east,position=middle:
+          appearance: facing=east,position=middle
+        facing=east,position=right:
+          appearance: facing=east,position=right
+        facing=east,position=single:
+          appearance: facing=east,position=single
+        facing=north,position=left:
+          appearance: facing=north,position=left
+        facing=north,position=middle:
+          appearance: facing=north,position=middle
+        facing=north,position=right:
+          appearance: facing=north,position=right
+        facing=north,position=single:
+          appearance: facing=north,position=single
+        facing=south,position=left:
+          appearance: facing=south,position=left
+        facing=south,position=middle:
+          appearance: facing=south,position=middle
+        facing=south,position=right:
+          appearance: facing=south,position=right
+        facing=south,position=single:
+          appearance: facing=south,position=single
+        facing=west,position=left:
+          appearance: facing=west,position=left
+        facing=west,position=middle:
+          appearance: facing=west,position=middle
+        facing=west,position=right:
+          appearance: facing=west,position=right
+        facing=west,position=single:
+          appearance: facing=west,position=single
     loot:
       pools:
         - rolls: 1
@@ -1348,267 +760,120 @@ blocks:
             - middle
             - right
           default: single
-        powered:
-          type: boolean
-          default: false
       appearances:
-        facing=east,position=left,powered=false:
+        facing=east,position=left:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/left
             yaw: 270
-        facing=east,position=left,powered=true:
+        facing=east,position=middle:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/left
-            yaw: 270
-        facing=east,position=middle,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/middle
             yaw: 270
-        facing=east,position=middle,powered=true:
+        facing=east,position=right:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/middle
-            yaw: 270
-        facing=east,position=right,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/right
             yaw: 270
-        facing=east,position=right,powered=true:
+        facing=east,position=single:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/right
-            yaw: 270
-        facing=east,position=single,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/single
             yaw: 270
-        facing=east,position=single,powered=true:
+        facing=north,position=left:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/single
-            yaw: 270
-        facing=north,position=left,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/left
             yaw: 180
-        facing=north,position=left,powered=true:
+        facing=north,position=middle:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/left
-            yaw: 180
-        facing=north,position=middle,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/middle
             yaw: 180
-        facing=north,position=middle,powered=true:
+        facing=north,position=right:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/middle
-            yaw: 180
-        facing=north,position=right,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/right
             yaw: 180
-        facing=north,position=right,powered=true:
+        facing=north,position=single:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/right
-            yaw: 180
-        facing=north,position=single,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/single
             yaw: 180
-        facing=north,position=single,powered=true:
+        facing=south,position=left:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/single
-            yaw: 180
-        facing=south,position=left,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/left
             yaw: 0
-        facing=south,position=left,powered=true:
+        facing=south,position=middle:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/left
-            yaw: 0
-        facing=south,position=middle,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/middle
             yaw: 0
-        facing=south,position=middle,powered=true:
+        facing=south,position=right:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/middle
-            yaw: 0
-        facing=south,position=right,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/right
             yaw: 0
-        facing=south,position=right,powered=true:
+        facing=south,position=single:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/right
-            yaw: 0
-        facing=south,position=single,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/single
             yaw: 0
-        facing=south,position=single,powered=true:
+        facing=west,position=left:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/single
-            yaw: 0
-        facing=west,position=left,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/left
             yaw: 90
-        facing=west,position=left,powered=true:
+        facing=west,position=middle:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/left
-            yaw: 90
-        facing=west,position=middle,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/middle
             yaw: 90
-        facing=west,position=middle,powered=true:
+        facing=west,position=right:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/middle
-            yaw: 90
-        facing=west,position=right,powered=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/right
             yaw: 90
-        facing=west,position=right,powered=true:
+        facing=west,position=single:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/right
-            yaw: 90
-        facing=west,position=single,powered=false:
-          state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/single
-            yaw: 90
-        facing=west,position=single,powered=true:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_world_liquor/visual/brew/cherry_cellar_cabinet/single
             yaw: 90
       variants:
-        facing=east,position=left,powered=false:
-          appearance: facing=east,position=left,powered=false
-        facing=east,position=left,powered=true:
-          appearance: facing=east,position=left,powered=true
-        facing=east,position=middle,powered=false:
-          appearance: facing=east,position=middle,powered=false
-        facing=east,position=middle,powered=true:
-          appearance: facing=east,position=middle,powered=true
-        facing=east,position=right,powered=false:
-          appearance: facing=east,position=right,powered=false
-        facing=east,position=right,powered=true:
-          appearance: facing=east,position=right,powered=true
-        facing=east,position=single,powered=false:
-          appearance: facing=east,position=single,powered=false
-        facing=east,position=single,powered=true:
-          appearance: facing=east,position=single,powered=true
-        facing=north,position=left,powered=false:
-          appearance: facing=north,position=left,powered=false
-        facing=north,position=left,powered=true:
-          appearance: facing=north,position=left,powered=true
-        facing=north,position=middle,powered=false:
-          appearance: facing=north,position=middle,powered=false
-        facing=north,position=middle,powered=true:
-          appearance: facing=north,position=middle,powered=true
-        facing=north,position=right,powered=false:
-          appearance: facing=north,position=right,powered=false
-        facing=north,position=right,powered=true:
-          appearance: facing=north,position=right,powered=true
-        facing=north,position=single,powered=false:
-          appearance: facing=north,position=single,powered=false
-        facing=north,position=single,powered=true:
-          appearance: facing=north,position=single,powered=true
-        facing=south,position=left,powered=false:
-          appearance: facing=south,position=left,powered=false
-        facing=south,position=left,powered=true:
-          appearance: facing=south,position=left,powered=true
-        facing=south,position=middle,powered=false:
-          appearance: facing=south,position=middle,powered=false
-        facing=south,position=middle,powered=true:
-          appearance: facing=south,position=middle,powered=true
-        facing=south,position=right,powered=false:
-          appearance: facing=south,position=right,powered=false
-        facing=south,position=right,powered=true:
-          appearance: facing=south,position=right,powered=true
-        facing=south,position=single,powered=false:
-          appearance: facing=south,position=single,powered=false
-        facing=south,position=single,powered=true:
-          appearance: facing=south,position=single,powered=true
-        facing=west,position=left,powered=false:
-          appearance: facing=west,position=left,powered=false
-        facing=west,position=left,powered=true:
-          appearance: facing=west,position=left,powered=true
-        facing=west,position=middle,powered=false:
-          appearance: facing=west,position=middle,powered=false
-        facing=west,position=middle,powered=true:
-          appearance: facing=west,position=middle,powered=true
-        facing=west,position=right,powered=false:
-          appearance: facing=west,position=right,powered=false
-        facing=west,position=right,powered=true:
-          appearance: facing=west,position=right,powered=true
-        facing=west,position=single,powered=false:
-          appearance: facing=west,position=single,powered=false
-        facing=west,position=single,powered=true:
-          appearance: facing=west,position=single,powered=true
+        facing=east,position=left:
+          appearance: facing=east,position=left
+        facing=east,position=middle:
+          appearance: facing=east,position=middle
+        facing=east,position=right:
+          appearance: facing=east,position=right
+        facing=east,position=single:
+          appearance: facing=east,position=single
+        facing=north,position=left:
+          appearance: facing=north,position=left
+        facing=north,position=middle:
+          appearance: facing=north,position=middle
+        facing=north,position=right:
+          appearance: facing=north,position=right
+        facing=north,position=single:
+          appearance: facing=north,position=single
+        facing=south,position=left:
+          appearance: facing=south,position=left
+        facing=south,position=middle:
+          appearance: facing=south,position=middle
+        facing=south,position=right:
+          appearance: facing=south,position=right
+        facing=south,position=single:
+          appearance: facing=south,position=single
+        facing=west,position=left:
+          appearance: facing=west,position=left
+        facing=west,position=middle:
+          appearance: facing=west,position=middle
+        facing=west,position=right:
+          appearance: facing=west,position=right
+        facing=west,position=single:
+          appearance: facing=west,position=single
     loot:
       pools:
         - rolls: 1

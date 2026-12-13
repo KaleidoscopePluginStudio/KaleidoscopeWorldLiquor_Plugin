@@ -26,6 +26,16 @@ def check_jar(jar_path: Path, inner_pack: str, expect_rp: bool) -> tuple[int, in
     if not pack_names:
         raise SystemExit("ERROR: no embedded pack specified")
     with zipfile.ZipFile(jar_path) as zf:
+        entries = set(zf.namelist())
+        required = {
+            "paper-plugin.yml", "source-data.zip",
+            "ict/minesunshineone/worldliquor/plugin/KaleidoscopeWorldLiquorPlugin.class",
+            "ict/minesunshineone/worldliquor/plugin/WorldLiquorBootstrap.class",
+        }
+        if missing := required - entries:
+            raise SystemExit(f"ERROR: {jar_path.name}: missing standalone plugin entries: {sorted(missing)}")
+        if any(n.startswith("ict/minesunshineone/tavern/") and n.endswith(".class") for n in entries):
+            raise SystemExit(f"ERROR: {jar_path.name}: must not bundle base Tavern classes")
         for info in zf.infolist():
             if not info.filename.endswith(".class"):
                 continue

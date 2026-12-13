@@ -16,6 +16,7 @@ public final class WorldLiquorContractsTest {
     public static void main(String[] args) throws Exception {
         testRules();
         testGlassware();
+        GlasswareCarrierMigrationTest.run();
         testFreezerState();
         testYamlNodes();
         System.out.println("WORLD_LIQUOR_CONTRACTS_TEST_PASS");

@@ -11,7 +11,6 @@ import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -27,7 +26,7 @@ import static ict.minesunshineone.worldliquor.compat.YamlNodes.load;
 import static ict.minesunshineone.worldliquor.compat.YamlNodes.put;
 import static ict.minesunshineone.worldliquor.compat.YamlNodes.yaml;
 
-/** Migrate only the six exact legacy dry/wet carrier pairs, or leave the whole file unchanged. */
+/** Migrate complete six- or seven-glass sets only; reject the whole file on an unknown pair. */
 public final class GlasswareCarrierMigration {
     private GlasswareCarrierMigration() { }
 
@@ -52,23 +51,21 @@ public final class GlasswareCarrierMigration {
             if (!(child(block, "states") instanceof MappingNode states)
                     || !(child(states, "appearances") instanceof MappingNode map) || map.getValue().size() != 2) return 0;
             var updatedMap = copy(map);
-            int changed = 0;
+            CarrierPair pair = null;
             for (boolean wet : List.of(false, true)) {
                 var appearance = child(map, Boolean.toString(wet));
                 if (!(appearance instanceof MappingNode options) || options.getValue().size() != 2
                         || !(child(options, "transparent") instanceof ScalarNode transparent) || !"true".equals(transparent.getValue())
                         || !(child(options, "state") instanceof ScalarNode state)) return 0;
-                var legacy = wet ? "minecraft:pale_oak_slab[type=double,waterlogged=true]" : "minecraft:barrier";
-                String slab = "minecraft:oxidized_cut_copper_slab[type=double,waterlogged=" + wet + "]";
-                if (state.getValue().equals(legacy) || state.getValue().equals(slab)) {
-                    var next = copy(options);
-                    put(next, "state", load(yaml, WorldLiquorGlassware.carrier(wet)));
-                    put(updatedMap, Boolean.toString(wet), next);
-                    changed++;
-                } else if (!state.getValue().equals(WorldLiquorGlassware.carrier(wet))) return 0;
+                var candidate = CarrierPair.match(state.getValue(), wet);
+                if (candidate == null || (pair != null && candidate != pair)) return 0;
+                pair = candidate;
+                if (pair == CarrierPair.CURRENT) continue;
+                var next = copy(options);
+                put(next, "state", load(yaml, WorldLiquorGlassware.carrier(wet)));
+                put(updatedMap, Boolean.toString(wet), next);
             }
-            if (changed == 1) return 0;
-            if (changed == 2) {
+            if (pair != CarrierPair.CURRENT) {
                 var updatedStates = copy(states);
                 put(updatedStates, "appearances", updatedMap);
                 var updatedBlock = copy(block);
@@ -76,7 +73,7 @@ public final class GlasswareCarrierMigration {
                 changes.add(new Change(id, updatedBlock));
             }
         }
-        if (cups.size() != 6 || changes.isEmpty()) return 0;
+        if (!WorldLiquorGlassware.isCompleteGlassSet(cups) || changes.isEmpty()) return 0;
         var updatedBlocks = copy(blocks);
         for (var change : changes) put(updatedBlocks, change.id, change.block);
         put((MappingNode) root, "blocks", updatedBlocks);
@@ -84,6 +81,17 @@ public final class GlasswareCarrierMigration {
         yaml.serialize(root, output);
         save(packRoot, file, before, output.toString());
         return changes.size();
+    }
+
+    private enum CarrierPair {
+        LEGACY, SLAB, CURRENT;
+
+        static CarrierPair match(String state, boolean wet) {
+            if (state.equals(WorldLiquorGlassware.carrier(wet))) return CURRENT;
+            if (state.equals("minecraft:oxidized_cut_copper_slab[type=double,waterlogged=" + wet + "]")) return SLAB;
+            if (state.equals(wet ? "minecraft:pale_oak_slab[type=double,waterlogged=true]" : "minecraft:barrier")) return LEGACY;
+            return null;
+        }
     }
 
     private record Change(String id, MappingNode block) { }

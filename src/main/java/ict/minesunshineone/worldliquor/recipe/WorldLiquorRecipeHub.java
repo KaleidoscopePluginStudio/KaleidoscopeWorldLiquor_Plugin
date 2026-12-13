@@ -19,7 +19,8 @@ public final class WorldLiquorRecipeHub {
                 "冷柜冻制",
                 "kaleidoscope_world_liquor:freezer",
                 List.of("注入液体 + 放入 1~4 份原料", "合盖冷冻后按需用容器取出"),
-                () -> freezerEntries(plugin, tavern)
+                RecipeHub.indexed(() -> plugin.freezerRecipes() == null ? null : plugin.freezerRecipes().version(),
+                        () -> freezerEntries(plugin, tavern))
         );
     }
 

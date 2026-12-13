@@ -44,82 +44,53 @@ blocks:
       type: kaleidoscope_tavern:pendant_lamp
     states:
       properties:
-        facing:
-          type: 4-direction
-          default: north
+        lamp_axis:
+          type: string
+          values:
+            - x
+            - z
+          default: z
         half:
           type: double_block_half
           default: lower
       appearances:
-        facing=east,half=lower:
+        lamp_axis=x,half=lower:
           auto_state: higher_tripwire
           model:
             path: kaleidoscope_world_liquor:block/deco/green_pendant_lamp/bottom
             y: 90
-        facing=east,half=upper:
-          auto_state: higher_tripwire
+        lamp_axis=x,half=upper:
+          auto_state:
+            type: higher_tripwire
+            id: kaleidoscope_tavern/yellow_pendant_lamp_top_ew
           model:
             path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
             y: 90
-        facing=north,half=lower:
+        lamp_axis=z,half=lower:
           auto_state: higher_tripwire
           model:
             path: kaleidoscope_world_liquor:block/deco/green_pendant_lamp/bottom
-        facing=north,half=upper:
-          auto_state: higher_tripwire
+        lamp_axis=z,half=upper:
+          auto_state:
+            type: higher_tripwire
+            id: kaleidoscope_tavern/yellow_pendant_lamp_top_ns
           model:
             path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
-        facing=south,half=lower:
-          auto_state: higher_tripwire
-          model:
-            path: kaleidoscope_world_liquor:block/deco/green_pendant_lamp/bottom
-            y: 180
-        facing=south,half=upper:
-          auto_state: higher_tripwire
-          model:
-            path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
-            y: 180
-        facing=west,half=lower:
-          auto_state: higher_tripwire
-          model:
-            path: kaleidoscope_world_liquor:block/deco/green_pendant_lamp/bottom
-            y: 270
-        facing=west,half=upper:
-          auto_state: higher_tripwire
-          model:
-            path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
-            y: 270
       variants:
-        facing=east,half=lower:
-          appearance: facing=east,half=lower
+        lamp_axis=x,half=lower:
+          appearance: lamp_axis=x,half=lower
           settings:
             luminance: 13
-        facing=east,half=upper:
-          appearance: facing=east,half=upper
+        lamp_axis=x,half=upper:
+          appearance: lamp_axis=x,half=upper
           settings:
             luminance: 0
-        facing=north,half=lower:
-          appearance: facing=north,half=lower
+        lamp_axis=z,half=lower:
+          appearance: lamp_axis=z,half=lower
           settings:
             luminance: 13
-        facing=north,half=upper:
-          appearance: facing=north,half=upper
-          settings:
-            luminance: 0
-        facing=south,half=lower:
-          appearance: facing=south,half=lower
-          settings:
-            luminance: 13
-        facing=south,half=upper:
-          appearance: facing=south,half=upper
-          settings:
-            luminance: 0
-        facing=west,half=lower:
-          appearance: facing=west,half=lower
-          settings:
-            luminance: 13
-        facing=west,half=upper:
-          appearance: facing=west,half=upper
+        lamp_axis=z,half=upper:
+          appearance: lamp_axis=z,half=upper
           settings:
             luminance: 0
     loot:
@@ -157,82 +128,53 @@ blocks:
       type: kaleidoscope_tavern:pendant_lamp
     states:
       properties:
-        facing:
-          type: 4-direction
-          default: north
+        lamp_axis:
+          type: string
+          values:
+            - x
+            - z
+          default: z
         half:
           type: double_block_half
           default: lower
       appearances:
-        facing=east,half=lower:
+        lamp_axis=x,half=lower:
           auto_state: higher_tripwire
           model:
             path: kaleidoscope_world_liquor:block/deco/pink_pendant_lamp/bottom
             y: 90
-        facing=east,half=upper:
-          auto_state: higher_tripwire
+        lamp_axis=x,half=upper:
+          auto_state:
+            type: higher_tripwire
+            id: kaleidoscope_tavern/yellow_pendant_lamp_top_ew
           model:
             path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
             y: 90
-        facing=north,half=lower:
+        lamp_axis=z,half=lower:
           auto_state: higher_tripwire
           model:
             path: kaleidoscope_world_liquor:block/deco/pink_pendant_lamp/bottom
-        facing=north,half=upper:
-          auto_state: higher_tripwire
+        lamp_axis=z,half=upper:
+          auto_state:
+            type: higher_tripwire
+            id: kaleidoscope_tavern/yellow_pendant_lamp_top_ns
           model:
             path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
-        facing=south,half=lower:
-          auto_state: higher_tripwire
-          model:
-            path: kaleidoscope_world_liquor:block/deco/pink_pendant_lamp/bottom
-            y: 180
-        facing=south,half=upper:
-          auto_state: higher_tripwire
-          model:
-            path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
-            y: 180
-        facing=west,half=lower:
-          auto_state: higher_tripwire
-          model:
-            path: kaleidoscope_world_liquor:block/deco/pink_pendant_lamp/bottom
-            y: 270
-        facing=west,half=upper:
-          auto_state: higher_tripwire
-          model:
-            path: kaleidoscope_tavern:block/deco/yellow_pendant_lamp/top
-            y: 270
       variants:
-        facing=east,half=lower:
-          appearance: facing=east,half=lower
+        lamp_axis=x,half=lower:
+          appearance: lamp_axis=x,half=lower
           settings:
             luminance: 13
-        facing=east,half=upper:
-          appearance: facing=east,half=upper
+        lamp_axis=x,half=upper:
+          appearance: lamp_axis=x,half=upper
           settings:
             luminance: 0
-        facing=north,half=lower:
-          appearance: facing=north,half=lower
+        lamp_axis=z,half=lower:
+          appearance: lamp_axis=z,half=lower
           settings:
             luminance: 13
-        facing=north,half=upper:
-          appearance: facing=north,half=upper
-          settings:
-            luminance: 0
-        facing=south,half=lower:
-          appearance: facing=south,half=lower
-          settings:
-            luminance: 13
-        facing=south,half=upper:
-          appearance: facing=south,half=upper
-          settings:
-            luminance: 0
-        facing=west,half=lower:
-          appearance: facing=west,half=lower
-          settings:
-            luminance: 13
-        facing=west,half=upper:
-          appearance: facing=west,half=upper
+        lamp_axis=z,half=upper:
+          appearance: lamp_axis=z,half=upper
           settings:
             luminance: 0
     loot:

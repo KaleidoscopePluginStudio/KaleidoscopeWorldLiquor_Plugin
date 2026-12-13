@@ -198,49 +198,41 @@ blocks:
       appearances:
         facing=north,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_white
             yaw: 180
         facing=north,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_white
             yaw: 180
         facing=east,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_white
             yaw: 270
         facing=east,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_white
             yaw: 270
         facing=south,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_white
             yaw: 0
         facing=south,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_white
             yaw: 0
         facing=west,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_white
             yaw: 90
         facing=west,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_white
             yaw: 90
@@ -315,49 +307,41 @@ blocks:
       appearances:
         facing=north,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_orange
             yaw: 180
         facing=north,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_orange
             yaw: 180
         facing=east,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_orange
             yaw: 270
         facing=east,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_orange
             yaw: 270
         facing=south,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_orange
             yaw: 0
         facing=south,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_orange
             yaw: 0
         facing=west,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_orange
             yaw: 90
         facing=west,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_orange
             yaw: 90
@@ -432,49 +416,41 @@ blocks:
       appearances:
         facing=north,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_magenta
             yaw: 180
         facing=north,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_magenta
             yaw: 180
         facing=east,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_magenta
             yaw: 270
         facing=east,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_magenta
             yaw: 270
         facing=south,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_magenta
             yaw: 0
         facing=south,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_magenta
             yaw: 0
         facing=west,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_magenta
             yaw: 90
         facing=west,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_magenta
             yaw: 90
@@ -549,49 +525,41 @@ blocks:
       appearances:
         facing=north,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_light_blue
             yaw: 180
         facing=north,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_light_blue
             yaw: 180
         facing=east,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_light_blue
             yaw: 270
         facing=east,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_light_blue
             yaw: 270
         facing=south,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_light_blue
             yaw: 0
         facing=south,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_light_blue
             yaw: 0
         facing=west,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_light_blue
             yaw: 90
         facing=west,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_light_blue
             yaw: 90
@@ -666,49 +634,41 @@ blocks:
       appearances:
         facing=north,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_yellow
             yaw: 180
         facing=north,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_yellow
             yaw: 180
         facing=east,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_yellow
             yaw: 270
         facing=east,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_yellow
             yaw: 270
         facing=south,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_yellow
             yaw: 0
         facing=south,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_yellow
             yaw: 0
         facing=west,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_yellow
             yaw: 90
         facing=west,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_yellow
             yaw: 90
@@ -783,49 +743,41 @@ blocks:
       appearances:
         facing=north,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_lime
             yaw: 180
         facing=north,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_lime
             yaw: 180
         facing=east,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_lime
             yaw: 270
         facing=east,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_lime
             yaw: 270
         facing=south,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_lime
             yaw: 0
         facing=south,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_lime
             yaw: 0
         facing=west,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_lime
             yaw: 90
         facing=west,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_lime
             yaw: 90
@@ -900,49 +852,41 @@ blocks:
       appearances:
         facing=north,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_pink
             yaw: 180
         facing=north,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_pink
             yaw: 180
         facing=east,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_pink
             yaw: 270
         facing=east,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_pink
             yaw: 270
         facing=south,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_pink
             yaw: 0
         facing=south,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_pink
             yaw: 0
         facing=west,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_pink
             yaw: 90
         facing=west,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_pink
             yaw: 90
@@ -1017,49 +961,41 @@ blocks:
       appearances:
         facing=north,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_gray
             yaw: 180
         facing=north,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_gray
             yaw: 180
         facing=east,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_gray
             yaw: 270
         facing=east,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_gray
             yaw: 270
         facing=south,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_gray
             yaw: 0
         facing=south,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_gray
             yaw: 0
         facing=west,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_gray
             yaw: 90
         facing=west,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_gray
             yaw: 90
@@ -1134,49 +1070,41 @@ blocks:
       appearances:
         facing=north,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_light_gray
             yaw: 180
         facing=north,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_light_gray
             yaw: 180
         facing=east,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_light_gray
             yaw: 270
         facing=east,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_light_gray
             yaw: 270
         facing=south,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_light_gray
             yaw: 0
         facing=south,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_light_gray
             yaw: 0
         facing=west,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_light_gray
             yaw: 90
         facing=west,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_light_gray
             yaw: 90
@@ -1251,49 +1179,41 @@ blocks:
       appearances:
         facing=north,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_cyan
             yaw: 180
         facing=north,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_cyan
             yaw: 180
         facing=east,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_cyan
             yaw: 270
         facing=east,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_cyan
             yaw: 270
         facing=south,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_cyan
             yaw: 0
         facing=south,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_cyan
             yaw: 0
         facing=west,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_cyan
             yaw: 90
         facing=west,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_cyan
             yaw: 90
@@ -1368,49 +1288,41 @@ blocks:
       appearances:
         facing=north,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_purple
             yaw: 180
         facing=north,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_purple
             yaw: 180
         facing=east,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_purple
             yaw: 270
         facing=east,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_purple
             yaw: 270
         facing=south,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_purple
             yaw: 0
         facing=south,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_purple
             yaw: 0
         facing=west,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_purple
             yaw: 90
         facing=west,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_purple
             yaw: 90
@@ -1485,49 +1397,41 @@ blocks:
       appearances:
         facing=north,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_blue
             yaw: 180
         facing=north,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_blue
             yaw: 180
         facing=east,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_blue
             yaw: 270
         facing=east,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_blue
             yaw: 270
         facing=south,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_blue
             yaw: 0
         facing=south,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_blue
             yaw: 0
         facing=west,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_blue
             yaw: 90
         facing=west,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_blue
             yaw: 90
@@ -1602,49 +1506,41 @@ blocks:
       appearances:
         facing=north,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_brown
             yaw: 180
         facing=north,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_brown
             yaw: 180
         facing=east,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_brown
             yaw: 270
         facing=east,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_brown
             yaw: 270
         facing=south,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_brown
             yaw: 0
         facing=south,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_brown
             yaw: 0
         facing=west,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_brown
             yaw: 90
         facing=west,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_brown
             yaw: 90
@@ -1719,49 +1615,41 @@ blocks:
       appearances:
         facing=north,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_green
             yaw: 180
         facing=north,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_green
             yaw: 180
         facing=east,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_green
             yaw: 270
         facing=east,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_green
             yaw: 270
         facing=south,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_green
             yaw: 0
         facing=south,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_green
             yaw: 0
         facing=west,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_green
             yaw: 90
         facing=west,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_green
             yaw: 90
@@ -1836,49 +1724,41 @@ blocks:
       appearances:
         facing=north,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_red
             yaw: 180
         facing=north,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_red
             yaw: 180
         facing=east,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_red
             yaw: 270
         facing=east,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_red
             yaw: 270
         facing=south,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_red
             yaw: 0
         facing=south,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_red
             yaw: 0
         facing=west,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_red
             yaw: 90
         facing=west,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_red
             yaw: 90
@@ -1953,49 +1833,41 @@ blocks:
       appearances:
         facing=north,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_black
             yaw: 180
         facing=north,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_black
             yaw: 180
         facing=east,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_black
             yaw: 270
         facing=east,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_black
             yaw: 270
         facing=south,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_black
             yaw: 0
         facing=south,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_black
             yaw: 0
         facing=west,waterlogged=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_black
             yaw: 90
         facing=west,waterlogged=true:
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: kaleidoscope_world_liquor:bar_stool_black
             yaw: 90

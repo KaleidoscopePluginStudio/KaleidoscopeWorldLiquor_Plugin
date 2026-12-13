@@ -2,17 +2,23 @@ package ict.minesunshineone.worldliquor.block;
 
 import java.util.Set;
 
-/** Fixed GlasswareBlock rules from World Liquor 1.1.8, not the older grouped containers. */
+/** Fixed GlasswareBlock rules for the original six glasses and the 1.2.0 highball. */
 public final class WorldLiquorGlassware {
-    private static final Set<String> ORIGINAL_GLASSES=Set.of(
+    private static final String HIGHBALL = "kaleidoscope_world_liquor:highball";
+    private static final Set<String> ORIGINAL_GLASSES = Set.of(
             "kaleidoscope_world_liquor:around_the_world", "kaleidoscope_world_liquor:gin_tonic",
-            "kaleidoscope_world_liquor:highball", "kaleidoscope_world_liquor:jerk",
-            "kaleidoscope_world_liquor:long_island_iced_tea", "kaleidoscope_world_liquor:pine_colada",
-            "kaleidoscope_world_liquor:shrimp_cocktail");
+            "kaleidoscope_world_liquor:jerk", "kaleidoscope_world_liquor:long_island_iced_tea",
+            "kaleidoscope_world_liquor:pine_colada", "kaleidoscope_world_liquor:shrimp_cocktail");
 
     private WorldLiquorGlassware() { }
-    public static boolean isFixedSourceGlass(String id) { return ORIGINAL_GLASSES.contains(id); }
-    public static int fixedSourceGlassCount() { return ORIGINAL_GLASSES.size(); }
+    public static boolean isFixedSourceGlass(String id) { return HIGHBALL.equals(id) || ORIGINAL_GLASSES.contains(id); }
+    public static int fixedSourceGlassCount() { return ORIGINAL_GLASSES.size() + 1; }
+
+    /** Only highball may be absent in a pre-1.2.0 configuration. */
+    public static boolean isCompleteGlassSet(Set<String> ids) {
+        return ids.equals(ORIGINAL_GLASSES) || (ids.size() == fixedSourceGlassCount()
+                && ids.contains(HIGHBALL) && ids.containsAll(ORIGINAL_GLASSES));
+    }
 
     public static String carrier(boolean waterlogged) {
         return "minecraft:oxidized_copper_grate[waterlogged=" + waterlogged + "]";

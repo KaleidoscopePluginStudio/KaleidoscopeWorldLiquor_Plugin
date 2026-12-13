@@ -95,8 +95,13 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
     }
 
     @Override
+    protected java.util.List<String> requiredBlockPaths() {
+        return java.util.List.of("highball", "freezer", "oak_bar_cabinet", "oak_glass_bar_cabinet", "absolut_vodka");
+    }
+
+    @Override
     protected int requiredLibApiLevel() {
-        return 2;
+        return 3;
     }
 
     @Override
@@ -348,6 +353,7 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
         }
 
         super.onEnable();
+        if (!isEnabled()) return;
         manage(FallbackGeneratedProviders.install(content));
 
         registerTavernExtensions(tavernPlugin);

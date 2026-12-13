@@ -659,139 +659,64 @@ blocks:
         open:
           type: boolean
           default: false
-        working:
-          type: boolean
-          default: false
       appearances:
-        facing=north,open=false,working=false:
+        facing=north,open=false:
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/world_liquor/freezer_closed
             yaw: 180
-        facing=north,open=false,working=true:
+        facing=north,open=true:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/world_liquor/freezer_closed
-            yaw: 180
-        facing=north,open=true,working=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/world_liquor/freezer_open
             yaw: 180
-        facing=north,open=true,working=true:
+        facing=east,open=false:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/world_liquor/freezer_open
-            yaw: 180
-        facing=east,open=false,working=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/world_liquor/freezer_closed
             yaw: 270
-        facing=east,open=false,working=true:
+        facing=east,open=true:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/world_liquor/freezer_closed
-            yaw: 270
-        facing=east,open=true,working=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/world_liquor/freezer_open
             yaw: 270
-        facing=east,open=true,working=true:
+        facing=south,open=false:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/world_liquor/freezer_open
-            yaw: 270
-        facing=south,open=false,working=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/world_liquor/freezer_closed
             yaw: 0
-        facing=south,open=false,working=true:
+        facing=south,open=true:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/world_liquor/freezer_closed
-            yaw: 0
-        facing=south,open=true,working=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/world_liquor/freezer_open
             yaw: 0
-        facing=south,open=true,working=true:
+        facing=west,open=false:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/world_liquor/freezer_open
-            yaw: 0
-        facing=west,open=false,working=false:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/world_liquor/freezer_closed
             yaw: 90
-        facing=west,open=false,working=true:
+        facing=west,open=true:
           state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/world_liquor/freezer_closed
-            yaw: 90
-        facing=west,open=true,working=false:
-          state: minecraft:barrier
-          transparent: true
-          entity_renderer:
-            item: show:kaleidoscope_tavern/world_liquor/freezer_open
-            yaw: 90
-        facing=west,open=true,working=true:
-          state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_tavern/world_liquor/freezer_open
             yaw: 90
       variants:
-        facing=north,open=false,working=false:
-          appearance: facing=north,open=false,working=false
-        facing=north,open=false,working=true:
-          appearance: facing=north,open=false,working=true
-        facing=north,open=true,working=false:
-          appearance: facing=north,open=true,working=false
-        facing=north,open=true,working=true:
-          appearance: facing=north,open=true,working=true
-        facing=east,open=false,working=false:
-          appearance: facing=east,open=false,working=false
-        facing=east,open=false,working=true:
-          appearance: facing=east,open=false,working=true
-        facing=east,open=true,working=false:
-          appearance: facing=east,open=true,working=false
-        facing=east,open=true,working=true:
-          appearance: facing=east,open=true,working=true
-        facing=south,open=false,working=false:
-          appearance: facing=south,open=false,working=false
-        facing=south,open=false,working=true:
-          appearance: facing=south,open=false,working=true
-        facing=south,open=true,working=false:
-          appearance: facing=south,open=true,working=false
-        facing=south,open=true,working=true:
-          appearance: facing=south,open=true,working=true
-        facing=west,open=false,working=false:
-          appearance: facing=west,open=false,working=false
-        facing=west,open=false,working=true:
-          appearance: facing=west,open=false,working=true
-        facing=west,open=true,working=false:
-          appearance: facing=west,open=true,working=false
-        facing=west,open=true,working=true:
-          appearance: facing=west,open=true,working=true
+        facing=north,open=false:
+          appearance: facing=north,open=false
+        facing=north,open=true:
+          appearance: facing=north,open=true
+        facing=east,open=false:
+          appearance: facing=east,open=false
+        facing=east,open=true:
+          appearance: facing=east,open=true
+        facing=south,open=false:
+          appearance: facing=south,open=false
+        facing=south,open=true:
+          appearance: facing=south,open=true
+        facing=west,open=false:
+          appearance: facing=west,open=false
+        facing=west,open=true:
+          appearance: facing=west,open=true
     loot:
       pools:
         - rolls: 1

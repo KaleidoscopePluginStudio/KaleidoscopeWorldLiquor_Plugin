@@ -105,8 +105,11 @@ public final class FreezerController extends BlockEntityController {
     public Object container() { return owned() && !state.working() ? container : null; }
     private void changed() { revision++; matchDirty=true; renderDirty=true; if (blockEntity.world!=null) blockEntity.world.blockEntityChanged(blockEntity.pos); }
     private boolean set(boolean open) {
-        ImmutableBlockState next=blockEntity.blockState;
-        next=next.with(next.<Boolean>getProperty("open"),open).with(next.<Boolean>getProperty("working"),state.working());
+        ImmutableBlockState current=blockEntity.blockState;
+        ImmutableBlockState next=current.with(current.<Boolean>getProperty("open"),open);
+        var workingProp=next.<Boolean>getProperty("working");
+        if (workingProp!=null) next=next.with(workingProp,state.working());
+        if (next==current) return true;
         return LevelWriterProxy.INSTANCE.setBlock(level(),pos(),next.customBlockState().minecraftState(),UpdateFlags.UPDATE_ALL);
     }
     private boolean blocked() {

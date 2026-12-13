@@ -6,14 +6,11 @@ import java.util.Locale;
 import java.util.Set;
 import net.kaleidoscope.lib.effect.EffectHud;
 import net.kaleidoscope.lib.hud.BlockHudProvider;
+import net.kaleidoscope.lib.hud.BlockHudAccess;
 import net.kaleidoscope.lib.hud.BlockHudSnapshot;
 import net.kaleidoscope.lib.plugin.AddonPlugin;
-import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
 import net.momirealms.craftengine.core.block.entity.BlockEntity;
-import net.momirealms.craftengine.core.world.BlockPos;
-import net.momirealms.craftengine.core.world.CEWorld;
 import org.bukkit.Location;
-import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
@@ -41,20 +38,9 @@ public final class WorldLiquorBlockHud implements BlockHudProvider {
         if (player == null || block == null || !this.plugin.isEnabled()) {
             return null;
         }
-        World world = block.getWorld();
-        var adapted = BukkitAdaptor.adapt(world);
-        if (adapted == null) {
-            return null;
-        }
-        CEWorld storage = adapted.storageWorld();
-        if (storage == null) {
-            return null;
-        }
-        BlockPos pos = new BlockPos(block.getX(), block.getY(), block.getZ());
-        BlockEntity entity = storage.getBlockEntityAtIfLoaded(pos);
-        if (entity == null || !entity.isValid()) {
-            return null;
-        }
+        BlockHudAccess access = BlockHudAccess.target(player, block);
+        BlockEntity entity = access == null ? null : access.entity();
+        if (entity == null) return null;
         FreezerController freezer = entity.controller.get(FreezerController.class, 0);
         if (freezer != null) {
             return buildFreezer(player, freezer);
