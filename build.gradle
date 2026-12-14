@@ -84,23 +84,6 @@ dependencies {
     }
     compatCompileOnly fileTree(new File(serverHome, 'libraries/com/mojang/datafixerupper')) { include '**/*.jar' }
     compatCompileOnly fileTree(new File(serverHome, 'libraries/it/unimi/dsi/fastutil')) { include '**/*.jar' }
-
-    // Test sourceSet runs pure-JVM unit & contract tests against compiled main + tavern + lib + CE APIs.
-    testImplementation 'io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT'
-    testImplementation "net.momirealms:craft-engine-core:${craftEngineVersion}"
-    testImplementation "net.momirealms:craft-engine-bukkit:${craftEngineVersion}"
-    testImplementation "net.momirealms:craft-engine-bukkit-proxy:${craftEngineVersion}"
-    testImplementation "net.kaleidoscope:kaleidoscope-lib:${kaleidoscopeLibVersion}"
-    if (hasTavernSubproject) {
-        testImplementation project(':tavern')
-    } else {
-        testImplementation "ict.minesunshineone:kaleidoscope-tavern:${kaleidoscopeTavernVersion}"
-    }
-    testImplementation fileTree(new File(serverHome, 'plugins/CraftEngine/libs')) {
-        include 'net/kyori/**/*-remapped.jar', 'org/snakeyaml/**/*-remapped.jar'
-    }
-    testImplementation fileTree(new File(serverHome, 'libraries/com/mojang/datafixerupper')) { include '**/*.jar' }
-    testImplementation fileTree(new File(serverHome, 'libraries/it/unimi/dsi/fastutil')) { include '**/*.jar' }
 }
 
 sourceSets.named('compat') {
@@ -144,31 +127,16 @@ processResources {
     filesMatching('paper-plugin.yml') { expand(version: project.version) }
 }
 
-def verifyWorldLiquorContracts = tasks.register('verifyWorldLiquorContracts', JavaExec) {
-    dependsOn tasks.named('testClasses')
-    classpath = sourceSets.test.runtimeClasspath
-    mainClass = 'ict.minesunshineone.worldliquor.WorldLiquorContractsTest'
-}
-
-def verifyItemLabelsOverlay = tasks.register('verifyItemLabelsOverlay', JavaExec) {
-    dependsOn tasks.named('testClasses'), bundleCraftEnginePack
-    classpath = sourceSets.test.runtimeClasspath
-    mainClass = 'ict.minesunshineone.worldliquor.ItemLabelsOverlayTest'
-    argumentProviders.add({ [bundleCraftEnginePack.get().archiveFile.get().asFile.absolutePath] } as CommandLineArgumentProvider)
-}
-
-tasks.named('test') {
-    failOnNoDiscoveredTests = false
-}
-
-tasks.named('check') {
-    dependsOn verifyWorldLiquorContracts, verifyItemLabelsOverlay
-}
-
 jar {
     archiveBaseName = 'KaleidoscopeWorldLiquorPlugin'
     from(sourceSets.compat.output)
     preserveFileTimestamps = false
     reproducibleFileOrder = true
     manifest { attributes('paperweight-mappings-namespace': 'mojang') }
+}
+
+// Optional local checks are not part of a distribution checkout.
+if (file('local-tests.gradle').isFile()) {
+    ext.localCheckInputs = [craftEngineVersion: craftEngineVersion, kaleidoscopeLibVersion: kaleidoscopeLibVersion, kaleidoscopeTavernVersion: kaleidoscopeTavernVersion, serverHome: serverHome, hasTavernSubproject: hasTavernSubproject, bundleCraftEnginePack: bundleCraftEnginePack]
+    apply from: 'local-tests.gradle'
 }
