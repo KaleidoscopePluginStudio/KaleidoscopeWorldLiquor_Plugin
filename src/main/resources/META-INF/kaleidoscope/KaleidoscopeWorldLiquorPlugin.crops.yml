@@ -1,0 +1,8 @@
+# Reserve exact CE cache keys before allocating new terrain models.
+reserve:
+  tripwire:
+    - 'kaleidoscope_world_liquor:green_pendant_lamp[appearance=lamp_axis=x,half=lower]'
+    - 'kaleidoscope_world_liquor:green_pendant_lamp[appearance=lamp_axis=z,half=lower]'
+    - 'kaleidoscope_world_liquor:pink_pendant_lamp[appearance=lamp_axis=x,half=lower]'
+    - 'kaleidoscope_world_liquor:pink_pendant_lamp[appearance=lamp_axis=z,half=lower]'
+entries: []

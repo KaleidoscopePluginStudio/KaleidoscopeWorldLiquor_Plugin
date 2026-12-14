@@ -1,23 +1,25 @@
-<div align="center">
+<p align="center">
+  <img src="docs/assets/banner.jpg" alt="森罗物语 · 世界名酒" width="100%" />
+</p>
 
-<img src="docs/assets/banner.jpg" width="840" alt="森罗物语 · 世界名酒" />
+<p align="center">
+  <a href="https://github.com/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/actions/workflows/ci-release.yml"><img src="https://github.com/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/actions/workflows/ci-release.yml/badge.svg" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/Repo-Private-475569" alt="Private Repo" />
+  <a href="https://bstats.org/plugin/bukkit/KaleidoscopeWorldLiquorPlugin/36054"><img src="https://img.shields.io/bstats/servers/36054?label=bStats%20Servers&color=3b82f6" alt="bStats Servers" /></a>
+  <a href="https://bstats.org/plugin/bukkit/KaleidoscopeWorldLiquorPlugin/36054"><img src="https://img.shields.io/bstats/players/36054?label=bStats%20Players&color=10b981" alt="bStats Players" /></a>
+  <img src="https://img.shields.io/badge/Paper%20%2F%20Folia-1.21.1%E2%80%9326.3-orange" alt="Paper & Folia 1.21.1-26.3" />
+  <img src="https://img.shields.io/badge/CraftEngine-26.11%2B-4c8bf5" alt="CraftEngine 26.11+" />
+  <img src="https://img.shields.io/badge/Upstream-All%20Rights%20Reserved-d32f2f" alt="Upstream All Rights Reserved" />
+  <a href="https://qun.qq.com/universal-share/share?ac=1&authKey=rzHoizd0h%2BAuWJN7lwcG3o2ieMDa9maHpgJz%2FdN%2FHTm4il746sC%2FbXaWkqIcxLhv&busi_data=eyJncm91cENvZGUiOiI3MTM3NDc0NDMiLCJ0b2tlbiI6IlpJUnY3aDJqZG5nQW1wb1dTQ0NRQ1ZzeFdWTU9ORTZxS0JmWXNKa0kveDh0a2JKc1Q4TjdnaE1UbjJkTHAyejgiLCJ1aW4iOiI0MzQ5NTAxNzkifQ%3D%3D&data=dQuaM0mZNOJwbKHC59aPMnwt1lSEKDOqkdczg9aPVj1FAbnVqHm-IXs5e0Lc6XUWayEUNTlsURh2ZSFG4_76NA&svctype=4&tempid=h5_group_info"><img src="https://img.shields.io/badge/QQ%20%E4%BA%A4%E6%B5%81%E7%BE%A4-713747443-12B7F5?logo=tencentqq&logoColor=white" alt="QQ 交流群 713747443" /></a>
+</p>
 
-# 🍸 森罗物语 · 世界名酒（Kaleidoscope World Liquor）
-
-**基于 [CraftEngine](https://github.com/Xiao-MoMi/craft-engine) 的 Minecraft Java 服务端独立附属插件**
-
-[![CI & Release](https://github.com/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/actions/workflows/ci-release.yml/badge.svg)](https://github.com/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/actions/workflows/ci-release.yml)
-[![Version](https://img.shields.io/badge/Version-26.12.14-blue?style=flat-square)](https://github.com/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/releases)
-![Visibility](https://img.shields.io/badge/Repo-Private-555555?style=flat-square)
-![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1--26.3-4CAF50?style=flat-square)
-![Platform](https://img.shields.io/badge/Paper%20%7C%20Folia-Java%2021-EF6C00?style=flat-square)
-![CraftEngine](https://img.shields.io/badge/CraftEngine-26.11-4C8BF5?style=flat-square)
-![License](https://img.shields.io/badge/Upstream-All%20Rights%20Reserved-D32F2F?style=flat-square)
-[![QQ 交流群](https://img.shields.io/badge/QQ%E4%BA%A4%E6%B5%81%E7%BE%A4-713747443-12B7F5?style=flat-square&logo=tencentqq&logoColor=white)](https://qun.qq.com/universal-share/share?ac=1&authKey=rzHoizd0h%2BAuWJN7lwcG3o2ieMDa9maHpgJz%2FdN%2FHTm4il746sC%2FbXaWkqIcxLhv&busi_data=eyJncm91cENvZGUiOiI3MTM3NDc0NDMiLCJ0b2tlbiI6IlpJUnY3aDJqZG5nQW1wb1dTQ0NRQ1ZzeFdWTU9ORTZxS0JmWXNKa0kveDh0a2JKc1Q4TjdnaE1UbjJkTHAyejgiLCJ1aW4iOiI0MzQ5NTAxNzkifQ%3D%3D&data=dQuaM0mZNOJwbKHC59aPMnwt1lSEKDOqkdczg9aPVj1FAbnVqHm-IXs5e0Lc6XUWayEUNTlsURh2ZSFG4_76NA&svctype=4&tempid=h5_group_info)
-
-[📦 下载发布版](https://github.com/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/releases) · [📘 配置与开发手册](docs/CONFIGURATION_GUIDE.md) · [🔧 独立构建与迁移指南](docs/MIGRATION_AND_BUILD.md) · [💬 QQ 交流群 (713747443)](https://qun.qq.com/universal-share/share?ac=1&authKey=rzHoizd0h%2BAuWJN7lwcG3o2ieMDa9maHpgJz%2FdN%2FHTm4il746sC%2FbXaWkqIcxLhv&busi_data=eyJncm91cENvZGUiOiI3MTM3NDc0NDMiLCJ0b2tlbiI6IlpJUnY3aDJqZG5nQW1wb1dTQ0NRQ1ZzeFdWTU9ORTZxS0JmWXNKa0kveDh0a2JKc1Q4TjdnaE1UbjJkTHAyejgiLCJ1aW4iOiI0MzQ5NTAxNzkifQ%3D%3D&data=dQuaM0mZNOJwbKHC59aPMnwt1lSEKDOqkdczg9aPVj1FAbnVqHm-IXs5e0Lc6XUWayEUNTlsURh2ZSFG4_76NA&svctype=4&tempid=h5_group_info) · [📖 MC百科原版资料](https://www.mcmod.cn/class/25477.html) · [🌐 Modrinth 原版模组](https://modrinth.com/mod/kaleidoscope-world-liquor)
-
-</div>
+<p align="center">
+  <a href="https://github.com/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/releases"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E5%8F%91%E5%B8%83%E7%89%88-2563eb?style=flat" alt="下载发布版" /></a>
+  <a href="docs/CONFIGURATION_GUIDE.md"><img src="https://img.shields.io/badge/%E9%85%8D%E7%BD%AE%E6%89%8B%E5%86%8C-64748b?style=flat" alt="配置手册" /></a>
+  <a href="docs/MIGRATION_AND_BUILD.md"><img src="https://img.shields.io/badge/%E6%9E%84%E5%BB%BA%E4%B8%8E%E8%BF%81%E7%A7%BB-64748b?style=flat" alt="构建与迁移" /></a>
+  <a href="https://www.mcmod.cn/class/25477.html"><img src="https://img.shields.io/badge/MC%E7%99%BE%E7%A7%91-64748b?style=flat" alt="MC百科" /></a>
+  <a href="https://modrinth.com/mod/kaleidoscope-world-liquor"><img src="https://img.shields.io/badge/Modrinth-64748b?style=flat" alt="Modrinth" /></a>
+</p>
 
 ---
 
@@ -36,7 +38,7 @@
 
 | 依赖项 | 类型 | 版本要求 | 说明 |
 | --- | --- | --- | --- |
-| [CraftEngine](https://github.com/Xiao-MoMi/craft-engine) | **必需前置** | `26.11` | 自定义方块、物品与资源包核心框架 |
+| [CraftEngine](https://github.com/Xiao-MoMi/craft-engine) | **必需前置** | `26.11+` | 自定义方块、物品与资源包核心框架 |
 | [KaleidoscopeCookery_Plugin](https://github.com/KaleidoscopePluginStudio/KaleidoscopeCookery_Plugin) | **必需前置** | **与本插件同版本**（如 `v26.12.14`） | 森罗物语厨房核心插件，提供共享库 `kaleidoscope-lib` |
 | [KaleidoscopeTavern_Plugin](https://github.com/KaleidoscopePluginStudio/KaleidoscopeTavern_Plugin) | **必需前置** | **与本插件同版本**（如 `v26.12.14`） | 基础酒馆插件（同装协作，**不再被本插件替换**） |
 | [KaleidoscopeClientEnhanced_Mod](https://github.com/KaleidoscopePluginStudio/KaleidoscopeClientEnhanced_Mod) | 可选增强 | MC `1.21–26.3` | 统一 Fabric 客户端增强模组（状态效果 HUD、方块注视卡片、反重力/水上行走预测与酒杯轮廓，无需 Fabric API） |
