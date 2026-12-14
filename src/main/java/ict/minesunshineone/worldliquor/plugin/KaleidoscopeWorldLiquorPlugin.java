@@ -27,6 +27,7 @@ import ict.minesunshineone.worldliquor.item.BrewAccelerator;
 import ict.minesunshineone.worldliquor.item.WorldLiquorBlockHud;
 import ict.minesunshineone.worldliquor.loot.LuckLoot;
 import ict.minesunshineone.worldliquor.recipe.FreezerRecipes;
+import ict.minesunshineone.worldliquor.recipe.IceTeaQuality;
 import ict.minesunshineone.worldliquor.recipe.WorldLiquorRecipeHub;
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
@@ -101,7 +102,7 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
 
     @Override
     protected int requiredLibApiLevel() {
-        return 7;
+        return 8;
     }
 
     @Override
@@ -306,6 +307,7 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
         super.onEnable();
         if (!isEnabled()) return;
         manage(FallbackGeneratedProviders.install(content));
+        manage(IceTeaQuality.register(this));
 
         registerTavernExtensions(tavernPlugin);
 
@@ -314,6 +316,7 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
 
         this.brewAccelerator = new BrewAccelerator(this);
         this.freezerRecipes = new FreezerRecipes(this);
+        net.kaleidoscope.lib.plugin.IntegrationStatus.register(this, "冷冻配方", () -> String.valueOf(freezerRecipes.all().size()));
         registerManagedParser(this.freezerRecipes);
         BlockBehaviors.register(Key.of("kaleidoscope_tavern:freezer"), (block, section) -> new FreezerBehavior(block, this));
         getServer().getPluginManager().registerEvents(new FreezerEvents(), this);

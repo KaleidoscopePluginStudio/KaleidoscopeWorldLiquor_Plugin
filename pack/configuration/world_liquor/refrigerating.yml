@@ -1,0 +1,8 @@
+kaleidoscope_chinesefood:freezer_recipes:
+  kaleidoscope_world_liquor:freezer/refrigerating/cool_tea:
+    mode: refrigerating
+    ingredients:
+      - smc:ice_tea
+    result: kaleidoscope_world_liquor:cool_tea
+    base_time: 1200
+    preserve_quality: kaleidoscope_tavern:brew_level

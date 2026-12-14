@@ -32,6 +32,7 @@ public final class FreezerRecipes extends ItemRecipeCatalog<FreezerRecipe, Freez
     protected Index compile(Map<Key, FreezerRecipe> source, IngredientSelectors selectors) {
         List<FreezerRecipe> active = new ArrayList<>();
         for (var recipe : source.values()) {
+            if (!selectors.available(recipe.result())) continue;
             var groups = selectors.resolve(recipe.ingredients());
             var carriers = selectors.resolve(recipe.carriers());
             if (groups.stream().anyMatch(Set::isEmpty) || (!recipe.carriers().isEmpty() && carriers.isEmpty())) continue;
