@@ -4,7 +4,8 @@
 
 <p align="center">
   <a href="https://github.com/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/actions/workflows/ci-release.yml"><img src="https://github.com/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/actions/workflows/ci-release.yml/badge.svg" alt="CI" /></a>
-  <img src="https://img.shields.io/badge/Repo-Private-475569" alt="Private Repo" />
+  <a href="https://github.com/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/releases"><img src="https://img.shields.io/github/v/release/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin?logo=github&label=Release&color=1bd96a" alt="Release" /></a>
+  <a href="https://github.com/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/releases"><img src="https://img.shields.io/github/downloads/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/total?logo=github&label=Downloads&color=6366f1" alt="Downloads" /></a>
   <a href="https://bstats.org/plugin/bukkit/KaleidoscopeWorldLiquorPlugin/36054"><img src="https://img.shields.io/bstats/servers/36054?label=bStats%20Servers&color=3b82f6" alt="bStats Servers" /></a>
   <a href="https://bstats.org/plugin/bukkit/KaleidoscopeWorldLiquorPlugin/36054"><img src="https://img.shields.io/bstats/players/36054?label=bStats%20Players&color=10b981" alt="bStats Players" /></a>
   <img src="https://img.shields.io/badge/Paper%20%2F%20Folia-1.21.1%E2%80%9326.3-orange" alt="Paper & Folia 1.21.1-26.3" />
@@ -73,10 +74,8 @@
   </a>
 </p>
 
----
-
 ## 版权、许可与致谢
 
 - **服务端移植维护**：[KaleidoscopePluginStudio](https://github.com/KaleidoscopePluginStudio)（`MineSunshineOne`）
 - **原版模组与版权归属**：[**森罗物语：世界名酒 (Kaleidoscope World Liquor)**](https://modrinth.com/mod/kaleidoscope-world-liquor) · 作者：`BmtUltra, Chenjdy, Bfxm` · [MC百科 #25477](https://www.mcmod.cn/class/25477.html)
-- **许可与隐私声明**：原版模组为 **`All Rights Reserved`**（闭源），原始归属与声明见 [`pack/licenses/WORLD_LIQUOR_NOTICE.txt`](pack/licenses/WORLD_LIQUOR_NOTICE.txt) 及产物 JAR 内 `licenses/`。本私有仓库仅用于内部学习、服务端适配与受控测试，**严禁公开再分发上游闭源资源**。
+- **许可与归属声明**：原版模组为 **`All Rights Reserved`**（原作者 `BmtUltra, Chenjdy, Bfxm`），上游模组名称、设定与素材版权归原作者所有，详细归属与移植说明见 [`pack/licenses/`](pack/licenses/) 及产物 JAR 内 `licenses/`。
