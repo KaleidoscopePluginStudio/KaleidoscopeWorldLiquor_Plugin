@@ -1,19 +1,25 @@
-<div align="center">
+<p align="center">
+  <img src="docs/assets/banner.jpg" alt="森罗物语 · 世界名酒" width="100%" />
+</p>
 
-<img src="docs/assets/banner.jpg" width="840" alt="森罗物语 · 世界名酒" />
+<p align="center">
+  <a href="https://github.com/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/actions/workflows/ci-release.yml"><img src="https://github.com/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/actions/workflows/ci-release.yml/badge.svg" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/Repo-Private-475569" alt="Private Repo" />
+  <a href="https://bstats.org/plugin/bukkit/KaleidoscopeWorldLiquorPlugin/36054"><img src="https://img.shields.io/bstats/servers/36054?label=bStats%20Servers&color=3b82f6" alt="bStats Servers" /></a>
+  <a href="https://bstats.org/plugin/bukkit/KaleidoscopeWorldLiquorPlugin/36054"><img src="https://img.shields.io/bstats/players/36054?label=bStats%20Players&color=10b981" alt="bStats Players" /></a>
+  <img src="https://img.shields.io/badge/Paper%20%2F%20Folia-1.21.1%E2%80%9326.3-orange" alt="Paper & Folia 1.21.1-26.3" />
+  <img src="https://img.shields.io/badge/CraftEngine-26.11%2B-4c8bf5" alt="CraftEngine 26.11+" />
+  <img src="https://img.shields.io/badge/Upstream-All%20Rights%20Reserved-d32f2f" alt="Upstream All Rights Reserved" />
+  <a href="https://qun.qq.com/universal-share/share?ac=1&authKey=rzHoizd0h%2BAuWJN7lwcG3o2ieMDa9maHpgJz%2FdN%2FHTm4il746sC%2FbXaWkqIcxLhv&busi_data=eyJncm91cENvZGUiOiI3MTM3NDc0NDMiLCJ0b2tlbiI6IlpJUnY3aDJqZG5nQW1wb1dTQ0NRQ1ZzeFdWTU9ORTZxS0JmWXNKa0kveDh0a2JKc1Q4TjdnaE1UbjJkTHAyejgiLCJ1aW4iOiI0MzQ5NTAxNzkifQ%3D%3D&data=dQuaM0mZNOJwbKHC59aPMnwt1lSEKDOqkdczg9aPVj1FAbnVqHm-IXs5e0Lc6XUWayEUNTlsURh2ZSFG4_76NA&svctype=4&tempid=h5_group_info"><img src="https://img.shields.io/badge/QQ%20%E4%BA%A4%E6%B5%81%E7%BE%A4-713747443-12B7F5?logo=tencentqq&logoColor=white" alt="QQ 交流群 713747443" /></a>
+</p>
 
-# 森罗物语 · 世界名酒（Kaleidoscope World Liquor）
-
-**基于 [CraftEngine](https://github.com/Xiao-MoMi/craft-engine) 的独立酒馆附属插件 · Minecraft 1.21.1–26.3 · Paper / Folia**
-
-![Private](https://img.shields.io/badge/Repo-Private-455A64?style=flat-square)
-[![Servers](https://img.shields.io/bstats/servers/36054?style=flat-square&label=Servers&color=1565C0)](https://bstats.org/plugin/bukkit/KaleidoscopeWorldLiquorPlugin/36054)
-[![Players](https://img.shields.io/bstats/players/36054?style=flat-square&label=Players&color=2E7D32)](https://bstats.org/plugin/bukkit/KaleidoscopeWorldLiquorPlugin/36054)
-[![QQ 群](https://img.shields.io/badge/QQ%E7%BE%A4-713747443-12B7F5?style=flat-square)](https://qun.qq.com/universal-share/share?ac=1&authKey=rzHoizd0h%2BAuWJN7lwcG3o2ieMDa9maHpgJz%2FdN%2FHTm4il746sC%2FbXaWkqIcxLhv&busi_data=eyJncm91cENvZGUiOiI3MTM3NDc0NDMiLCJ0b2tlbiI6IlpJUnY3aDJqZG5nQW1wb1dTQ0NRQ1ZzeFdWTU9ORTZxS0JmWXNKa0kveDh0a2JKc1Q4TjdnaE1UbjJkTHAyejgiLCJ1aW4iOiI0MzQ5NTAxNzkifQ%3D%3D&data=dQuaM0mZNOJwbKHC59aPMnwt1lSEKDOqkdczg9aPVj1FAbnVqHm-IXs5e0Lc6XUWayEUNTlsURh2ZSFG4_76NA&svctype=4&tempid=h5_group_info)
-
-[发布版](https://github.com/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/releases) · [配置手册](docs/CONFIGURATION_GUIDE.md) · [构建与迁移](docs/MIGRATION_AND_BUILD.md) · [bStats](https://bstats.org/plugin/bukkit/KaleidoscopeWorldLiquorPlugin/36054) · [QQ 群](https://qun.qq.com/universal-share/share?ac=1&authKey=rzHoizd0h%2BAuWJN7lwcG3o2ieMDa9maHpgJz%2FdN%2FHTm4il746sC%2FbXaWkqIcxLhv&busi_data=eyJncm91cENvZGUiOiI3MTM3NDc0NDMiLCJ0b2tlbiI6IlpJUnY3aDJqZG5nQW1wb1dTQ0NRQ1ZzeFdWTU9ORTZxS0JmWXNKa0kveDh0a2JKc1Q4TjdnaE1UbjJkTHAyejgiLCJ1aW4iOiI0MzQ5NTAxNzkifQ%3D%3D&data=dQuaM0mZNOJwbKHC59aPMnwt1lSEKDOqkdczg9aPVj1FAbnVqHm-IXs5e0Lc6XUWayEUNTlsURh2ZSFG4_76NA&svctype=4&tempid=h5_group_info) · [MC百科](https://www.mcmod.cn/class/25477.html) · [Modrinth](https://modrinth.com/mod/kaleidoscope-world-liquor)
-
-</div>
+<p align="center">
+  <a href="https://github.com/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/releases"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E5%8F%91%E5%B8%83%E7%89%88-2563eb?style=flat" alt="下载发布版" /></a>
+  <a href="docs/CONFIGURATION_GUIDE.md"><img src="https://img.shields.io/badge/%E9%85%8D%E7%BD%AE%E6%89%8B%E5%86%8C-64748b?style=flat" alt="配置手册" /></a>
+  <a href="docs/MIGRATION_AND_BUILD.md"><img src="https://img.shields.io/badge/%E6%9E%84%E5%BB%BA%E4%B8%8E%E8%BF%81%E7%A7%BB-64748b?style=flat" alt="构建与迁移" /></a>
+  <a href="https://www.mcmod.cn/class/25477.html"><img src="https://img.shields.io/badge/MC%E7%99%BE%E7%A7%91-64748b?style=flat" alt="MC百科" /></a>
+  <a href="https://modrinth.com/mod/kaleidoscope-world-liquor"><img src="https://img.shields.io/badge/Modrinth-64748b?style=flat" alt="Modrinth" /></a>
+</p>
 
 ---
 
