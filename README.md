@@ -18,6 +18,7 @@
   <a href="https://github.com/KaleidoscopePluginStudio/KaleidoscopeWorldLiquor_Plugin/releases"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E5%8F%91%E5%B8%83%E7%89%88-2563eb?style=flat" alt="下载发布版" /></a>
   <a href="docs/CONFIGURATION_GUIDE.md"><img src="https://img.shields.io/badge/%E9%85%8D%E7%BD%AE%E6%89%8B%E5%86%8C-64748b?style=flat" alt="配置手册" /></a>
   <a href="docs/MIGRATION_AND_BUILD.md"><img src="https://img.shields.io/badge/%E6%9E%84%E5%BB%BA%E4%B8%8E%E8%BF%81%E7%A7%BB-64748b?style=flat" alt="构建与迁移" /></a>
+  <a href="https://www.minebbs.com/resources/kaleidoscope-world-liquor.19375/"><img src="https://img.shields.io/badge/MineBBS-64748b?style=flat" alt="MineBBS" /></a>
   <a href="https://www.mcmod.cn/class/25477.html"><img src="https://img.shields.io/badge/MC%E7%99%BE%E7%A7%91-64748b?style=flat" alt="MC百科" /></a>
   <a href="https://modrinth.com/mod/kaleidoscope-world-liquor"><img src="https://img.shields.io/badge/Modrinth-64748b?style=flat" alt="Modrinth" /></a>
 </p>
