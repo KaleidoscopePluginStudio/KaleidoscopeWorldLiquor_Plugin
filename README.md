@@ -65,6 +65,14 @@
 - [配置与开发手册（`docs/CONFIGURATION_GUIDE.md`）](docs/CONFIGURATION_GUIDE.md) —— 目录结构、指令与 `config.yml`、`CabinetItems` `extend:` 机制、冰柜/玻璃酒柜/高脚凳/垂灯行为参数、配方与 21 种专属效果参考
 - [独立构建与旧合并版迁移指南（`docs/MIGRATION_AND_BUILD.md`）](docs/MIGRATION_AND_BUILD.md) —— 独立构建契约、同标签发布校验与旧合并版酒馆拆分迁移步骤
 
+## 统计数据
+
+<p align="center">
+  <a href="https://bstats.org/plugin/bukkit/KaleidoscopeWorldLiquorPlugin/36054">
+    <img src="https://bstats.org/signatures/bukkit/KaleidoscopeWorldLiquorPlugin.svg" alt="bStats 统计曲线" />
+  </a>
+</p>
+
 ---
 
 ## 版权、许可与致谢
