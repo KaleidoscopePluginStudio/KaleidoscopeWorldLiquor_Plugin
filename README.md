@@ -41,8 +41,8 @@
 | 依赖项 | 类型 | 版本要求 | 说明 |
 | --- | --- | --- | --- |
 | [CraftEngine](https://github.com/Xiao-MoMi/craft-engine) | **必需前置** | `26.11+` | 自定义方块、物品与资源包核心框架 |
-| [KaleidoscopeCookery_Plugin](https://github.com/KaleidoscopePluginStudio/KaleidoscopeCookery_Plugin) | **必需前置** | **与本插件同版本**（如 `v26.12.16`） | 森罗物语厨房核心插件，提供共享库 `kaleidoscope-lib` |
-| [KaleidoscopeTavern_Plugin](https://github.com/KaleidoscopePluginStudio/KaleidoscopeTavern_Plugin) | **必需前置** | **与本插件同版本**（如 `v26.12.16`） | 基础酒馆插件（同装协作，**不再被本插件替换**） |
+| [KaleidoscopeCookery_Plugin](https://github.com/KaleidoscopePluginStudio/KaleidoscopeCookery_Plugin) | **必需前置** | **与本插件同版本**（如 `v26.12.18`） | 森罗物语厨房核心插件，提供共享库 `kaleidoscope-lib` |
+| [KaleidoscopeTavern_Plugin](https://github.com/KaleidoscopePluginStudio/KaleidoscopeTavern_Plugin) | **必需前置** | **与本插件同版本**（如 `v26.12.18`） | 基础酒馆插件（同装协作，**不再被本插件替换**） |
 | [KaleidoscopeClientEnhanced_Mod](https://github.com/KaleidoscopePluginStudio/KaleidoscopeClientEnhanced_Mod) | 可选增强 | MC `1.21–26.3` | 统一 Fabric 客户端增强模组（状态效果 HUD、方块注视卡片、反重力/水上行走预测与酒杯轮廓，无需 Fabric API） |
 
 **安装方式（二选一）**：
