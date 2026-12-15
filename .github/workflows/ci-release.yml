@@ -158,7 +158,7 @@ jobs:
             'Kaleidoscope World Liquor' \
             "${{ steps.meta.outputs.version }}" \
             'pack.zip' \
-            '独立附属，必须与同版本 `KaleidoscopeCookeryPlugin`、`KaleidoscopeTavernPlugin` 及 `CraftEngine 26.11` 同装。升级前请停服备份并移出旧合并版 JAR 和旧合并资源目录。'
+            '独立附属，必须与同版本 `KaleidoscopeCookeryPlugin`、`KaleidoscopeTavernPlugin` 及 `CraftEngine` 同装。升级前请停服备份并移出旧合并版 JAR 和旧合并资源目录。'
 
       - name: Upload CI build artifacts
         uses: actions/upload-artifact@v4
