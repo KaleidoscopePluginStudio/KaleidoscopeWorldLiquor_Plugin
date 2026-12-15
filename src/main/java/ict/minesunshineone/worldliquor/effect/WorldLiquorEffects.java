@@ -168,7 +168,10 @@ final class WorldLiquorEffects implements Listener, AutoCloseable {
         if(custom.isPresent()) {
             var state=custom.get();
             if(state.isEmpty())return false;
-            if(state.behavior().getFirst(CropBlockBehavior.class)!=null||WorldLiquorRules.sourceCrop(state.owner().value().id().asString()))return true;
+            var crop = net.kaleidoscope.lib.block.CropRegistry.find(state);
+            if (crop != null) {
+                if (crop.bonusLoot() && crop.age().applyAsInt(state) >= 0) return true;
+            } else if (state.behavior().getFirst(CropBlockBehavior.class) != null) return true;
             for(Key tag:LOOT_TAGS)if(state.settings().tags().contains(tag))return true;
             return false;
         }
