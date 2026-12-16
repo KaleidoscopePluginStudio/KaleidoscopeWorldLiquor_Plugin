@@ -48,6 +48,7 @@ final class TreasureSense implements Listener,AutoCloseable {
         boolean begun;int last,lastChunkX,lastChunkZ;
         Session(Player player,net.momirealms.craftengine.core.entity.player.Player user) {this.player=player;this.user=user;}
         void display(Set<BlockPos> blocks,Set<Integer> cartIds) {
+            if (!effects.effectEnabled(EFFECT)) return;
             if(ClientEnhancedHandshake.instance().isEnhanced(player)) {
                 IntArrayList removed=null;
                 byte[] encoded=encodeEnhanced(blocks,cartIds);
@@ -136,7 +137,7 @@ final class TreasureSense implements Listener,AutoCloseable {
         if(row!=null && row.player==player) row.reset();
     }
     void tick(LivingEntity actor,int tick) {
-        if(closed || !(actor instanceof Player player) || !effects.has(player.getUniqueId(),EFFECT) || CraftEngine.instance().isReloading()) return;
+        if(closed || !(actor instanceof Player player) || !effects.active(player.getUniqueId(),EFFECT) || CraftEngine.instance().isReloading()) return;
         boolean enhanced=ClientEnhancedHandshake.instance().isEnhanced(player);
         if(!enhanced && outline==null) return;
         Session row=sessions.get(player.getUniqueId());
@@ -169,7 +170,7 @@ final class TreasureSense implements Listener,AutoCloseable {
             if(remaining.decrementAndGet()!=0) return;
             if (!SafeScheduler.runEntity(plugin, row.player, () -> {
                 try {
-                    if(closed || row.closed || failed.get() || row.version.get()!=version || !effects.has(row.player.getUniqueId(),EFFECT) || row.player.getWorld()!=world) return;
+                    if(closed || row.closed || failed.get() || row.version.get()!=version || !effects.active(row.player.getUniqueId(),EFFECT) || row.player.getWorld()!=world) return;
                     BlockPos current=new BlockPos((int)Math.floor(row.player.getX()),(int)Math.floor(row.player.getY()),(int)Math.floor(row.player.getZ()));
                     found.removeIf(block->!TreasureAccess.within(current,block));row.display(found,foundCarts);
                 } finally {row.scanning.set(false);}
@@ -179,7 +180,7 @@ final class TreasureSense implements Listener,AutoCloseable {
             int cx=(int)(keys[i]>>32),cz=(int)keys[i];
             Runnable work=()->{
                 try {
-                    if(!closed && !row.closed && row.version.get()==version && world.isChunkLoaded(cx,cz) && Bukkit.isOwnedByCurrentRegion(world,cx,cz)) {
+                    if(!closed && !row.closed && row.version.get()==version && effects.effectEnabled(EFFECT) && world.isChunkLoaded(cx,cz) && Bukkit.isOwnedByCurrentRegion(world,cx,cz)) {
                         found.addAll(TreasureAccess.scan(world,cx,cz,center));
                         if(enhanced) {
                             var chunk = world.getChunkAt(cx, cz, false);
@@ -231,7 +232,7 @@ final class TreasureSense implements Listener,AutoCloseable {
         out.write((value>>>8)&0xFF);
         out.write(value&0xFF);
     }
-    void changed(LivingEntity actor) {if(!effects.has(actor.getUniqueId(),EFFECT)) clear(actor);}
+    void changed(LivingEntity actor) {if(!effects.active(actor.getUniqueId(),EFFECT)) clear(actor);}
     void clear(LivingEntity actor) {Session row=sessions.get(actor.getUniqueId());if(row!=null && row.player==actor && sessions.remove(actor.getUniqueId(),row)) row.close();}
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void teleport(PlayerTeleportEvent event) {clear(event.getPlayer());}
     @EventHandler(priority=EventPriority.MONITOR) public void world(PlayerChangedWorldEvent event) {clear(event.getPlayer());}

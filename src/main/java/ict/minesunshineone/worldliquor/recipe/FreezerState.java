@@ -37,7 +37,7 @@ public final class FreezerState {
         return taken;
     }
     public boolean begin(FreezerRecipe recipe) {
-        if (!mutable() || !recipe.fluid().equals(fluid) || amount < recipe.amount()) return false;
+        if (!mutable() || !recipe.fluid().equals(fluid) || amount < recipe.amount() || !recipe.allowed()) return false;
         amount -= recipe.amount(); if (amount == 0) fluid = "";
         batch = recipe.batch(); remaining = recipe.ticks(); output = 0; return true;
     }

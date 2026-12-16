@@ -25,19 +25,22 @@ public final class IceTeaQuality implements ProcessingQuality.Provider {
         // Prefer the real bottle component. Do not clamp malformed values into a valid top grade.
         if (data.has(LEVEL)) {
             if (!data.has(LEVEL, PersistentDataType.INTEGER)) return -1;
-            return checked(data.get(LEVEL, PersistentDataType.INTEGER));
+            return transferGrade(data.get(LEVEL, PersistentDataType.INTEGER));
         }
         Object legacy = ItemStackUtils.wrap(input).getTagAsJava("BrewLevel");
-        return legacy == null ? 0 : checked(legacy);
+        return transferGrade(legacy == null ? 0 : legacy);
     }
 
-    private static int checked(Object value) {
-        return value instanceof Integer level && level >= 0 && level <= 6 ? level : -1;
+    // ProcessingQuality skips writes for grade 0. Use positive grades 1..7 to carry all
+    // seven brew levels, including unfermented tea, over the CE template's level 6.
+    private static int transferGrade(Object value) {
+        return value instanceof Integer level && level >= 0 && level <= 6 ? level + 1 : -1;
     }
 
     @Override public boolean write(ItemStack output, int grade) {
-        if (grade < 1 || grade > 6) return false;
-        DrinkData.quality(output, grade);
-        return DrinkData.quality(output) == grade;
+        if (grade < 1 || grade > 7) return false;
+        int level = grade - 1;
+        DrinkData.quality(output, level);
+        return DrinkData.quality(output) == level;
     }
 }

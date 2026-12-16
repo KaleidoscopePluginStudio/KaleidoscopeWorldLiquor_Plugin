@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import java.util.UUID;
 import java.util.stream.Collectors;
 import net.kaleidoscope.lib.compat.RegistryCompat;
 import net.kaleidoscope.lib.effect.EffectCategory;
@@ -12,6 +13,7 @@ import net.kaleidoscope.lib.effect.LivingEffects;
 import net.kaleidoscope.lib.effect.TrackedLivingEffect;
 import net.kaleidoscope.lib.hud.ClientEnhancedHandshake;
 import net.kaleidoscope.lib.plugin.AddonPlugin;
+import net.kaleidoscope.lib.plugin.FeatureSwitches;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -36,6 +38,7 @@ public final class WorldLiquorEffectManager extends LivingEffects implements Aut
             .filter(id -> !id.equals(CaptainGift.EFFECT) && !id.equals(ReverseGravity.EFFECT))
             .collect(Collectors.toUnmodifiableSet());
 
+    private final FeatureSwitches features;
     private final TrackedLivingEffect ohhYeYeProjection;
     private final CocktailRespawn cocktailRespawn;
     private final WorldLiquorMotion motion;
@@ -48,6 +51,7 @@ public final class WorldLiquorEffectManager extends LivingEffects implements Aut
 
     public WorldLiquorEffectManager(AddonPlugin plugin) {
         super(plugin, plugin.namespace());
+        this.features = plugin.features();
         this.ohhYeYeProjection = new TrackedLivingEffect(plugin, "ohh_ye_ye/tracked_v1");
         List<AutoCloseable> created = new ArrayList<>();
         try {
@@ -92,8 +96,24 @@ public final class WorldLiquorEffectManager extends LivingEffects implements Aut
         return FULL_IDS;
     }
 
+    // Keep the effect registry stable; only application, restoration and gameplay are gated.
+    @Override
+    public boolean effectEnabled(String id) {
+        return switch (id) {
+            case TreasureSense.EFFECT -> features.enabled("treasure-sense");
+            case HostileDetection.EFFECT -> features.enabled("hostile-detection");
+            case ReverseGravity.EFFECT -> features.enabled("reverse-gravity");
+            case CaptainGift.EFFECT -> features.enabled("water-walking");
+            default -> true;
+        };
+    }
+
+    boolean active(UUID actor, String id) {
+        return has(actor, id) && effectEnabled(id);
+    }
+
     public boolean captainGiftReady() {
-        return this.captain.ready();
+        return effectEnabled(CaptainGift.EFFECT) && this.captain.ready();
     }
 
     boolean predictsLiquorMotion(Player player) {
@@ -101,7 +121,7 @@ public final class WorldLiquorEffectManager extends LivingEffects implements Aut
     }
 
     public boolean reverseGravityReady() {
-        return this.reverse.ready();
+        return effectEnabled(ReverseGravity.EFFECT) && this.reverse.ready();
     }
 
     public boolean creativeFlightEnabled() {
@@ -129,7 +149,7 @@ public final class WorldLiquorEffectManager extends LivingEffects implements Aut
     }
 
     public int effectLevel(LivingEntity entity, String id) {
-        return amplifier(entity, id);
+        return effectEnabled(id) ? amplifier(entity, id) : -1;
     }
 
     public int luckAmplifier(LivingEntity entity) {
@@ -203,8 +223,17 @@ public final class WorldLiquorEffectManager extends LivingEffects implements Aut
                 ELBOW_KNOCKBACK * (amplifier(entity, "smc:elbow_strike") + 1));
     }
 
+    private void removeDisabled(LivingEntity entity, String id) {
+        if (!effectEnabled(id) && has(entity, id)) remove(entity, id);
+    }
+
     @Override
     protected void tick(LivingEntity entity, int tick) {
+        // LivingEffects defers removal to the end of this entity's frame, including HUD and PDC cleanup.
+        removeDisabled(entity, TreasureSense.EFFECT);
+        removeDisabled(entity, HostileDetection.EFFECT);
+        removeDisabled(entity, ReverseGravity.EFFECT);
+        removeDisabled(entity, CaptainGift.EFFECT);
         this.motion.tick(entity);
         this.creativeFlight.tick(entity);
         this.hostile.tick(entity);

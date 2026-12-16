@@ -3,6 +3,7 @@ package ict.minesunshineone.worldliquor.block;
 import ict.minesunshineone.tavern.api.StoolVariantExtension;
 import ict.minesunshineone.worldliquor.block.entity.WorldLiquorChairSeat;
 import ict.minesunshineone.worldliquor.compat.FixedChairWaterProperty;
+import ict.minesunshineone.worldliquor.plugin.KaleidoscopeWorldLiquorPlugin;
 import net.momirealms.craftengine.bukkit.util.BlockStateUtils;
 import net.momirealms.craftengine.core.block.BlockDefinition;
 import net.momirealms.craftengine.core.block.ImmutableBlockState;
@@ -16,6 +17,7 @@ import net.momirealms.craftengine.proxy.minecraft.world.level.LevelAccessorProxy
 import net.momirealms.craftengine.proxy.minecraft.world.level.material.FluidsProxy;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
 
 /**
  * Stool extension for World Liquor fixed-height bar stools ({@code kaleidoscope_world_liquor:bar_stool_*}).
@@ -59,6 +61,12 @@ public final class FixedChairExtension implements StoolVariantExtension {
     @Override
     public Object pickupBlock(Object block, Object[] args) {
         return WorldLiquorBlockBridge.INSTANCE.pickupFixedChairWater(args);
+    }
+
+    @Override
+    public boolean seatingEnabled(boolean hostEnabled) {
+        var plugin = JavaPlugin.getPlugin(KaleidoscopeWorldLiquorPlugin.class);
+        return plugin.isEnabled() && plugin.features().enabled("furniture-seating");
     }
 
     @Override

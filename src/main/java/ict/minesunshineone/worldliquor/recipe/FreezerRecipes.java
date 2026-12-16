@@ -1,6 +1,7 @@
 package ict.minesunshineone.worldliquor.recipe;
 
 import java.util.*;
+import net.kaleidoscope.lib.recipe.CraftingPolicy;
 import net.kaleidoscope.lib.recipe.FluidRecipeIndex;
 import net.kaleidoscope.lib.plugin.AddonPlugin;
 import net.kaleidoscope.lib.recipe.IngredientSelectors;
@@ -8,15 +9,18 @@ import net.kaleidoscope.lib.recipe.ItemRecipeCatalog;
 import net.momirealms.craftengine.core.plugin.config.ConfigSection;
 import net.momirealms.craftengine.core.util.Key;
 
-public final class FreezerRecipes extends ItemRecipeCatalog<FreezerRecipe, FreezerRecipes.Index> {
+public final class FreezerRecipes extends ItemRecipeCatalog<FreezerRecipe, FreezerRecipes.Index> implements net.kaleidoscope.lib.recipe.GameplayCatalog.Recipes {
     record Index(List<FreezerRecipe> all, FluidRecipeIndex<FreezerRecipe> byInput) {
         Index(List<FreezerRecipe> recipes) {
             this(List.copyOf(recipes), new FluidRecipeIndex<>(recipes, FreezerRecipe::fluid, recipe -> recipe.ingredients().size()));
         }
     }
 
+    private final AddonPlugin plugin;
+
     public FreezerRecipes(AddonPlugin plugin) {
         super(plugin, "kaleidoscope_tavern:freezer_recipes", "tavern world liquor freezer recipes", new Index(List.of()));
+        this.plugin = plugin;
     }
 
     @Override
@@ -42,12 +46,15 @@ public final class FreezerRecipes extends ItemRecipeCatalog<FreezerRecipe, Freez
         return new Index(active);
     }
 
-    public long version() { return revision(); }
-    public List<FreezerRecipe> all() { return index().all(); }
+    public long version() { return revision() + plugin.contentGeneration(); }
+    public List<FreezerRecipe> all() {
+        var recipes = index().all();
+        return CraftingPolicy.restricted() ? recipes.stream().filter(FreezerRecipe::allowed).toList() : recipes;
+    }
 
     public FreezerRecipe match(String fluid, int amount, List<String> inputs) {
         for (var recipe : index().byInput().candidates(fluid, inputs.size())) {
-            if (recipe.matches(fluid, amount, inputs)) return recipe;
+            if (recipe.matches(fluid, amount, inputs)) return recipe.allowed() ? recipe : null;
         }
         return null;
     }

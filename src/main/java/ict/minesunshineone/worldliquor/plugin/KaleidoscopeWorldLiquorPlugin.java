@@ -102,7 +102,7 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
 
     @Override
     protected int requiredLibApiLevel() {
-        return 8;
+        return 10;
     }
 
     @Override
@@ -315,6 +315,7 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
         getServer().getPluginManager().registerEvents(this.glasswareClientShapes, this);
 
         this.brewAccelerator = new BrewAccelerator(this);
+        this.brewAccelerator.reloadConfig();
         this.freezerRecipes = new FreezerRecipes(this);
         net.kaleidoscope.lib.plugin.IntegrationStatus.register(this, "冷冻配方", () -> String.valueOf(freezerRecipes.all().size()));
         registerManagedParser(this.freezerRecipes);
@@ -343,6 +344,8 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
     }
 
     private void registerTavernExtensions(KaleidoscopeTavernPlugin tavernPlugin) {
+        manage(tavernPlugin.effectProfiles().registerFoodSwitches(namespace(), features()));
+        manage(tavernPlugin.effectProfiles().registerFoodSwitches("smc", features()));
         if (this.sourceDrinkEffects != null) {
             manage(tavernPlugin.registerLegacySecondProfile(this.sourceDrinkEffects::matches));
         }
@@ -416,6 +419,7 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
     @Override
     public void reloadConfig() {
         super.reloadConfig();
+        if (this.brewAccelerator != null) this.brewAccelerator.reloadConfig();
         if (this.effects != null) {
             this.effects.reloadConfig();
         }

@@ -96,8 +96,8 @@ public final class FreezerController extends BlockEntityController {
     }
     public ItemStack previewMatchedOutput() {
         if (!owned() || !state.mutable()) return ItemStack.empty();
-        if (matchDirty) match();
-        if (matched == null) return ItemStack.empty();
+        match();
+        if (matched == null || !matched.allowed()) return ItemStack.empty();
         ItemStack result = Items.create(matched.result(), matched.count());
         return result == null ? ItemStack.empty() : result;
     }
@@ -123,14 +123,16 @@ public final class FreezerController extends BlockEntityController {
         int filled=state.fill(fluid,amount,simulate); if (!simulate && filled>0) changed(); return filled;
     }
     private void match() {
-        if (!matchDirty || !state.mutable()) return;
+        if (!state.mutable() || (!matchDirty && recipeVersion == plugin.freezerRecipes().version())) return;
         List<String> ids=new ArrayList<>(); for (ItemStack item:inputs) if (!item.isEmpty()) ids.add(Items.id(item));
         matched=plugin.freezerRecipes().match(state.fluid(),state.amount(),ids); matchDirty=false;
     }
     private boolean begin() {
         if (!state.mutable()) return false;
-        match(); if (matched==null) return false;
+        match(); if (matched==null || !matched.allowed()) { matched=null; return false; }
         ItemStack result=Items.create(matched.result(),1); if (result==null) { matched=null; return false; }
+        // The batch owns its ingredients and fluid from begin onwards, including on disk.
+        // Never gate tick/take or a reload would strand an already paid-for product.
         if (!state.begin(matched)) return false;
         product=result; Arrays.fill(inputs,ItemStack.empty()); changed(); set(false); return true;
     }

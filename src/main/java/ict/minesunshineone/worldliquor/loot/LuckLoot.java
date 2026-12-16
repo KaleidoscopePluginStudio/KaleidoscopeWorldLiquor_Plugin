@@ -69,7 +69,7 @@ public final class LuckLoot extends RetainingSectionParser implements Listener,A
     public void install() {
         hook=new NativeLootGeneration(getClass().getClassLoader(),this::handle);
     }
-    public boolean ready() { return !closed && hook!=null && Float.isFinite(chance) && plugin.isEnabled() && !CraftEngine.instance().isReloading(); }
+    public boolean ready() { return !closed && hook!=null && Float.isFinite(chance) && plugin.isEnabled() && plugin.features().enabled("luck-bonus-loot") && !CraftEngine.instance().isReloading(); }
     @Override public Key type() { return Key.of("kaleidoscope_tavern:world_liquor_loot"); }
     @Override public String[] sectionId() { return new String[]{type().asString()}; }
     @Override public LoadingStage loadingStage() { return stage; }
