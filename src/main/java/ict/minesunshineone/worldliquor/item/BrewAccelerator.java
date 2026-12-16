@@ -1,5 +1,7 @@
 package ict.minesunshineone.worldliquor.item;
 
+import net.kaleidoscope.lib.recipe.ItemPolicy;
+
 import ict.minesunshineone.worldliquor.effect.WorldLiquorEffectBridge;
 import ict.minesunshineone.worldliquor.plugin.KaleidoscopeWorldLiquorPlugin;
 import ict.minesunshineone.tavern.block.entity.BarrelController;
@@ -10,6 +12,7 @@ import io.papermc.paper.event.server.ServerResourcesReloadedEvent;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import org.bukkit.*;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.*;
@@ -21,11 +24,29 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.AnvilInventory;
 import org.bukkit.inventory.meta.EnchantmentStorageMeta;
 
-/** The native book remains intact; its native item cooldown group owns the 2400-tick limit. */
+/** The native book remains intact; the native item cooldown group owns the delay. */
 public final class BrewAccelerator implements Listener {
     public static final String ID="kaleidoscope_world_liquor:brew_accelerator";
     private final KaleidoscopeWorldLiquorPlugin plugin;
     private volatile Enchantment enchantment;
+    private static final int DEFAULT_COOLDOWN = 2400;
+    private volatile int cooldownTicks = DEFAULT_COOLDOWN;
+
+    public void reloadConfig() {
+        try {
+            cooldownTicks = readCooldown(plugin.getConfig());
+        } catch (IllegalArgumentException error) {
+            plugin.getLogger().warning("config.yml: " + error.getMessage() + "，保留上次设置");
+        }
+    }
+
+    static int readCooldown(ConfigurationSection config) {
+        Object raw = config.get("brew-accelerator.cooldown-ticks", DEFAULT_COOLDOWN);
+        if ((config.get("brew-accelerator") == null || config.isConfigurationSection("brew-accelerator"))
+                && raw instanceof Integer ticks && ticks >= 0 && ticks <= 53_568_000) return ticks;
+        throw new IllegalArgumentException("brew-accelerator.cooldown-ticks 必须为 0–53568000 的整数");
+    }
+
     public BrewAccelerator(KaleidoscopeWorldLiquorPlugin plugin) {this.plugin=plugin;bind();plugin.getServer().getPluginManager().registerEvents(this,plugin);}
     private void bind() {enchantment=RegistryAccess.registryAccess().getRegistry(RegistryKey.ENCHANTMENT).get(Key.key(ID));}
     @EventHandler(priority=EventPriority.MONITOR) public void reload(ServerResourcesReloadedEvent event) {bind();}
@@ -33,6 +54,9 @@ public final class BrewAccelerator implements Listener {
     public boolean matches(ItemStack item) {
         Enchantment current=enchantment;
         return current!=null && item!=null && item.getType()==Material.ENCHANTED_BOOK && item.getItemMeta() instanceof EnchantmentStorageMeta meta && meta.getStoredEnchantLevel(current)>0;
+    }
+    private boolean enabled() {
+        return plugin.isEnabled() && plugin.features().enabled("brew-accelerator-book");
     }
     private boolean cooling(Player player,ItemStack book) {
         if(!WorldLiquorEffectBridge.INSTANCE.hasItemCooldown(player,book)) return false;
@@ -42,22 +66,23 @@ public final class BrewAccelerator implements Listener {
     @EventHandler(priority=EventPriority.LOWEST)
     public void cooldown(PlayerInteractEvent event) {
         Player player=event.getPlayer();ItemStack book=event.getItem();
-        if(!plugin.isEnabled() || event.getHand()!=EquipmentSlot.HAND || event.getAction()!=Action.RIGHT_CLICK_BLOCK
+        if(!enabled() || !ItemPolicy.special(book) || event.getHand()!=EquipmentSlot.HAND || event.getAction()!=Action.RIGHT_CLICK_BLOCK
                 || !Bukkit.isOwnedByCurrentRegion(player) || !matches(book)) return;
         var actor=BukkitAdaptor.adapt(player);
         if(actor==null || actor.isFakePlayer()) return;
         if(cooling(player,book)) {event.setUseInteractedBlock(Event.Result.DENY);event.setUseItemInHand(Event.Result.DENY);}
     }
     public boolean use(Player player,BarrelController barrel,Location clicked) {
-        if(!plugin.isEnabled() || !Bukkit.isOwnedByCurrentRegion(player)) return false;
-        ItemStack book=player.getInventory().getItemInMainHand();if(!matches(book)) return false;
+        if(!enabled() || !Bukkit.isOwnedByCurrentRegion(player)) return false;
+        ItemStack book=player.getInventory().getItemInMainHand();if(!matches(book)||!ItemPolicy.special(book)) return false;
         var actor=BukkitAdaptor.adapt(player);if(actor==null || actor.isFakePlayer()) return false;
         if(cooling(player,book)) return true;
         var result=barrel.accelerate();
         if(result!=BarrelController.Acceleration.APPLIED) {
             player.sendActionBar(Component.translatable("message.kaleidoscope_world_liquor.brew_accelerator."+(result==BarrelController.Acceleration.MAXIMUM?"max_level":"not_brewing")));return true;
         }
-        WorldLiquorEffectBridge.INSTANCE.setItemCooldown(player,book,2400);
+        int ticks = cooldownTicks;
+        if (ticks > 0) WorldLiquorEffectBridge.INSTANCE.setItemCooldown(player, book, ticks);
         player.getWorld().playSound(clicked,Sound.BLOCK_ENCHANTMENT_TABLE_USE,SoundCategory.BLOCKS,1,1.2f);
         player.sendActionBar(Component.translatable("message.kaleidoscope_world_liquor.brew_accelerator.success",Component.text(barrel.quality())));return true;
     }

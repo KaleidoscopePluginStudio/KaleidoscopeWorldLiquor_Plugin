@@ -3,6 +3,8 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/absolut_vodka
     data:
+      pdc:
+        kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white>绝对伏特加
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
@@ -63,6 +65,8 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bacardi_carta_blanca
     data:
+      pdc:
+        kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white>百加得白朗姆
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
@@ -123,6 +127,8 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bamboo_leaf_green_liquor
     data:
+      pdc:
+        kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white>竹叶青
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
@@ -183,6 +189,8 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bombay_sapphire_gin
     data:
+      pdc:
+        kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white>孟买蓝宝石金酒
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
@@ -243,6 +251,8 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/cool_tea
     data:
+      pdc:
+        kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white>劲凉冰红茶
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
@@ -303,6 +313,8 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/dassai
     data:
+      pdc:
+        kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white>獺祭
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
@@ -363,6 +375,8 @@ items:
     material: minecraft:paper
     model: smc:item/ice_tea
     data:
+      pdc:
+        kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white>冰红茶
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
@@ -423,6 +437,8 @@ items:
     material: minecraft:paper
     model: smc:item/friends_drink
     data:
+      pdc:
+        kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white>朋友的酒
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
@@ -483,6 +499,8 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/jack_daniel
     data:
+      pdc:
+        kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white>杰克丹尼
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
@@ -543,6 +561,8 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/johnnie_walker
     data:
+      pdc:
+        kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white>尊尼获加
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
@@ -603,6 +623,8 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/kwas_chlebowy
     data:
+      pdc:
+        kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white>格瓦斯
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
@@ -662,6 +684,8 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/lafite_1982
     data:
+      pdc:
+        kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white>拉菲1982
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
@@ -722,6 +746,8 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/maotai
     data:
+      pdc:
+        kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white>飞天茅台
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
@@ -782,6 +808,8 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/pina_colada
     data:
+      pdc:
+        kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white>马利宝椰子朗姆酒
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
@@ -842,6 +870,8 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/skyy_vodka
     data:
+      pdc:
+        kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white>深蓝伏特加
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
@@ -902,6 +932,8 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/smirnoff_red_vodka
     data:
+      pdc:
+        kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white>斯米诺红牌伏特加
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
@@ -962,6 +994,8 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/sour_plum
     data:
+      pdc:
+        kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white>酸梅汤
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
@@ -1022,6 +1056,8 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/spiryt_vodka
     data:
+      pdc:
+        kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white>生命之水96
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
@@ -1082,6 +1118,8 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/strongbow
     data:
+      pdc:
+        kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white>诗庄堡
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>

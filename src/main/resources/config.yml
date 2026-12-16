@@ -1,3 +1,24 @@
+# 本目录的 items.yml、effects.yml、recipes.yml 分别控制单件物品、食用效果和配方。
+# 首次加载 CE 后自动生成，升级只追加新 ID。修改这三份文件后执行 /ce reload all。
+# 玩法开关：旧配置缺项默认开启。除标明需重启的项目外，修改后执行 /ce reload all。
+features:
+  # 允许用酿造加速附魔书加速酒桶；不影响管理员命令、自然酿造和铁砧限制。
+  brew-accelerator-book: true
+  # 世界名酒和联动回退酒的饮用、溅射效果；与基础酒馆独立，不改原版物品组件。
+  food-effects: true
+  # 宝藏感知和相关高亮。
+  treasure-sense: true
+  # 敌对生物探测和高亮。
+  hostile-detection: true
+  # 反重力及对应移动预测。
+  reverse-gravity: true
+  # 水上行走及对应碰撞预测。
+  water-walking: true
+  # 幸运效果的额外战利品抽取，不更改普通掉落。
+  luck-bonus-loot: true
+  # 世界名酒固定椅入座，与基础酒馆独立。
+  furniture-seating: true
+
 # 世界名酒专属配置
 world_liquor:
   # 是否启用「那个，我也想喝喝看」（kaleidoscope_world_liquor:creative_flight，饮用嗨棒获得 30 秒）的创造模式飞行能力。
@@ -8,3 +29,7 @@ world_liquor:
 # bStats 匿名统计 (https://bstats.org/plugin/bukkit/KaleidoscopeWorldLiquorPlugin/36054)
 metrics:
   enabled: true
+
+# 玩法参数（时间均按对应键名标注的单位）
+brew-accelerator:
+  cooldown-ticks: 2400  # 0 不新增冷却；不影响管理员命令
