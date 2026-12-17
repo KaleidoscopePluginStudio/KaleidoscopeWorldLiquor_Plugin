@@ -1,10 +1,10 @@
 categories:
   kaleidoscope_world_liquor:world_liquor:
     priority: 19
-    name: <!i><gold>森罗物语：世界名酒
+    name: <!i><gold><lang:category.kaleidoscope_world_liquor.world_liquor>
     icon: kaleidoscope_world_liquor:maotai
     lore:
-      - <!i><gray>世界名酒扩展（依赖森罗酒馆）
+      - <!i><gray><lang:tooltip.kaleidoscope_world_liquor.world_liquor.requires_tavern>
     list:
       - '#kaleidoscope_world_liquor:drinks'
       - '#kaleidoscope_world_liquor:furniture'
@@ -12,7 +12,7 @@ categories:
       - '#kaleidoscope_world_liquor:paintings'
   kaleidoscope_world_liquor:drinks:
     hidden: true
-    name: <!i><white>世界名酒与饮品
+    name: <!i><white><lang:category.kaleidoscope_world_liquor.drinks>
     icon: kaleidoscope_world_liquor:maotai
     list:
       - kaleidoscope_world_liquor:maotai
@@ -50,7 +50,7 @@ categories:
       - kaleidoscope_world_liquor:custom_record
   kaleidoscope_world_liquor:furniture:
     hidden: true
-    name: <!i><white>酒馆家具扩展
+    name: <!i><white><lang:category.kaleidoscope_world_liquor.furniture>
     icon: kaleidoscope_world_liquor:freezer
     list:
       - kaleidoscope_world_liquor:freezer
@@ -66,7 +66,7 @@ categories:
       - kaleidoscope_world_liquor:cherry_cellar_cabinet
   kaleidoscope_world_liquor:bar_stools:
     hidden: true
-    name: <!i><white>高脚方凳
+    name: <!i><white><lang:category.kaleidoscope_world_liquor.bar_stools>
     icon: kaleidoscope_world_liquor:bar_stool_white
     list:
       - kaleidoscope_world_liquor:bar_stool_white
@@ -87,7 +87,7 @@ categories:
       - kaleidoscope_world_liquor:bar_stool_pink
   kaleidoscope_world_liquor:paintings:
     hidden: true
-    name: <!i><white>扩展挂画
+    name: <!i><white><lang:category.kaleidoscope_world_liquor.paintings>
     icon: kaleidoscope_tavern:dream_painting
     list:
       - kaleidoscope_tavern:dream_painting

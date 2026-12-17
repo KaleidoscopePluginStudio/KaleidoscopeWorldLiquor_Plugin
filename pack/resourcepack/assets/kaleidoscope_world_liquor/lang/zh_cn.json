@@ -224,5 +224,11 @@
   "advancements.kaleidoscope_world_liquor.collect_all_liquor.description": "收集全部名酒",
   "advancements.kaleidoscope_twilight.collect_all_twilight_snack.title": "孤独摇滚",
   "advancements.kaleidoscope_twilight.collect_all_twilight_snack.description": "集齐波奇布丁、喜多夹心脆、凉山田筒、妙脆角！",
-  "config.jade.plugin_kaleidoscope_world_liquor.freezer_fluid": "冰柜牛奶流体渲染"
+  "config.jade.plugin_kaleidoscope_world_liquor.freezer_fluid": "冰柜牛奶流体渲染",
+  "category.kaleidoscope_world_liquor.world_liquor": "森罗物语：世界名酒",
+  "tooltip.kaleidoscope_world_liquor.world_liquor.requires_tavern": "世界名酒扩展（依赖森罗酒馆）",
+  "category.kaleidoscope_world_liquor.drinks": "世界名酒与饮品",
+  "category.kaleidoscope_world_liquor.furniture": "酒馆家具扩展",
+  "category.kaleidoscope_world_liquor.bar_stools": "高脚方凳",
+  "category.kaleidoscope_world_liquor.paintings": "扩展挂画"
 }
