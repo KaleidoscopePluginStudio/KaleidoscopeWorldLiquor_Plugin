@@ -2,7 +2,7 @@ items:
   kaleidoscope_world_liquor:freezer:
     material: minecraft:paper
     data:
-      item_name: <!i><white>冰柜
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     model: kaleidoscope_world_liquor:item/freezer
@@ -23,7 +23,7 @@ items:
     material: minecraft:apple
     model: kaleidoscope_twilight:item/liangshan_ice_cone
     data:
-      item_name: <!i><white>凉山田筒
+      item_name: <!i><white><lang:item.kaleidoscope_twilight.liangshan_ice_cone>
       lore:
         - <dark_gray><italic><lang:item.kaleidoscope_twilight.liangshan_ice_cone.tooltip>
       components:
@@ -73,7 +73,7 @@ items:
     material: minecraft:apple
     model: kaleidoscope_twilight:item/kita_stuffed_crisp
     data:
-      item_name: <!i><white>喜多夹心脆
+      item_name: <!i><white><lang:item.kaleidoscope_twilight.kita_stuffed_crisp>
       lore:
         - <dark_gray><italic><lang:item.kaleidoscope_twilight.kita_stuffed_crisp.tooltip>
       components:
@@ -123,7 +123,7 @@ items:
     material: minecraft:apple
     model: kaleidoscope_twilight:item/pochi_pudding
     data:
-      item_name: <!i><white>波奇布丁
+      item_name: <!i><white><lang:item.kaleidoscope_twilight.pochi_pudding>
       lore:
         - <dark_gray><italic><lang:item.kaleidoscope_twilight.pochi_pudding.tooltip>
       components:
@@ -180,7 +180,7 @@ items:
     material: minecraft:apple
     model: kaleidoscope_twilight:item/magic_crispy_corner
     data:
-      item_name: <!i><white>妙脆角
+      item_name: <!i><white><lang:item.kaleidoscope_twilight.magic_crispy_corner>
       lore:
         - <dark_gray><italic><lang:item.kaleidoscope_twilight.magic_crispy_corner.tooltip>
       components:

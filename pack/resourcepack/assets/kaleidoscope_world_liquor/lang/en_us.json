@@ -221,5 +221,11 @@
   "advancements.kaleidoscope_world_liquor.collect_all_liquor.description": "Collect all liquors",
   "advancements.kaleidoscope_twilight.collect_all_twilight_snack.title": "Bocchi the Rock!",
   "advancements.kaleidoscope_twilight.collect_all_twilight_snack.description": "Collect Bocchi Pudding, Kita Stuffed Crisp, Yamada Ryō Cone, and Magical Crispy Horn!",
-  "config.jade.plugin_kaleidoscope_world_liquor.freezer_fluid": "Freezer Tank Fluid Render"
+  "config.jade.plugin_kaleidoscope_world_liquor.freezer_fluid": "Freezer Tank Fluid Render",
+  "category.kaleidoscope_world_liquor.world_liquor": "Kaleidoscope: World Liquor",
+  "tooltip.kaleidoscope_world_liquor.world_liquor.requires_tavern": "World Liquor expansion (requires Kaleidoscope Tavern)",
+  "category.kaleidoscope_world_liquor.drinks": "World Liquor and Drinks",
+  "category.kaleidoscope_world_liquor.furniture": "Tavern Furniture",
+  "category.kaleidoscope_world_liquor.bar_stools": "Square Bar Stools",
+  "category.kaleidoscope_world_liquor.paintings": "Additional Paintings"
 }
