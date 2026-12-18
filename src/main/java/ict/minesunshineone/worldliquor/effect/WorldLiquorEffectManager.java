@@ -23,7 +23,7 @@ import org.bukkit.entity.Player;
  * Registers all effects into {@link net.kaleidoscope.lib.effect.EffectService} automatically.
  */
 public final class WorldLiquorEffectManager extends LivingEffects implements AutoCloseable {
-    public static final double ELBOW_KNOCKBACK = 1.0;
+    public static final double ELBOW_KNOCKBACK = 0.25;
     private static final Attribute ATTACK_KNOCKBACK = Objects.requireNonNull(
             RegistryCompat.attribute("attack_knockback", "generic.attack_knockback"),
             "Cannot resolve Bukkit attribute: attack_knockback");
@@ -39,6 +39,9 @@ public final class WorldLiquorEffectManager extends LivingEffects implements Aut
             .collect(Collectors.toUnmodifiableSet());
 
     private final FeatureSwitches features;
+    private volatile LiquorBalance balance;
+
+    LiquorBalance balance() { return balance; }
     private final TrackedLivingEffect ohhYeYeProjection;
     private final CocktailRespawn cocktailRespawn;
     private final WorldLiquorMotion motion;
@@ -52,6 +55,7 @@ public final class WorldLiquorEffectManager extends LivingEffects implements Aut
     public WorldLiquorEffectManager(AddonPlugin plugin) {
         super(plugin, plugin.namespace());
         this.features = plugin.features();
+        this.balance = LiquorBalance.DEFAULTS.reload(plugin);
         this.ohhYeYeProjection = new TrackedLivingEffect(plugin, "ohh_ye_ye/tracked_v1");
         List<AutoCloseable> created = new ArrayList<>();
         try {
@@ -129,6 +133,11 @@ public final class WorldLiquorEffectManager extends LivingEffects implements Aut
     }
 
     public void reloadConfig() {
+        LiquorBalance previous = balance;
+        balance = previous.reload(plugin);
+        if (previous.elbowPerLevel() != balance.elbowPerLevel() || previous.elbowCap() != balance.elbowCap()) {
+            refreshActiveEffects();
+        }
         this.creativeFlight.reloadConfig();
     }
 
@@ -157,8 +166,16 @@ public final class WorldLiquorEffectManager extends LivingEffects implements Aut
     }
 
     public static void addTooltipBonuses(String id, int amplifier, List<EffectTooltipText.Bonus> bonuses) {
+        addTooltipBonuses(LiquorBalance.DEFAULTS, id, amplifier, bonuses);
+    }
+
+    public void addConfiguredBonuses(String id, int amplifier, List<EffectTooltipText.Bonus> bonuses) {
+        addTooltipBonuses(balance, id, amplifier, bonuses);
+    }
+
+    private static void addTooltipBonuses(LiquorBalance policy, String id, int amplifier, List<EffectTooltipText.Bonus> bonuses) {
         if ("smc:elbow_strike".equals(id)) {
-            bonuses.add(new EffectTooltipText.Bonus("attribute.name.attack_knockback", ELBOW_KNOCKBACK * (amplifier + 1), 0));
+            bonuses.add(new EffectTooltipText.Bonus("attribute.name.attack_knockback", policy.elbow(amplifier), 0));
         }
     }
 
@@ -220,7 +237,7 @@ public final class WorldLiquorEffectManager extends LivingEffects implements Aut
         this.reverse.changed(entity);
         this.creativeFlight.changed(entity);
         attribute(entity, ATTACK_KNOCKBACK, "world_liquor_elbow_strike",
-                ELBOW_KNOCKBACK * (amplifier(entity, "smc:elbow_strike") + 1));
+                balance.elbow(amplifier(entity, "smc:elbow_strike")));
     }
 
     private void removeDisabled(LivingEntity entity, String id) {
@@ -238,7 +255,11 @@ public final class WorldLiquorEffectManager extends LivingEffects implements Aut
         this.creativeFlight.tick(entity);
         this.hostile.tick(entity);
         this.treasure.tick(entity, tick);
-        WorldLiquorEffects.continuousHeal(entity, amplifier(entity, WorldLiquorEffects.CONTINUOUS_HEAL));
+        LiquorBalance policy = balance;
+        if (tick % policy.healInterval() == 0) {
+            float amount = policy.heal(amplifier(entity, WorldLiquorEffects.CONTINUOUS_HEAL));
+            if (amount > 0) WorldLiquorEffects.continuousHeal(entity, amount);
+        }
     }
 
     @Override

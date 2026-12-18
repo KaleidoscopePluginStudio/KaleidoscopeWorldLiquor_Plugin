@@ -41,11 +41,10 @@ final class WorldLiquorEffects implements Listener, AutoCloseable {
     }
     private int level(LivingEntity entity,String id) { return effects.effectLevel(entity,id); }
 
-    static void continuousHeal(LivingEntity entity,int amplifier) {
-        if (amplifier<0) return;
+    static void continuousHeal(LivingEntity entity, float amount) {
         var max=entity.getAttribute(MAX_HEALTH);
         if (max!=null && WorldLiquorRules.shouldContinuouslyHeal((float)entity.getHealth(),(float)max.getValue())) {
-            entity.heal(WorldLiquorRules.continuousHealAmount(amplifier),EntityRegainHealthEvent.RegainReason.CUSTOM);
+            entity.heal(amount,EntityRegainHealthEvent.RegainReason.CUSTOM);
         }
     }
 
@@ -117,7 +116,7 @@ final class WorldLiquorEffects implements Listener, AutoCloseable {
         }
         if (tequila>=0) {
             var maxHealth=target.getAttribute(MAX_HEALTH);
-            if (maxHealth!=null) damage=Math.min(damage,WorldLiquorRules.damageCap((float)maxHealth.getValue(),tequila));
+            if (maxHealth!=null) damage=Math.min(damage,WorldLiquorRules.damageCap((float) maxHealth.getValue(), tequila, (float) effects.balance().tequilaFloor()));
         }
         if (damage==before) return;
         var modifier=event.isApplicable(EntityDamageEvent.DamageModifier.MAGIC)?EntityDamageEvent.DamageModifier.MAGIC:EntityDamageEvent.DamageModifier.BASE;
@@ -136,6 +135,7 @@ final class WorldLiquorEffects implements Listener, AutoCloseable {
     }
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
     public void mobDrops(EntityDeathEvent event) {
+        if (event.getEntity() instanceof Player) return;
         Entity causing=event.getDamageSource().getCausingEntity();
         if (!(causing instanceof LivingEntity attacker)) return;
         int amplifier=level(attacker,PREFIX+"treasure_guide");

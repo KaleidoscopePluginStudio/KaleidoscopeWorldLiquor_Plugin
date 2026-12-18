@@ -3,6 +3,9 @@ package ict.minesunshineone.worldliquor.effect;
 /** Source formulas operate after armor/resistance and before absorption. */
 public final class WorldLiquorRules {
     private WorldLiquorRules() { }
+    public static double elbowKnockback(int amplifier) {
+        return LiquorBalance.DEFAULTS.elbow(amplifier);
+    }
     public static double criticalChance(int amplifier) { return Math.min(1, .2+amplifier*.1); }
     // Round to the source DamageContainer float before comparing with absorption.
     public static float criticalDamage(float damage) { return damage*1.5f; }
@@ -17,7 +20,7 @@ public final class WorldLiquorRules {
     public static float explosionPower(int amplifier) { return 3f+amplifier; }
     public static float doubleDamageChance(int amplifier) { return .2f+amplifier*.2f; }
     public static float doubleDamage(float damage) { return damage*2f; }
-    public static float continuousHealAmount(int amplifier) { return amplifier+1; }
+    public static float continuousHealAmount(int amplifier) { return LiquorBalance.DEFAULTS.heal(amplifier); }
     public static int levelBoostLevels(int amplifier) { return 3+3*amplifier; }
     public static double treasureChance(int amplifier) { return Math.min(1, .15+amplifier*.05); }
     public static boolean sourceCrop(String id) {
@@ -30,8 +33,10 @@ public final class WorldLiquorRules {
         long x=(long)player.x()-block.x(),y=(long)player.y()-block.y(),z=(long)player.z()-block.z();return x*x+y*y+z*z<=576;
     }
     public static float damageCap(float maxHealth,int amplifier) {
-        // NeoForge uses float max health, float constants and a float multiply. A later cast is not equivalent.
-        return maxHealth*Math.max(.4f-amplifier*.05f,.05f);
+        return damageCap(maxHealth, amplifier, (float) LiquorBalance.DEFAULTS.tequilaFloor());
+    }
+    public static float damageCap(float maxHealth, int amplifier, float floor) {
+        return maxHealth * Math.max(.4f - amplifier * .05f, floor);
     }
     public record Damage(double modifier,double absorption) { }
     public static Damage adjust(double modifier,double beforeAbsorption,double target,double absorption) {

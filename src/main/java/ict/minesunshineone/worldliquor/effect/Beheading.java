@@ -83,10 +83,12 @@ public final class Beheading extends RetainingSectionParser implements Listener,
                 || !(event.getEntity() instanceof LivingEntity target) || !Bukkit.isOwnedByCurrentRegion(target) || target.isDead()
                 || !(event.getDamageSource().getDirectEntity() instanceof LivingEntity attacker) || (!attempts.isEmpty() && attempts.containsKey(target.getUniqueId()))) return;
         int amplifier=effects.effectLevel(attacker,EFFECT); if(amplifier<0) return;
+        var policy = effects.balance();
+        if (target instanceof Player && !policy.beheadPlayers()) return;
         if(snapshot.bossTypes.contains(target.getType())) return;
         String id=CraftEngine.instance().entityManager().getEntityId(BukkitAdaptor.adapt(target)).asString();
         if(snapshot.bosses.contains(id)) return;
-        if(ThreadLocalRandom.current().nextDouble()>=WorldLiquorRules.beheadChance(amplifier)) return;
+        if(ThreadLocalRandom.current().nextDouble()>=Math.min(policy.beheadCap(), WorldLiquorRules.beheadChance(amplifier))) return;
         var attempt=new Attempt(event); attempts.put(target.getUniqueId(),attempt);
         if(closed || !plugin.isEnabled()) {attempts.remove(target.getUniqueId(),attempt);return;}
         event.setDamage(10000); // Keep immunity, armor, totems, other effects and protection plugins in the native pipeline.

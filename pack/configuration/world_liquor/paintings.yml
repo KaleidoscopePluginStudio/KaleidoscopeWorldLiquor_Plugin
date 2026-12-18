@@ -61,15 +61,7 @@ items:
                   - 0.707106781
                 position: 0,0,0.5
             hitboxes:
-              - type: interaction
-                position: 0,-0.4375,0.4375
-                width: 0.875
-                height: 0.875
-                interactive: true
-                invisible: true
-                blocks_building: true
-                can_use_item_on: true
-                can_be_hit_by_projectile: true
+              template: kaleidoscope_tavern:hitbox/painting_wall
           ceiling:
             elements:
               - item: show:kaleidoscope_tavern/painting/bfxm_painting
@@ -164,15 +156,7 @@ items:
                   - 0.707106781
                 position: 0,0,0.5
             hitboxes:
-              - type: interaction
-                position: 0,-0.4375,0.4375
-                width: 0.875
-                height: 0.875
-                interactive: true
-                invisible: true
-                blocks_building: true
-                can_use_item_on: true
-                can_be_hit_by_projectile: true
+              template: kaleidoscope_tavern:hitbox/painting_wall
           ceiling:
             elements:
               - item: show:kaleidoscope_tavern/painting/bmt_painting
@@ -267,15 +251,7 @@ items:
                   - 0.707106781
                 position: 0,0,0.5
             hitboxes:
-              - type: interaction
-                position: 0,-0.4375,0.4375
-                width: 0.875
-                height: 0.875
-                interactive: true
-                invisible: true
-                blocks_building: true
-                can_use_item_on: true
-                can_be_hit_by_projectile: true
+              template: kaleidoscope_tavern:hitbox/painting_wall
           ceiling:
             elements:
               - item: show:kaleidoscope_tavern/painting/ch_painting
@@ -370,15 +346,7 @@ items:
                   - 0.707106781
                 position: 0,0,0.5
             hitboxes:
-              - type: interaction
-                position: 0,-0.4375,0.4375
-                width: 0.875
-                height: 0.875
-                interactive: true
-                invisible: true
-                blocks_building: true
-                can_use_item_on: true
-                can_be_hit_by_projectile: true
+              template: kaleidoscope_tavern:hitbox/painting_wall
           ceiling:
             elements:
               - item: show:kaleidoscope_tavern/painting/cha_painting
@@ -473,15 +441,7 @@ items:
                   - 0.707106781
                 position: 0,0,0.5
             hitboxes:
-              - type: interaction
-                position: 0,-0.4375,0.4375
-                width: 0.875
-                height: 0.875
-                interactive: true
-                invisible: true
-                blocks_building: true
-                can_use_item_on: true
-                can_be_hit_by_projectile: true
+              template: kaleidoscope_tavern:hitbox/painting_wall
           ceiling:
             elements:
               - item: show:kaleidoscope_tavern/painting/chen_painting
@@ -576,15 +536,7 @@ items:
                   - 0.707106781
                 position: 0,0,0.5
             hitboxes:
-              - type: interaction
-                position: 0,-0.4375,0.4375
-                width: 0.875
-                height: 0.875
-                interactive: true
-                invisible: true
-                blocks_building: true
-                can_use_item_on: true
-                can_be_hit_by_projectile: true
+              template: kaleidoscope_tavern:hitbox/painting_wall
           ceiling:
             elements:
               - item: show:kaleidoscope_tavern/painting/dream_painting
@@ -679,15 +631,7 @@ items:
                   - 0.707106781
                 position: 0,0,0.5
             hitboxes:
-              - type: interaction
-                position: 0,-0.4375,0.4375
-                width: 0.875
-                height: 0.875
-                interactive: true
-                invisible: true
-                blocks_building: true
-                can_use_item_on: true
-                can_be_hit_by_projectile: true
+              template: kaleidoscope_tavern:hitbox/painting_wall
           ceiling:
             elements:
               - item: show:kaleidoscope_tavern/painting/qxxy_painting
@@ -782,15 +726,7 @@ items:
                   - 0.707106781
                 position: 0,0,0.5
             hitboxes:
-              - type: interaction
-                position: 0,-0.4375,0.4375
-                width: 0.875
-                height: 0.875
-                interactive: true
-                invisible: true
-                blocks_building: true
-                can_use_item_on: true
-                can_be_hit_by_projectile: true
+              template: kaleidoscope_tavern:hitbox/painting_wall
           ceiling:
             elements:
               - item: show:kaleidoscope_tavern/painting/rabbit_painting
