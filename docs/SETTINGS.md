@@ -4,7 +4,7 @@
 
 编辑 **`plugins/KaleidoscopeWorldLiquorPlugin/config.yml`**。表中点号表示 YAML 层级，例如 `features.food-effects` 是 `features:` 下的 `food-effects:`，不是带点号的键。布尔值写 `true` 或 `false`，不要加引号。20 tick 约为 1 秒。
 
-本模块依赖厨房和基础酒馆。使用本批作物配置时，厨房和酒馆应配套更新到共享库 API 12 的构建。日常修改执行 `/ce reload all` 并等待工作流完成；表中注明重启的设置除外。只改本模块一般玩法参数也可用 `/kwl reload`，它不能重新编译 CE 内容或厨房的全局规则。旧配置不会自动补齐所有新键；缺项可对照上方默认文件手动合并。
+本模块依赖厨房和基础酒馆，当前对应 `26.12.20` 同版本更新（本模块要求共享库 `API >= 13`，配套核心共享库为 **API 14**）。日常修改执行 `/ce reload all` 并等待工作流完成；表中注明重启的设置除外。只改本模块一般玩法参数也可用 `/kwl reload`，它不能重新编译 CE 内容或厨房的全局规则。旧配置不会自动补齐所有新键；缺项可对照上方默认文件手动合并。
 
 ## config.yml 逐项说明
 
@@ -38,6 +38,31 @@
 | 字段路径 | 出厂值 | 类型或范围 | 作用与限制 |
 |---|---|---|---|
 | `brew-accelerator.cooldown-ticks` | `2400` | 整数 0～53568000 tick | 加速附魔书使用冷却。0 表示不新增冷却，不更改管理员命令。 |
+
+### `balance`
+
+| 字段路径 | 出厂值 | 类型或范围 | 作用与限制 |
+|---|---|---|---|
+| `balance.continuous-heal.interval-ticks` | `1` | 整数 1～72000 tick | 持续治疗（金汤力）单次回复触发间隔。 |
+| `balance.continuous-heal.per-level` | `1.0` | 数值 0～1024 | 持续治疗每级单次回复生命点数。 |
+| `balance.continuous-heal.maximum` | `1024.0` | 数值 0～1024 | 持续治疗单次回复生命点数封顶上限。 |
+| `balance.tequila.minimum-cap-fraction` | `0.05` | 数值 0.05～1 | 龙舌兰单次受伤比例下限；上限为 `最大生命 × max(此值, 0.4 - 0.05 × amplifier)`，不放大低伤害。 |
+| `balance.beheading.allow-players` | `true` | 布尔 | 是否允许斩首作用于玩家（仍受伤害取消与首领排除限制）。 |
+| `balance.beheading.max-chance` | `1.0` | 数值 0～1 | 斩首触发概率封顶上限；`0` 完全禁止触发。 |
+| `balance.multi-jump.fall-immunity` | `true` | 布尔 | 多段跳生效期间是否全程免除摔落伤害（不影响空中跳跃段数）。 |
+| `balance.elbow-strike.per-level` | `0.25` | 数值 0～10 | 肘击每级攻击击退增量；重载后同步更新实体属性与提示。 |
+| `balance.elbow-strike.maximum` | `0.75` | 数值 0～10 | 肘击总攻击击退增量上限。 |
+
+## 命令与权限速查
+
+| 命令 / 权限节点 | 默认归属 | 说明 |
+|---|---|---|
+| `/kwl status`（别名 `/kworldliquor status`） | 所有玩家 / 控制台 | 查看已加载物品数、冰柜配方数、幸运重抽与能力桥状态。 |
+| `/kwl recipes [设备] [页码]` · `/kwlrecipe [设备]` | OP | 打开世界名酒配方中心（需 `kaleidoscope_world_liquor.recipe.browse` 或未显式拒绝时的 `kaleidoscopecookery.recipe.browse.all`）。 |
+| `/kwl reload` · `/kwl give <玩家> <物品ID> [数量]` | OP | 重载 `config.yml`（即时刷新饮品提示）或发放本模块物品。 |
+| `/kwl brew <add\|max>`（别名 `/ktbrew`、`/brew`） | OP | 将准星 5 格内正在酿造的酒桶品质 `+1`（`add`）或直接拉满（`max`），遵守领地保护且不触发附魔书冷却。 |
+| `kaleidoscope_world_liquor.admin` | OP | 允许执行 `/kwl reload`、`/kwl give`、`/kwl brew <add\|max>` 及查看缺失原料详情。 |
+| `kaleidoscope_world_liquor.recipe.browse` | OP | 允许浏览本模块配方界面。 |
 
 ## 联动设置归属
 
@@ -79,16 +104,6 @@ CE 内容目录：`plugins/CraftEngine/resources/kaleidoscope_world_liquor/confi
 
 原料、产物和耗时改对应 CE 原表；只禁路线改 `recipes.yml`。先备份，保留 `$$` 版本条件。升级留下 `.new` 时应手动合并，尤其是作物行为和掉落池；修改模型、字体或语言资源还需重新生成并下发资源包。注册和数据包变更按开发手册冷启动。重载后查看控制台并使用新物品、新批次或新植株验收。
 
-## 战斗与移动平衡（config.yml）
+## 战斗与移动平衡边界说明
 
-| 键 | 默认值 | 含义 |
-| --- | --- | --- |
-| `balance.continuous-heal.interval-ticks` | 1 | 金汤力回复间隔（1～72000 tick） |
-| `balance.continuous-heal.per-level` / `maximum` | 1 / 1024 | 每级与单次上限，单位为生命点（0～1024） |
-| `balance.tequila.minimum-cap-fraction` | 0.05 | 单次受伤上限的下限（0.05～1）。上限为最大生命 × max(此值, 0.4 − 0.05 × amplifier)，不会把小伤害放大 |
-| `balance.beheading.allow-players` | true | 是否允许斩首作用于玩家，仍受原本的伤害取消及首领排除限制 |
-| `balance.beheading.max-chance` | 1.0 | 触发概率上限（0～1），0 禁止触发 |
-| `balance.multi-jump.fall-immunity` | true | 是否全程免摔；不取消多段跳本身 |
-| `balance.elbow-strike.per-level` / `maximum` | 0.25 / 0.75 | 每级击退增量和总增量上限（0～10），同时更新属性与提示 |
-
-淘金热永远不复制玩家死亡掉落，与斩首开关无关。临时飞行仍须显式开启；免死触发时不会撤销飞行，退出创造或旁观模式后会重新核对授权。插件不会接管此前已由其他来源授予的飞行。
+淘金热永远不复制玩家死亡掉落，与 `balance.beheading.allow-players` 开关无关。临时飞行仍须显式开启 `world_liquor.creative_flight_enabled: true`；免死触发时不会撤销飞行，退出创造或旁观模式后会重新核对授权。插件不会接管此前已由其他来源授予的飞行。

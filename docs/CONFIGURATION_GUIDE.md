@@ -14,7 +14,7 @@
 | **主命名空间** | `kaleidoscope_world_liquor:`（另含可选回退命名空间 `smc:`、`kaleidoscope_twilight:`，以及扩展挂画 `kaleidoscope_tavern:*_painting`） |
 | **展示模型命名空间** | `show:kaleidoscope_world_liquor/` 与 `show:kaleidoscope_tavern/` |
 | **行为与自定义段命名空间** | 复用基础酒馆 `kaleidoscope_tavern:` 契约（如 `kaleidoscope_tavern:freezer`、`kaleidoscope_tavern:freezer_recipes`、`kaleidoscope_tavern:cabinet_items`） |
-| **API / 平台要求** | Minecraft `1.21.1–26.3`（Paper / Folia），Java `21+`，`kaleidoscope-lib API >= 10` |
+| **API / 平台要求** | Minecraft `1.21.1–26.3`（Paper / Folia），Java `21+`，`kaleidoscope-lib API >= 13` |
 
 ### 🔗 三重必需前置与独立共装架构
 
@@ -92,7 +92,7 @@ world_liquor:
 
 ```yaml
 namespace: kaleidoscope_world_liquor
-version: 26.12.14
+version: 26.12.20
 author: MineSunshineOne; original attribution in licenses/
 ```
 
@@ -532,7 +532,22 @@ example:food:
 
 ```yaml
 brew-accelerator:
-  cooldown-ticks: 2400  # 0 不新增冷却；不影响管理员命令
+  cooldown-ticks: 2400  # 0~53568000 tick；0 不新增冷却，不影响管理员命令
+balance:
+  continuous-heal:
+    interval-ticks: 1   # 1~72000 tick
+    per-level: 1.0      # 0~1024
+    maximum: 1024.0     # 0~1024
+  tequila:
+    minimum-cap-fraction: 0.05  # 0.05~1
+  beheading:
+    allow-players: true
+    max-chance: 1.0             # 0~1
+  multi-jump:
+    fall-immunity: true
+  elbow-strike:
+    per-level: 0.25             # 0~10
+    maximum: 0.75               # 0~10
 ```
 
-冷却范围 0..53568000 tick。设为 0 不再添加新冷却，不会清除已经生效的冷却。
+冷却范围 `0..53568000` tick；设为 `0` 不再添加新冷却，不会清除已经生效的冷却。`balance` 各子项详表见 [服主配置字段表](SETTINGS.md)。
