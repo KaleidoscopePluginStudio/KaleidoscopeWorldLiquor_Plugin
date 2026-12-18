@@ -186,7 +186,7 @@ public final class FreezerController extends BlockEntityController {
             sound("minecraft:item.bucket.fill"); return true;
         }
         for (int slot=0; slot<4; slot++) if (inputs[slot].isEmpty()) {
-            int index=slot;ItemStack added=held.asOne(),remaining=held.asQuantity(held.getAmount()-1);
+            int index=slot;ItemStack added=held.asOne(),remaining=player.getGameMode()==GameMode.CREATIVE?held:held.asQuantity(held.getAmount()-1);
             if(transfer(player,()->inputs[index]=added,(allowed,commit)->PreparedPlayerOutput.replaceHand(player,hand,held,remaining,List.of(),plugin,allowed,commit)))sound("minecraft:entity.item_frame.add_item");return true;
         }
         return false;

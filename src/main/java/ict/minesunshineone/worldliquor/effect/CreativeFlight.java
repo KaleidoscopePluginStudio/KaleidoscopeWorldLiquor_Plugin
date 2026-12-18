@@ -6,6 +6,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
+import org.bukkit.NamespacedKey;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -15,7 +16,10 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerGameModeChangeEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.plugin.Plugin;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -28,6 +32,7 @@ final class CreativeFlight implements Listener, AutoCloseable {
     static final String EFFECT = "kaleidoscope_world_liquor:creative_flight";
     static final String CONFIG_KEY = "world_liquor.creative_flight_enabled";
     static final int COLOR = 8900346;
+    private static final NamespacedKey GRANTED_PDC_KEY = new NamespacedKey("kaleidoscope_world_liquor", "temp_creative_flight");
 
     private final AddonPlugin plugin;
     private final WorldLiquorEffectManager effects;
@@ -74,9 +79,11 @@ final class CreativeFlight implements Listener, AutoCloseable {
         notifiedDisabled.remove(id);
         if (naturallyFlies(player)) {
             granted.remove(id);
+            markGrantedPdc(player, false);
             return;
         }
         if (granted.contains(id)) {
+            markGrantedPdc(player, true);
             if (!player.getAllowFlight()) {
                 player.setAllowFlight(true);
             }
@@ -87,6 +94,7 @@ final class CreativeFlight implements Listener, AutoCloseable {
             return;
         }
         granted.add(id);
+        markGrantedPdc(player, true);
         player.setAllowFlight(true);
     }
 
@@ -104,6 +112,7 @@ final class CreativeFlight implements Listener, AutoCloseable {
         }
         if (naturallyFlies(player)) {
             granted.remove(id);
+            markGrantedPdc(player, false);
         }
     }
 
@@ -142,17 +151,78 @@ final class CreativeFlight implements Listener, AutoCloseable {
         }
     }
 
+    private static boolean hasGrantedPdc(Player player) {
+        return player.getPersistentDataContainer().has(GRANTED_PDC_KEY, PersistentDataType.BYTE);
+    }
+
+    private static void markGrantedPdc(Player player, boolean active) {
+        if (active) {
+            player.getPersistentDataContainer().set(GRANTED_PDC_KEY, PersistentDataType.BYTE, (byte) 1);
+        } else {
+            player.getPersistentDataContainer().remove(GRANTED_PDC_KEY);
+        }
+    }
+
     private void revoke(Player player) {
-        if (!granted.remove(player.getUniqueId())) {
+        boolean tracked = granted.remove(player.getUniqueId());
+        if (!Bukkit.isOwnedByCurrentRegion(player)) {
+            if (tracked) {
+                scheduleOffRegionRevoke(player);
+            }
             return;
         }
+        boolean hadPdc = hasGrantedPdc(player);
+        if (!tracked && !hadPdc) {
+            return;
+        }
+        markGrantedPdc(player, false);
         clearFlight(player);
+    }
+
+    private void scheduleOffRegionRevoke(Player player) {
+        if (Bukkit.isStopping()) {
+            return;
+        }
+        Plugin schedulerOwner = plugin.isEnabled() ? plugin : Bukkit.getPluginManager().getPlugin("CraftEngine");
+        if (schedulerOwner == null || !schedulerOwner.isEnabled()) {
+            return;
+        }
+        final NamespacedKey pdcKey = GRANTED_PDC_KEY;
+        player.getScheduler().run(schedulerOwner, task -> {
+            player.getPersistentDataContainer().remove(pdcKey);
+            GameMode mode = player.getGameMode();
+            if (mode != GameMode.CREATIVE && mode != GameMode.SPECTATOR) {
+                player.setFlying(false);
+                player.setAllowFlight(false);
+            }
+        }, null);
     }
 
     private static void clearFlight(Player player) {
         if (!naturallyFlies(player)) {
             player.setFlying(false);
             player.setAllowFlight(false);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOW)
+    public void onJoin(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
+        if (!Bukkit.isOwnedByCurrentRegion(player) || !hasGrantedPdc(player)) {
+            return;
+        }
+        if (naturallyFlies(player)) {
+            markGrantedPdc(player, false);
+            return;
+        }
+        if (!closed && enabled() && effects.effectLevel(player, EFFECT) >= 0) {
+            granted.add(player.getUniqueId());
+            if (!player.getAllowFlight()) {
+                player.setAllowFlight(true);
+            }
+        } else {
+            markGrantedPdc(player, false);
+            clearFlight(player);
         }
     }
 
@@ -184,6 +254,9 @@ final class CreativeFlight implements Listener, AutoCloseable {
         if (next == GameMode.CREATIVE || next == GameMode.SPECTATOR) {
             // Relinquish ownership so we never strip Creative/Spectator flight later.
             granted.remove(player.getUniqueId());
+            if (Bukkit.isOwnedByCurrentRegion(player)) {
+                markGrantedPdc(player, false);
+            }
         } else if (effects.has(player.getUniqueId(), EFFECT)) {
             // The server resets abilities after this event. Re-evaluate on the owning region next tick.
             SafeScheduler.runEntity(plugin, player, () -> {
@@ -204,16 +277,11 @@ final class CreativeFlight implements Listener, AutoCloseable {
             if (player == null) {
                 continue;
             }
-            if (Bukkit.isOwnedByCurrentRegion(player) || Bukkit.isStopping()) {
+            if (Bukkit.isOwnedByCurrentRegion(player)) {
+                markGrantedPdc(player, false);
                 clearFlight(player);
-            } else {
-                // On Folia reload/disable while server is still running, revoke on the entity's owning region.
-                org.bukkit.plugin.Plugin owner = Bukkit.getPluginManager().getPlugin("CraftEngine");
-                if (owner != null && owner.isEnabled()) {
-                    SafeScheduler.runEntity(owner, player, () -> clearFlight(player));
-                } else {
-                    clearFlight(player);
-                }
+            } else if (!Bukkit.isStopping()) {
+                scheduleOffRegionRevoke(player);
             }
         }
         granted.clear();
