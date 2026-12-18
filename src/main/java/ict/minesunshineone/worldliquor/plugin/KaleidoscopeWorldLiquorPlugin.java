@@ -102,7 +102,7 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
 
     @Override
     protected int requiredLibApiLevel() {
-        return 10;
+        return 13;
     }
 
     @Override
@@ -326,6 +326,7 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
         registerShapeRestore(this.freezerNative::close);
 
         this.effects = manage(new WorldLiquorEffectManager(this));
+        manage(TavernEffects.registerTooltipBonusProvider(this.effects::addConfiguredBonuses));
         this.beheading = manage(new Beheading(this, this.effects));
         registerManagedParser(this.beheading);
         this.luckLoot = manage(new LuckLoot(this, this.effects));
@@ -390,7 +391,6 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
         }));
         manage(tavernPlugin.registerAdditionalStatusProvider(this::additionalStatus));
 
-        manage(TavernEffects.registerTooltipBonusProvider(WorldLiquorEffectManager::addTooltipBonuses));
         manage(DrinkTooltipText.registerColorName(COLOR_BROWN,
                 Component.translatable("color.kaleidoscope_world_liquor.brown").fallback("棕色")));
         manage(DrinkTooltipText.registerColorName(COLOR_ORANGE,

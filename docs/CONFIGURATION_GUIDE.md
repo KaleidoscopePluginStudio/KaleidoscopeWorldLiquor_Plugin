@@ -395,22 +395,22 @@ kaleidoscope_tavern:recipes:
 | `kaleidoscope_world_liquor:captain_gift` | 有益 / 持续 | 生命之水伏特加 | 水面行走（`NativeWaterWalking`）；非玩家生物原版生效，**玩家端需 `KaleidoscopeClientEnhanced_Mod`（`captain_collision_v1` + `captain_prediction/tracked_v1`）启用水面碰撞预测** |
 | `kaleidoscope_world_liquor:treasure_sense` | 有益 / 持续 | 百加得白朗姆 | 扫描 24 格内未开启战利品箱与矿车；原版客户端通过私有包级 `ItemDisplay` 线框高亮，装有 `KaleidoscopeClientEnhanced_Mod` 时升级为 `treasure_sense/v1` 客户端原生透视高亮 |
 | `kaleidoscope_world_liquor:hostile_detection` | 有益 / 持续 | 深蓝伏特加 | 32 格内敌对生物个人透视发光（按需挂载 Netty 通道）；装有 `KaleidoscopeClientEnhanced_Mod` 时走 `hostile_detection/self_v1` 零拦截客户端本地渲染 |
-| `kaleidoscope_world_liquor:multi_jump` | 有益 / 持续 | 孟买蓝宝石金酒 | 空中多段跳并免疫摔落伤害；装有 `KaleidoscopeClientEnhanced_Mod` 时由 `multi_jump_prediction/self_v1` 提供本地零延迟起跳预测 |
+| `kaleidoscope_world_liquor:multi_jump` | 有益 / 持续 | 孟买蓝宝石金酒 | 空中多段跳且默认免摔；可关闭 `balance.multi-jump.fall-immunity`；装有 `KaleidoscopeClientEnhanced_Mod` 时由 `multi_jump_prediction/self_v1` 提供本地零延迟起跳预测 |
 | `kaleidoscope_world_liquor:boating_master` | 有益 / 持续 | 椰林飘香 | 划船显著提速；装有 `KaleidoscopeClientEnhanced_Mod` 时通过 `boating_master/self_v1` 客户端本地平滑加速 |
 | `kaleidoscope_world_liquor:frost_walker` | 有益 / 持续 | 凉茶 | 无需附魔靴即可行水结霜冰 |
-| `kaleidoscope_world_liquor:beheading` | 有益 / 持续 | 杰克丹尼 | 攻击概率 `min(1, 0.04 + 0.03 × level)` 触发斩首秒杀并掉落头颅，排除列表由 `beheading.yml`（`kaleidoscope_tavern:beheading`）配置（默认排除末影龙、凋灵、监守者） |
+| `kaleidoscope_world_liquor:beheading` | 有益 / 持续 | 杰克丹尼 | 默认可对玩家生效；攻击概率 `min(1, 0.04 + 0.03 × amplifier)` 触发斩首，击杀后掉落可用头颅，排除列表由 `beheading.yml`（`kaleidoscope_tavern:beheading`）配置（默认排除末影龙、凋灵、监守者） |
 | `kaleidoscope_world_liquor:luck` | 有益 / 持续 | 獭祭 | 全局战利品表重抽增幅，概率由 `loot.yml`（`kaleidoscope_tavern:world_liquor_loot`）的 `chance` 控制（默认 `0.25`），兼容原版与 CE 战利品表 |
-| `kaleidoscope_world_liquor:treasure_guide` | 有益 / 持续 | 尊尼获加 | 击杀生物与采集矿石/作物概率 `min(1, 0.15 + 0.05 × level)` 触发双倍掉落 |
+| `kaleidoscope_world_liquor:treasure_guide` | 有益 / 持续 | 尊尼获加 | 击杀非玩家生物与采集矿石/作物概率 `min(1, 0.15 + 0.05 × level)` 触发双倍掉落 |
 | `kaleidoscope_world_liquor:ground_crit` | 有益 / 持续 | 格瓦斯 | 地面近战概率 `min(1, 0.2 + 0.1 × level)` 触发 1.5 倍暴击 |
-| `kaleidoscope_world_liquor:tequila` | 有益 / 持续 | 酸梅汤 | 单次受击伤害上限锁定为最大生命值的 `max(0.4 - 0.05 × level, 0.05)` |
-| `kaleidoscope_world_liquor:continuous_heal` | 有益 / 持续 | 金汤力 | 持续回复生命值（每 tick 判定，回复量 `amplifier + 1`） |
+| `kaleidoscope_world_liquor:tequila` | 有益 / 持续 | 酸梅汤 | 单次受击伤害上限锁定为最大生命值的 `max(0.4 - 0.05 × amplifier, 0.05)`（默认） |
+| `kaleidoscope_world_liquor:continuous_heal` | 有益 / 持续 | 金汤力 | 持续回复生命值（默认每 tick 一次，回复量 `amplifier + 1`） |
 | `kaleidoscope_world_liquor:double_damage` | 有益 / 持续 | 椰林飘香（特调） | 攻击概率 `0.2 + 0.2 × level` 造成双倍伤害并播放暴击粒子与音效 |
 | `kaleidoscope_world_liquor:creative_flight` | 有益 / 持续 | 嗨棒 | 「那个，我也想喝喝看」30 秒临时飞行，受 `config.yml` 的 `world_liquor.creative_flight_enabled` 总开关保护（默认 `false`） |
 | `kaleidoscope_world_liquor:crazy` | 中性 / 即时 | 环游世界 | 按原版 1.21.1 固定顺序一次性施加全部 39 种原版药水效果（10 秒） |
 | `kaleidoscope_world_liquor:explosion` | 中性 / 即时 | 混蛋 | 在饮用者位置立即触发威力 `3 + amplifier` 的 TNT 爆炸 |
 | `kaleidoscope_world_liquor:level_boost` | 有益 / 即时 | 鲜虾鸡尾酒 | 立即增加 `3 + 3 × amplifier` 级经验等级 |
 | `kaleidoscope_world_liquor:respawn` | 有益 / 即时 | 长岛冰茶 | 跨维度异步安全搜点并传送回玩家重生点，传送后附加 15 秒饥饿 |
-| `smc:elbow_strike` | 有益 / 持续 | 冰红茶 | 提供 `+(amplifier + 1)` 攻击击退属性与击打音效 |
+| `smc:elbow_strike` | 有益 / 持续 | 冰红茶 | 每级增加 `0.25` 攻击击退，最高 `+0.75`，保留击打音效。使用 `/minecraft:effect clear <目标>` 可一并清除原版与自定义效果 |
 | `smc:ohh_ye_ye` | 有益 / 持续 | 朋友的酒 | 同步 `ohh_ye_ye/tracked_v1` 供客户端增强模组触发专属动作表现 |
 
 > 客户端增强协议清单声明于 `META-INF/kaleidoscope/KaleidoscopeWorldLiquorPlugin.channels`（共 10 条频道），与公开模组 [**KaleidoscopeClientEnhanced_Mod**](https://github.com/KaleidoscopePluginStudio/KaleidoscopeClientEnhanced_Mod)（支持 MC `1.21–26.3`）开箱即用。

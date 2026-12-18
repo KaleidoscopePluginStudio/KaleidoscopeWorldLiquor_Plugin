@@ -78,3 +78,17 @@ kaleidoscope_world_liquor:maotai:
 CE 内容目录：`plugins/CraftEngine/resources/kaleidoscope_world_liquor/configuration/`。常用入口：`world_liquor/drinks.yml`、`world_liquor/shaker_recipes.yml`、`world_liquor/freezer.yml`、`world_liquor/refrigerating.yml`。
 
 原料、产物和耗时改对应 CE 原表；只禁路线改 `recipes.yml`。先备份，保留 `$$` 版本条件。升级留下 `.new` 时应手动合并，尤其是作物行为和掉落池；修改模型、字体或语言资源还需重新生成并下发资源包。注册和数据包变更按开发手册冷启动。重载后查看控制台并使用新物品、新批次或新植株验收。
+
+## 战斗与移动平衡（config.yml）
+
+| 键 | 默认值 | 含义 |
+| --- | --- | --- |
+| `balance.continuous-heal.interval-ticks` | 1 | 金汤力回复间隔（1～72000 tick） |
+| `balance.continuous-heal.per-level` / `maximum` | 1 / 1024 | 每级与单次上限，单位为生命点（0～1024） |
+| `balance.tequila.minimum-cap-fraction` | 0.05 | 单次受伤上限的下限（0.05～1）。上限为最大生命 × max(此值, 0.4 − 0.05 × amplifier)，不会把小伤害放大 |
+| `balance.beheading.allow-players` | true | 是否允许斩首作用于玩家，仍受原本的伤害取消及首领排除限制 |
+| `balance.beheading.max-chance` | 1.0 | 触发概率上限（0～1），0 禁止触发 |
+| `balance.multi-jump.fall-immunity` | true | 是否全程免摔；不取消多段跳本身 |
+| `balance.elbow-strike.per-level` / `maximum` | 0.25 / 0.75 | 每级击退增量和总增量上限（0～10），同时更新属性与提示 |
+
+淘金热永远不复制玩家死亡掉落，与斩首开关无关。临时飞行仍须显式开启；免死触发时不会撤销飞行，退出创造或旁观模式后会重新核对授权。插件不会接管此前已由其他来源授予的飞行。

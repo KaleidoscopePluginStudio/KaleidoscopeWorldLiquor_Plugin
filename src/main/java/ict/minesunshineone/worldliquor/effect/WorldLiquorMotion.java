@@ -85,7 +85,7 @@ final class WorldLiquorMotion implements Listener,AutoCloseable {
     public void teleport(PlayerTeleportEvent event) { resetMotion(event.getPlayer().getUniqueId()); }
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
     public void fall(EntityDamageEvent event) {
-        if(!closed && plugin.isEnabled() && event.getCause()==EntityDamageEvent.DamageCause.FALL && event.getEntity() instanceof LivingEntity actor
+        if(!closed && plugin.isEnabled() && effects.balance().fallImmunity() && event.getCause()==EntityDamageEvent.DamageCause.FALL && event.getEntity() instanceof LivingEntity actor
                 && Bukkit.isOwnedByCurrentRegion(actor) && effects.has(actor.getUniqueId(),MULTI)) event.setCancelled(true);
     }
     private void input(Player player) {

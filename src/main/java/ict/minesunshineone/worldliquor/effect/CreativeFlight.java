@@ -163,7 +163,7 @@ final class CreativeFlight implements Listener, AutoCloseable {
         revoke(player);
     }
 
-    @EventHandler(priority = EventPriority.MONITOR)
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onDeath(PlayerDeathEvent event) {
         Player player = event.getEntity();
         notifiedDisabled.remove(player.getUniqueId());
@@ -184,6 +184,11 @@ final class CreativeFlight implements Listener, AutoCloseable {
         if (next == GameMode.CREATIVE || next == GameMode.SPECTATOR) {
             // Relinquish ownership so we never strip Creative/Spectator flight later.
             granted.remove(player.getUniqueId());
+        } else if (effects.has(player.getUniqueId(), EFFECT)) {
+            // The server resets abilities after this event. Re-evaluate on the owning region next tick.
+            SafeScheduler.runEntity(plugin, player, () -> {
+                if (!closed && player.isOnline() && !player.isDead()) changed(player);
+            });
         }
     }
 
