@@ -1,7 +1,7 @@
 plugins { id 'java' }
 
 group = 'ict.minesunshineone'
-version = providers.gradleProperty('version').orElse('26.12.21').get()
+version = providers.gradleProperty('version').orElse('26.12.22').get()
 
 repositories {
     mavenLocal()
@@ -17,8 +17,8 @@ repositories {
     }
 }
 
-def craftEngineVersion = providers.gradleProperty('craftEngineVersion').orElse('26.11').get()
-def kaleidoscopeLibVersion = providers.gradleProperty('kaleidoscopeLibVersion').orElse('26.12.21').get()
+def craftEngineVersion = providers.gradleProperty('craftEngineVersion').orElse('26.12').get()
+def kaleidoscopeLibVersion = providers.gradleProperty('kaleidoscopeLibVersion').orElse('26.12.22').get()
 def kaleidoscopeTavernVersion = providers.gradleProperty('kaleidoscopeTavernVersion').orElse(version.toString()).get()
 def serverDir = providers.gradleProperty('serverDir').orElse(providers.environmentVariable('KALEIDOSCOPE_SERVER_DIR'))
 def serverHome = file(serverDir.orElse('local-server').get())
@@ -57,7 +57,7 @@ sourceSets {
 }
 
 dependencies {
-    // Main sourceSet strictly targets Paper 1.21.1 + CraftEngine 26.11 + kaleidoscope-lib + kaleidoscope-tavern.
+    // Main sourceSet strictly targets Paper 1.21.1 + CraftEngine 26.12 + kaleidoscope-lib + kaleidoscope-tavern.
     compileOnly 'io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT'
     compileOnly "net.momirealms:craft-engine-core:${craftEngineVersion}"
     compileOnly "net.momirealms:craft-engine-bukkit:${craftEngineVersion}"
