@@ -56,7 +56,7 @@ public final class BrewAccelerator implements Listener {
         return current!=null && item!=null && item.getType()==Material.ENCHANTED_BOOK && item.getItemMeta() instanceof EnchantmentStorageMeta meta && meta.getStoredEnchantLevel(current)>0;
     }
     private boolean enabled() {
-        return plugin.isEnabled() && plugin.features().enabled("brew-accelerator-book");
+        return plugin.isEnabled() && plugin.features().enabled("enchantment:" + ID) && plugin.features().enabled("brew-accelerator-book");
     }
     private boolean cooling(Player player,ItemStack book) {
         if(!WorldLiquorEffectBridge.INSTANCE.hasItemCooldown(player,book)) return false;

@@ -6,6 +6,10 @@
 
 本模块依赖厨房和基础酒馆，当前对应 `26.12.20` 同版本更新（本模块要求共享库 `API >= 13`，配套核心共享库为 **API 14**）。日常修改执行 `/ce reload all` 并等待工作流完成；表中注明重启的设置除外。只改本模块一般玩法参数也可用 `/kwl reload`，它不能重新编译 CE 内容或厨房的全局规则。旧配置不会自动补齐所有新键；缺项可对照上方默认文件手动合并。
 
+**全系列附魔开关**：厨房 `plugins/KaleidoscopeCookeryPlugin/config.yml` 中的 `features.custom-enchantments` 默认开启，需完整重启。关闭后不再向附魔台、随机战利品与交易池添加酿造加速书，已有书也不能加速酒桶；管理员酿造命令不受影响。已有附魔数据保留。
+
+如需只关这一项，在 `plugins/KaleidoscopeCookeryPlugin/enchantments.yml` 中设 `kaleidoscope_world_liquor:brew_accelerator: false`（移出新增的附魔台、战利品、村民交易池，已有书不再加速；只想停用加速而保留获取，可用本插件的 `features.brew-accelerator-book`），完整重启生效。
+
 ## config.yml 逐项说明
 
 ### 玩法开关

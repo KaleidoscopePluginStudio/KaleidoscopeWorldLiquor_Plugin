@@ -23,6 +23,13 @@ public final class WorldLiquorRules {
     public static float continuousHealAmount(int amplifier) { return LiquorBalance.DEFAULTS.heal(amplifier); }
     public static int levelBoostLevels(int amplifier) { return 3+3*amplifier; }
     public static double treasureChance(int amplifier) { return Math.min(1, .15+amplifier*.05); }
+    public static boolean matureCropAge(int age, int maxAge) { return maxAge > 0 && age >= maxAge; }
+    public static boolean isSelfDropId(String brokenBlockId, String droppedItemId) {
+        return brokenBlockId != null && brokenBlockId.equals(droppedItemId);
+    }
+    public static boolean isBundleMaterialName(String materialName) {
+        return materialName != null && (materialName.equals("BUNDLE") || materialName.endsWith("_BUNDLE"));
+    }
     public static boolean sourceCrop(String id) {
         return net.kaleidoscope.lib.block.CropRegistry.bonusLoot(id);
     }
