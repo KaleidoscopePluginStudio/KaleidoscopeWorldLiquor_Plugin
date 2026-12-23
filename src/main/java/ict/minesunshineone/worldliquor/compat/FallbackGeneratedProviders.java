@@ -15,7 +15,6 @@ import java.util.function.Consumer;
 /** Optional providers may declare fallback IDs through CE factories and templates. */
 public final class FallbackGeneratedProviders {
     private static final Set<Key> IDS=FallbackProviders.IDS.stream().map(Key::of).collect(java.util.stream.Collectors.toUnmodifiableSet());
-    private static final List<String> FILES=List.of("configuration/world_liquor/drinks.yml","configuration/world_liquor/freezer.yml");
     private FallbackGeneratedProviders(){ }
 
     public static AutoCloseable install(Path root) {
@@ -55,7 +54,7 @@ public final class FallbackGeneratedProviders {
         return () -> installed.forEach(parser -> parser.deactivate(activation));
     }
     static boolean owned(Path root,CachedConfigSection data){
-        Path file=data.path.toAbsolutePath().normalize();return FILES.stream().anyMatch(name->file.equals(root.resolve(name)));
+        Path file=data.path.toAbsolutePath().normalize();return FallbackProviders.FILES.stream().anyMatch(name->file.equals(root.resolve(name)));
     }
     static Key resolvedId(CachedConfigSection data,String raw){
         String name=data.hasArguments()&&raw.contains("$")?ArgumentString.preParse(data.config.path(),raw).get(data.config.path(),data.arguments).toString():raw;

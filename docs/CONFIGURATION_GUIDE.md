@@ -204,13 +204,15 @@ kaleidoscope_tavern:cabinet_items:
 ### 🔄 可选外部提供者自动回退（`FallbackProviders`）
 
 世界名酒内置了 6 个上游联动回退物品：`smc:ice_tea`（冰红茶）、`smc:friends_drink`（朋友的酒）、`kaleidoscope_twilight:liangshan_ice_cone`（凉山田筒）、`kita_stuffed_crisp`（喜多夹心脆）、`pochi_pudding`（波奇布丁）、`magic_crispy_corner`（妙脆角）。
-- 启动时 `FallbackProviders` 会自动扫描 `plugins/CraftEngine/resources/` 下的其他已启用内容包；
+- 启动时 `FallbackProviders` 只读扫描 `plugins/CraftEngine/resources/` 下其他已启用的内容包和子包。重复的 `items:` / `blocks:` 可分段声明不同条目；同一 ID 的合并定义、版本条件、模板和工厂交由 CraftEngine 展开后判定。外部配置无法读取时会记录警告并继续扫描，不会因此停用世界名酒；
 - 若检测到外部内容包已定义同名物品/资源，插件会自动将内置回退条目迁移至 `kaleidoscope_tavern:inactive_fallbacks` 并将冲突贴图/模型停放至 `inactive-fallback-assets/`，避免重复注册；
 - 当外部内容包被移除后，下一次启动会自动从停放区无损恢复，不丢失服主自定义数据。
 
+若启动时出现 `Cannot select World Liquor fallback providers`，请先检查异常中指向的世界名酒自有文件及行列号。`drinks.yml` 和 `freezer.yml` 可能需要写回，因此仍严格检查重复键、复杂键和循环引用；任一文件校验失败时不会写回这两份配置。不要删除 `inactive-fallback-assets/` 或 `.bak` 备份。冰柜行为 `kaleidoscope_tavern:freezer` 由世界名酒注册，若同时提示“未知的方块行为类型”，请先解决世界名酒的启动错误，保留酒馆并完整重启。
+
 **朋友的酒**：酒桶用水、小麦、甘蔗酿造，`unit_time: 2400`，用酒馆空瓶取出。潜行放置可同格堆叠 1～4 瓶，吧台酒柜、玻璃酒柜和地窖柜均可收纳（不同于冰红茶，不在地窖黑名单）。饮用返还空瓶；品质 1 为饥饿 30 秒，2～6 为微醺 45/30/30/20/10 秒，3～6 另有 `smc:ohh_ye_ye` 187/374/561/748 秒。三份品质至少为 4 的朋友的酒可按原深绿色标签配方调制 `jerk`。回退外观沿用包内 `lafite_1982` 瓶型，使用独立绘制的绿色瓶贴和物品图标，不附带音乐。
 
-外部包可分别提供 `smc:friends_drink` 物品、同名方块或 `show:kaleidoscope_tavern/drink/smc/friends_drink/1`～`4` 展示条目。静态定义按项停放，CE 工厂生成的定义在解析阶段避让。外部物品须保留 `kaleidoscope_tavern:cocktail_ingredient_dark_green` 标签和饮用、放置行为；同名方块须使用 `kaleidoscope_tavern:drink` 且 `bottled: true`，才能保留品质与酒柜逻辑。插件不会改写外部定义。切换提供方后重启；若服主自定义过旧版配置，请合并新增条目并更新资源包。
+外部包可分别提供 `smc:friends_drink` 物品、同名方块或 `show:kaleidoscope_tavern/drink/smc/friends_drink/1`～`4` 展示条目。冰红茶的 `smc:ice_tea` 和 `show:kaleidoscope_tavern/drink/smc/ice_tea/1`～`4` 也按项独立避让。静态定义按项停放，CE 工厂生成的定义在解析阶段避让。外部物品须保留 `kaleidoscope_tavern:cocktail_ingredient_dark_green` 标签和饮用、放置行为；同名方块须使用 `kaleidoscope_tavern:drink` 且 `bottled: true`，才能保留品质与酒柜逻辑。插件不会改写外部定义。切换提供方后重启；若服主自定义过旧版配置，请合并新增条目并更新资源包。
 
 ---
 

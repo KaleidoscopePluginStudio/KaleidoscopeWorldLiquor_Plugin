@@ -271,13 +271,13 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
         this.tavern = tavernPlugin;
         Path content = getDataFolder().toPath().getParent().resolve("CraftEngine/resources/" + namespace());
         try {
-            int changed = FallbackProviders.apply(content);
+            int changed = FallbackProviders.apply(content, getLogger()::warning);
             if (changed > 0) {
                 getLogger().info("Selected optional SMC/Twilight fallback definitions/assets: " + changed
                         + "; parked operator data retained for provider removal.");
             }
         } catch (IOException error) {
-            throw new IllegalStateException("Cannot select World Liquor fallback providers; retained configurations/backups", error);
+            throw new IllegalStateException("Cannot select World Liquor fallback providers; retained configurations/backups: " + error.getMessage(), error);
         }
         ItemLabels.MigrationOptions labelOptions = new ItemLabels.MigrationOptions(
                 id -> id.startsWith("kaleidoscope_world_liquor:")

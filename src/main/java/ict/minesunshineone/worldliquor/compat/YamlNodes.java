@@ -7,6 +7,8 @@ import org.yaml.snakeyaml.DumperOptions;
 import org.yaml.snakeyaml.LoaderOptions;
 import org.yaml.snakeyaml.Yaml;
 import org.yaml.snakeyaml.constructor.SafeConstructor;
+import org.yaml.snakeyaml.error.Mark;
+import org.yaml.snakeyaml.error.MarkedYAMLException;
 import org.yaml.snakeyaml.error.YAMLException;
 import org.yaml.snakeyaml.nodes.MappingNode;
 import org.yaml.snakeyaml.nodes.Node;
@@ -30,9 +32,15 @@ public final class YamlNodes {
     public static Node load(Yaml yaml, String value) throws IOException {
         try {
             return yaml.compose(new StringReader(value));
-        } catch (YAMLException error) {
-            throw new IOException("Invalid YAML configuration; original retained", error);
+        } catch (MarkedYAMLException error) {
+            throw new IOException("Invalid YAML" + location(error.getProblemMark()) + ": " + error.getProblem(), error);
+        } catch (YAMLException | IllegalArgumentException error) {
+            throw new IOException("Invalid YAML configuration; original retained: " + error.getMessage(), error);
         }
+    }
+
+    static String location(Mark mark) {
+        return mark == null ? "" : ":" + (mark.getLine() + 1) + ":" + (mark.getColumn() + 1);
     }
 
     public static Node child(Node parent, String name) throws IOException {
@@ -43,7 +51,7 @@ public final class YamlNodes {
         for (NodeTuple pair : map.getValue()) {
             if (pair.getKeyNode() instanceof ScalarNode key && key.getValue().equals(name)) {
                 if (found != null) {
-                    throw new IOException("Duplicate configuration key: " + name);
+                    throw new IOException("Duplicate configuration key: " + name + location(key.getStartMark()));
                 }
                 found = pair.getValueNode();
             }
