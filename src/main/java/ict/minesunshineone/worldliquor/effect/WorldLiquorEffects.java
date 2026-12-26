@@ -118,7 +118,7 @@ final class WorldLiquorEffects implements Listener, AutoCloseable {
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
     @SuppressWarnings("removal")
     public void damage(EntityDamageEvent event) {
-        if (!(event.getEntity() instanceof LivingEntity target) || !Bukkit.isOwnedByCurrentRegion(target)) return;
+        if (!effects.hasCombatHolders() || !(event.getEntity() instanceof LivingEntity target) || !Bukkit.isOwnedByCurrentRegion(target)) return;
         Entity direct=event.getDamageSource().getDirectEntity();
         Entity causing=event.getDamageSource().getCausingEntity();
         LivingEntity attacker=event instanceof EntityDamageByEntityEvent && direct instanceof LivingEntity living && Bukkit.isOwnedByCurrentRegion(living)?living:null;
@@ -171,6 +171,7 @@ final class WorldLiquorEffects implements Listener, AutoCloseable {
     }
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
     public void mobDrops(EntityDeathEvent event) {
+        if (!effects.hasTreasureGuideHolders()) return;
         LivingEntity victim=event.getEntity();
         if (victim instanceof Player || !Bukkit.isOwnedByCurrentRegion(victim)) return;
         if (!GameRuleCompat.mobDrops(victim.getWorld())) return;
@@ -231,10 +232,10 @@ final class WorldLiquorEffects implements Listener, AutoCloseable {
     }
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
     public void blockDrops(BlockDropItemEvent event) {
+        if (!effects.hasTreasureGuideHolders()) return;
         Player player=event.getPlayer();
-        if (hasSilkTouch(player.getInventory().getItemInMainHand())) return;
         int amplifier=level(player,PREFIX+"treasure_guide");
-        if (amplifier<0) return;
+        if (amplifier<0 || hasSilkTouch(player.getInventory().getItemInMainHand())) return;
         BlockDropKind kind=classify(event.getBlockState().getBlockData());
         if (kind==BlockDropKind.NONE || ThreadLocalRandom.current().nextDouble()>=WorldLiquorRules.treasureChance(amplifier)) return;
         duplicateDrops(event,kind);

@@ -78,8 +78,9 @@ public final class Beheading extends RetainingSectionParser implements Listener,
     }
     @EventHandler(priority=EventPriority.LOWEST,ignoreCancelled=true)
     public void strike(EntityDamageByEntityEvent event) {
+        if(closed || !effects.hasBeheadingHolders()) return;
         Rule snapshot=rule;
-        if(closed || !plugin.isEnabled() || snapshot==null || CraftEngine.instance().isReloading()
+        if(!plugin.isEnabled() || snapshot==null || CraftEngine.instance().isReloading()
                 || !(event.getEntity() instanceof LivingEntity target) || !Bukkit.isOwnedByCurrentRegion(target) || target.isDead()
                 || !(event.getDamageSource().getDirectEntity() instanceof LivingEntity attacker) || (!attempts.isEmpty() && attempts.containsKey(target.getUniqueId()))) return;
         int amplifier=effects.effectLevel(attacker,EFFECT); if(amplifier<0) return;
@@ -95,7 +96,7 @@ public final class Beheading extends RetainingSectionParser implements Listener,
     }
     @EventHandler(priority=EventPriority.MONITOR)
     public void commit(EntityDamageEvent event) {
-        if(!(event.getEntity() instanceof LivingEntity target)) return;
+        if(attempts.isEmpty() || !(event.getEntity() instanceof LivingEntity target)) return;
         UUID id=target.getUniqueId(); Attempt attempt=attempts.get(id); if(attempt==null || attempt.event!=event) return;
         if(closed || event.isCancelled() || !WorldLiquorRules.lethal(event.getFinalDamage(),target.getHealth())) { attempts.remove(id,attempt);return; }
         attempt.armed=true;
@@ -103,10 +104,11 @@ public final class Beheading extends RetainingSectionParser implements Listener,
         catch(org.bukkit.plugin.IllegalPluginAccessException disabled) { attempts.remove(id,attempt); }
     }
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
-    public void resurrect(EntityResurrectEvent event) { attempts.remove(event.getEntity().getUniqueId()); }
+    public void resurrect(EntityResurrectEvent event) { if(!attempts.isEmpty()) attempts.remove(event.getEntity().getUniqueId()); }
     private final class Drops implements Listener {
         @EventHandler(priority=EventPriority.MONITOR)
         public void death(EntityDeathEvent event) {
+            if(attempts.isEmpty()) return;
             Attempt attempt=attempts.remove(event.getEntity().getUniqueId());
             if(closed || attempt==null || !attempt.armed || event.isCancelled() || attempt.event.isCancelled()
                     || attempt.source!=CraftDamageSourceProxy.INSTANCE.getHandle(event.getDamageSource())) return;

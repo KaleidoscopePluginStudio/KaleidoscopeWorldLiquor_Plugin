@@ -335,6 +335,7 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
         this.luckLoot = manage(new LuckLoot(this, this.effects));
         registerManagedParser(this.luckLoot);
         this.luckLoot.install();
+        this.effects.setLuckHolderListener(this.luckLoot::updateHolder);
         this.effects.start();
 
         BlockHudService.instance().register(this, new WorldLiquorBlockHud(this));

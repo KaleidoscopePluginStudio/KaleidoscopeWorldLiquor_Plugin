@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
 import net.kaleidoscope.lib.compat.RegistryCompat;
 import net.kaleidoscope.lib.effect.EffectCategory;
@@ -40,8 +42,16 @@ public final class WorldLiquorEffectManager extends LivingEffects implements Aut
 
     private final FeatureSwitches features;
     private volatile LiquorBalance balance;
+    private final Set<UUID> combatHolders = ConcurrentHashMap.newKeySet();
+    private final Set<UUID> treasureGuideHolders = ConcurrentHashMap.newKeySet();
+    private final Set<UUID> beheadingHolders = ConcurrentHashMap.newKeySet();
+    private volatile BiConsumer<UUID, Boolean> luckHolderListener;
 
     LiquorBalance balance() { return balance; }
+    boolean hasCombatHolders() { return !combatHolders.isEmpty(); }
+    boolean hasTreasureGuideHolders() { return !treasureGuideHolders.isEmpty(); }
+    boolean hasBeheadingHolders() { return !beheadingHolders.isEmpty(); }
+    public void setLuckHolderListener(BiConsumer<UUID, Boolean> listener) { this.luckHolderListener = listener; }
     private final TrackedLivingEffect ohhYeYeProjection;
     private final CocktailRespawn cocktailRespawn;
     private final WorldLiquorMotion motion;
@@ -218,8 +228,14 @@ public final class WorldLiquorEffectManager extends LivingEffects implements Aut
 
     @Override
     protected void departed(LivingEntity entity) {
+        UUID id = entity.getUniqueId();
+        this.combatHolders.remove(id);
+        this.treasureGuideHolders.remove(id);
+        this.beheadingHolders.remove(id);
+        BiConsumer<UUID, Boolean> luckListener = this.luckHolderListener;
+        if (luckListener != null) luckListener.accept(id, false);
         this.ohhYeYeProjection.departed(entity);
-        this.motion.departed(entity.getUniqueId());
+        this.motion.departed(id);
         this.hostile.departed(entity);
         this.treasure.clear(entity);
         this.captain.departed(entity);
@@ -229,6 +245,16 @@ public final class WorldLiquorEffectManager extends LivingEffects implements Aut
 
     @Override
     protected void changed(LivingEntity entity) {
+        UUID id = entity.getUniqueId();
+        boolean hasCombat = has(id, WorldLiquorEffects.PREFIX + "ground_crit")
+                || has(id, "smc:elbow_strike")
+                || has(id, WorldLiquorEffects.PREFIX + "tequila")
+                || has(id, WorldLiquorEffects.DOUBLE_DAMAGE);
+        if (hasCombat) this.combatHolders.add(id); else this.combatHolders.remove(id);
+        if (has(id, WorldLiquorEffects.PREFIX + "treasure_guide")) this.treasureGuideHolders.add(id); else this.treasureGuideHolders.remove(id);
+        if (has(id, Beheading.EFFECT)) this.beheadingHolders.add(id); else this.beheadingHolders.remove(id);
+        BiConsumer<UUID, Boolean> luckListener = this.luckHolderListener;
+        if (luckListener != null) luckListener.accept(id, has(id, "kaleidoscope_world_liquor:luck"));
         this.ohhYeYeProjection.update(entity, has(entity, WorldLiquorEffects.OHH_YE_YE));
         this.motion.changed(entity);
         this.hostile.changed(entity);
@@ -275,6 +301,10 @@ public final class WorldLiquorEffectManager extends LivingEffects implements Aut
 
     @Override
     public void close() {
+        this.combatHolders.clear();
+        this.treasureGuideHolders.clear();
+        this.beheadingHolders.clear();
+        this.luckHolderListener = null;
         ClientEnhancedHandshake.instance().unregisterCallbacks(this.plugin);
         try (var flight = this.creativeFlight;
              var movement = this.motion;

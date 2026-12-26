@@ -46,6 +46,7 @@ public final class LuckLoot extends RetainingSectionParser implements Listener,A
     private NativeLootGeneration hook;
     private record Dying(Object nativeEntity,EntityDeathEvent event,int amplifier) { }
     private final Map<UUID,Dying> dying=new ConcurrentHashMap<>();
+    private final Set<UUID> luckHolders=ConcurrentHashMap.newKeySet();
     private final class Frame {
         final Object table,context,random;
         final Consumer<Object> output;
@@ -68,6 +69,16 @@ public final class LuckLoot extends RetainingSectionParser implements Listener,A
     public LuckLoot(AddonPlugin plugin,WorldLiquorEffectManager effects) { this.plugin=plugin; this.effects=effects; plugin.getServer().getPluginManager().registerEvents(this,plugin); }
     public void install() {
         hook=new NativeLootGeneration(getClass().getClassLoader(),this::handle);
+        syncHookActive();
+    }
+    public void updateHolder(UUID id,boolean hasLuck) {
+        if (hasLuck) luckHolders.add(id);
+        else luckHolders.remove(id);
+        syncHookActive();
+    }
+    private void syncHookActive() {
+        NativeLootGeneration current=hook;
+        if (current!=null) current.setActive(!closed && (!luckHolders.isEmpty() || !dying.isEmpty()));
     }
     public boolean ready() { return !closed && hook!=null && Float.isFinite(chance) && plugin.isEnabled() && plugin.features().enabled("luck-bonus-loot") && !CraftEngine.instance().isReloading(); }
     @Override public Key type() { return Key.of("kaleidoscope_tavern:world_liquor_loot"); }
@@ -90,14 +101,15 @@ public final class LuckLoot extends RetainingSectionParser implements Listener,A
     @EventHandler(priority=EventPriority.MONITOR) public void itemsReloaded(CraftEngineReloadEvent event) { epoch.incrementAndGet(); }
     @EventHandler(priority=EventPriority.LOWEST,ignoreCancelled=true)
     public void deathSnapshot(EntityDeathEvent event) {
-        if(!ready()) return;
+        if(!ready() || luckHolders.isEmpty()) return;
         int amplifier=effects.luckAmplifier(event.getEntity()); if(amplifier<0) return;
         var snapshot=new Dying(net.momirealms.craftengine.proxy.bukkit.craftbukkit.entity.CraftEntityProxy.INSTANCE.getEntity(event.getEntity()),event,amplifier);
         UUID id=event.getEntity().getUniqueId(); dying.put(id,snapshot);
-        if(closed) { dying.remove(id,snapshot); return; }
+        if(closed) { dying.remove(id,snapshot); syncHookActive(); return; }
+        syncHookActive();
         // CE death loot runs at MONITOR, after LivingEffects has cleared the dying entity's clock.
-        try { Bukkit.getRegionScheduler().run(plugin,event.getEntity().getLocation(),task->dying.remove(id,snapshot)); }
-        catch(org.bukkit.plugin.IllegalPluginAccessException disabled) { dying.remove(id,snapshot); }
+        try { Bukkit.getRegionScheduler().run(plugin,event.getEntity().getLocation(),task->{dying.remove(id,snapshot);syncHookActive();}); }
+        catch(org.bukkit.plugin.IllegalPluginAccessException disabled) { dying.remove(id,snapshot); syncHookActive(); }
     }
     @SuppressWarnings("unchecked")
     private Object handle(String operation,Object[] values) {
@@ -161,5 +173,5 @@ public final class LuckLoot extends RetainingSectionParser implements Listener,A
     private void report(RuntimeException error) {
         if (reported.compareAndSet(false,true)) plugin.getLogger().log(java.util.logging.Level.WARNING,"Luck bonus failed; original loot was preserved",error);
     }
-    @Override public void close() { closed=true; org.bukkit.event.HandlerList.unregisterAll(this); epoch.incrementAndGet(); dying.clear(); if(hook!=null) { hook.close(); hook=null; } }
+    @Override public void close() { closed=true; org.bukkit.event.HandlerList.unregisterAll(this); epoch.incrementAndGet(); luckHolders.clear(); dying.clear(); if(hook!=null) { hook.close(); hook=null; } }
 }
