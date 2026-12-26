@@ -1,5 +1,7 @@
 package ict.minesunshineone.worldliquor.block.behavior;
 
+import ict.minesunshineone.worldliquor.block.entity.FreezerController;
+import net.momirealms.craftengine.bukkit.api.event.CraftEngineReloadEvent;
 import net.momirealms.craftengine.core.world.BlockPos;
 import org.bukkit.GameMode;
 import org.bukkit.event.*;
@@ -10,5 +12,10 @@ public final class FreezerEvents implements Listener {
     public void drops(BlockBreakEvent event) {
         var block=event.getBlock(); var controller=FreezerBehavior.controller(block.getWorld(),new BlockPos(block.getX(),block.getY(),block.getZ()));
         if (controller!=null) controller.suppressDrops(!event.isDropItems() || event.getPlayer().getGameMode()==GameMode.CREATIVE);
+    }
+
+    @EventHandler(priority=EventPriority.MONITOR)
+    public void reload(CraftEngineReloadEvent event) {
+        FreezerController.wakeAll();
     }
 }

@@ -1,0 +1,44 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "criteria": {
+    "liangshan_ice_cone": {
+      "trigger": "minecraft:impossible"
+    },
+    "kita_stuffed_crisp": {
+      "trigger": "minecraft:impossible"
+    },
+    "pochi_pudding": {
+      "trigger": "minecraft:impossible"
+    },
+    "magic_crispy_corner": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "title": {
+      "translate": "advancements.kaleidoscope_twilight.collect_all_twilight_snack.title"
+    },
+    "description": {
+      "translate": "advancements.kaleidoscope_twilight.collect_all_twilight_snack.description"
+    },
+    "icon": {
+      "id": "minecraft:pumpkin_pie",
+      "count": 1
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "liangshan_ice_cone"
+    ],
+    [
+      "kita_stuffed_crisp"
+    ],
+    [
+      "pochi_pudding"
+    ],
+    [
+      "magic_crispy_corner"
+    ]
+  ]
+}

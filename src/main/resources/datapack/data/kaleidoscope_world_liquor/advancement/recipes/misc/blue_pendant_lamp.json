@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "trigger": "minecraft:impossible"
+    },
+    "has_yellow_pendant_lamp": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_yellow_pendant_lamp"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "kaleidoscope_world_liquor:blue_pendant_lamp"
+    ]
+  }
+}

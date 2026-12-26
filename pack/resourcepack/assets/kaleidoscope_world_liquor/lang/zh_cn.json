@@ -231,5 +231,11 @@
   "category.kaleidoscope_world_liquor.furniture": "酒馆家具扩展",
   "category.kaleidoscope_world_liquor.bar_stools": "高脚方凳",
   "category.kaleidoscope_world_liquor.paintings": "扩展挂画",
-  "effect.kaleidoscope_world_liquor.continuous_heal.description": "持续期间定时恢复生命值"
+  "effect.kaleidoscope_world_liquor.continuous_heal.description": "持续期间定时恢复生命值",
+  "advancements.kaleidoscope_world_liquor.lonely_rock.title": "孤独摇滚",
+  "advancements.kaleidoscope_world_liquor.lonely_rock.description": "收集四种点心",
+  "advancements.kaleidoscope_world_liquor.cheers.title": "干杯~",
+  "advancements.kaleidoscope_world_liquor.cheers.description": "获得一杯嗨棒",
+  "advancements.kaleidoscope_world_liquor.rusty_lake.title": "§cRusty Lake",
+  "advancements.kaleidoscope_world_liquor.rusty_lake.description": "获得一杯虾鸡尾酒"
 }

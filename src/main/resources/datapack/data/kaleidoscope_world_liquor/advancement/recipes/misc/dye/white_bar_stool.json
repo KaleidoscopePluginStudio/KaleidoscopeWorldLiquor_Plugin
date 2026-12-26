@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_bar_stool": {
+      "trigger": "minecraft:impossible"
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_bar_stool"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "kaleidoscope_world_liquor:dye/white_bar_stool"
+    ]
+  }
+}

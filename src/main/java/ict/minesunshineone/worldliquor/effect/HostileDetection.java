@@ -117,7 +117,7 @@ final class HostileDetection implements Listener,AutoCloseable {
                 kicking.set(false); if(disposed || closed) return;
                 update(this);
                 if(!disposed && active(this) && task==null) {
-                    ScheduledTask next = SafeScheduler.runEntityAtFixedRate(plugin, entity, tick -> update(this), () -> retire(this), 2, 2);
+                    ScheduledTask next = SafeScheduler.runEntityAtFixedRate(plugin, entity, tick -> update(this), () -> retire(this), 4, 4);
                     task = next;
                     if (next == null) retire(this);
                     else if (disposed) next.cancel();
@@ -267,7 +267,9 @@ final class HostileDetection implements Listener,AutoCloseable {
         Target target=targets.get(event.getEntity().getUniqueId());if(target!=null && target.entity==event.getEntity()) retire(target);
     }
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void teleport(PlayerTeleportEvent event) {
-        if(!viewers.isEmpty()) deactivate(event.getPlayer());
+        if(viewers.isEmpty()) return;
+        Location from=event.getFrom(), to=event.getTo();
+        if(to==null || from.getWorld()!=to.getWorld() || from.distanceSquared(to)>256) deactivate(event.getPlayer());
     }
     private void update(Target target) {
         if(closed || target.disposed) {retire(target);return;}

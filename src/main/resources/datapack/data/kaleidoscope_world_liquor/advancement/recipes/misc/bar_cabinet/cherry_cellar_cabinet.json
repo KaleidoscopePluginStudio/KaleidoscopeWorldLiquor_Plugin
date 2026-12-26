@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_slab": {
+      "trigger": "minecraft:impossible"
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_slab"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "kaleidoscope_world_liquor:bar_cabinet/cherry_cellar_cabinet"
+    ]
+  }
+}

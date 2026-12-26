@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_item_frame": {
+      "trigger": "minecraft:impossible"
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_item_frame"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "kaleidoscope_world_liquor:painting/dream_painting"
+    ]
+  }
+}

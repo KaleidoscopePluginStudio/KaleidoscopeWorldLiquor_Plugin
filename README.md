@@ -55,7 +55,8 @@
 ## 版本与构建
 
 - **运行要求**：Minecraft **`1.21.1–26.3`**（Paper / Folia）、Java **21+**（构建使用 **JDK 25**，统一输出 Java 21 `major 65` 字节码）。
-- **对标上游版本**：`Kaleidoscope World Liquor` **`1.2.0-neoforge+1.21.1-fix`**（NeoForge 1.21.1 官方正式版）。
+- **对标上游版本**：`Kaleidoscope World Liquor` **`1.2.1-neoforge+1.21.1`**（NeoForge 1.21.1 官方正式版）。
+- **26.12.24**：嗨棒改为橙色三份，鲜虾鸡尾酒改为红色两份和粉色一份。旧 `pine_colada` 仅为存档兼容保留，正常使用 `pina_colada`。更新家具染色、收集进度与格瓦斯效果。
 - **本地构建**（Windows 请使用 `gradlew.bat`）：
   ```sh
   ./gradlew :worldliquor:build -PserverDir=/path/to/initialized-26.3-server

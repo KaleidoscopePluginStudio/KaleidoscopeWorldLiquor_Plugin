@@ -4,8 +4,10 @@ import net.kaleidoscope.lib.recipe.ItemPolicy;
 
 import ict.minesunshineone.worldliquor.effect.WorldLiquorEffectBridge;
 import ict.minesunshineone.worldliquor.plugin.KaleidoscopeWorldLiquorPlugin;
+import ict.minesunshineone.tavern.block.behavior.BarrelBehavior;
 import ict.minesunshineone.tavern.block.entity.BarrelController;
 import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
+import net.momirealms.craftengine.bukkit.api.CraftEngineBlocks;
 import io.papermc.paper.registry.RegistryAccess;
 import io.papermc.paper.registry.RegistryKey;
 import io.papermc.paper.event.server.ServerResourcesReloadedEvent;
@@ -67,7 +69,8 @@ public final class BrewAccelerator implements Listener {
     public void cooldown(PlayerInteractEvent event) {
         Player player=event.getPlayer();ItemStack book=event.getItem();
         if(!enabled() || !ItemPolicy.special(book) || event.getHand()!=EquipmentSlot.HAND || event.getAction()!=Action.RIGHT_CLICK_BLOCK
-                || !Bukkit.isOwnedByCurrentRegion(player) || !matches(book)) return;
+                || event.getClickedBlock()==null || !Bukkit.isOwnedByCurrentRegion(player) || !matches(book)) return;
+        if(!BarrelBehavior.isBarrel(CraftEngineBlocks.getCustomBlockState(event.getClickedBlock()))) return;
         var actor=BukkitAdaptor.adapt(player);
         if(actor==null || actor.isFakePlayer()) return;
         if(cooling(player,book)) {event.setUseInteractedBlock(Event.Result.DENY);event.setUseItemInHand(Event.Result.DENY);}

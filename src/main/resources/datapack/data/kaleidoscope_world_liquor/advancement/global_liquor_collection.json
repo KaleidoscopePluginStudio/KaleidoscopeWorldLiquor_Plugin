@@ -1,0 +1,104 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "criteria": {
+    "bombay_sapphire_gin": {
+      "trigger": "minecraft:impossible"
+    },
+    "jack_daniel": {
+      "trigger": "minecraft:impossible"
+    },
+    "smirnoff_red_vodka": {
+      "trigger": "minecraft:impossible"
+    },
+    "absolut_vodka": {
+      "trigger": "minecraft:impossible"
+    },
+    "pina_colada": {
+      "trigger": "minecraft:impossible"
+    },
+    "maotai": {
+      "trigger": "minecraft:impossible"
+    },
+    "bacardi_carta_blanca": {
+      "trigger": "minecraft:impossible"
+    },
+    "spiryt_vodka": {
+      "trigger": "minecraft:impossible"
+    },
+    "skyy_vodka": {
+      "trigger": "minecraft:impossible"
+    },
+    "johnnie_walker": {
+      "trigger": "minecraft:impossible"
+    },
+    "lafite_1982": {
+      "trigger": "minecraft:impossible"
+    },
+    "strongbow": {
+      "trigger": "minecraft:impossible"
+    },
+    "dassai": {
+      "trigger": "minecraft:impossible"
+    },
+    "bamboo_leaf_green_liquor": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.kaleidoscope_world_liquor.collect_all_liquor.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:brewing_stand"
+    },
+    "title": {
+      "translate": "advancements.kaleidoscope_world_liquor.collect_all_liquor.title"
+    }
+  },
+  "requirements": [
+    [
+      "bombay_sapphire_gin"
+    ],
+    [
+      "jack_daniel"
+    ],
+    [
+      "smirnoff_red_vodka"
+    ],
+    [
+      "absolut_vodka"
+    ],
+    [
+      "pina_colada"
+    ],
+    [
+      "maotai"
+    ],
+    [
+      "bacardi_carta_blanca"
+    ],
+    [
+      "spiryt_vodka"
+    ],
+    [
+      "skyy_vodka"
+    ],
+    [
+      "johnnie_walker"
+    ],
+    [
+      "lafite_1982"
+    ],
+    [
+      "strongbow"
+    ],
+    [
+      "dassai"
+    ],
+    [
+      "bamboo_leaf_green_liquor"
+    ]
+  ]
+}

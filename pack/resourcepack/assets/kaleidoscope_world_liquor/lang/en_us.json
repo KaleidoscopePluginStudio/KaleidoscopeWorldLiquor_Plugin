@@ -228,5 +228,11 @@
   "category.kaleidoscope_world_liquor.furniture": "Tavern Furniture",
   "category.kaleidoscope_world_liquor.bar_stools": "Square Bar Stools",
   "category.kaleidoscope_world_liquor.paintings": "Additional Paintings",
-  "effect.kaleidoscope_world_liquor.continuous_heal.description": "Restores health at regular intervals"
+  "effect.kaleidoscope_world_liquor.continuous_heal.description": "Restores health at regular intervals",
+  "advancements.kaleidoscope_world_liquor.lonely_rock.title": "Lonely Rock",
+  "advancements.kaleidoscope_world_liquor.lonely_rock.description": "Collect four snacks",
+  "advancements.kaleidoscope_world_liquor.cheers.title": "Cheers~",
+  "advancements.kaleidoscope_world_liquor.cheers.description": "Obtain a Glass of Highball",
+  "advancements.kaleidoscope_world_liquor.rusty_lake.title": "Rusty Lake",
+  "advancements.kaleidoscope_world_liquor.rusty_lake.description": "Obtain a Glass of Shrimp Cocktail"
 }

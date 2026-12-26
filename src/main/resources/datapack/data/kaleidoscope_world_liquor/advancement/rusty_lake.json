@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "criteria": {
+    "shrimp_cocktail": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "title": {
+      "translate": "advancements.kaleidoscope_world_liquor.rusty_lake.title"
+    },
+    "description": {
+      "translate": "advancements.kaleidoscope_world_liquor.rusty_lake.description"
+    },
+    "icon": {
+      "id": "minecraft:tropical_fish",
+      "count": 1
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "shrimp_cocktail"
+    ]
+  ]
+}

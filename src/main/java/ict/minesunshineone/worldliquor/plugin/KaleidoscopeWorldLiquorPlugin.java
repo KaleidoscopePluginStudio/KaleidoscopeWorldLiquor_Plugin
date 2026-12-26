@@ -269,6 +269,9 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
             return;
         }
         this.tavern = tavernPlugin;
+        var discovery = manage(new net.kaleidoscope.lib.recipe.SourceRecipeDiscovery(this, namespace()));
+        getServer().getPluginManager().registerEvents(discovery, this);
+        getServer().getPluginManager().registerEvents(new LiquorAdvancements(), this);
         Path content = getDataFolder().toPath().getParent().resolve("CraftEngine/resources/" + namespace());
         try {
             int changed = FallbackProviders.apply(content, getLogger()::warning);
@@ -431,6 +434,7 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
     @Override
     public void onDisable() {
         try {
+            FreezerController.clearLoaded();
             super.onDisable();
         } finally {
             if (this.tavern != null && this.tavern.isEnabled()) {

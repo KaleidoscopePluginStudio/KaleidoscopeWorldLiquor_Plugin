@@ -1,0 +1,610 @@
+{
+  "rules": [
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/food/cola",
+      "criterion": "has_sugar",
+      "recipe": "kaleidoscope_world_liquor:cola",
+      "item": "minecraft:sugar"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/food/tonic_water",
+      "criterion": "has_sugar",
+      "recipe": "kaleidoscope_world_liquor:tonic_water",
+      "item": "minecraft:sugar"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_cabinet/birch_bar_cabinet",
+      "criterion": "has_slab",
+      "recipe": "kaleidoscope_world_liquor:bar_cabinet/birch_bar_cabinet",
+      "item": "minecraft:birch_slab"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_cabinet/birch_cellar_cabinet",
+      "criterion": "has_slab",
+      "recipe": "kaleidoscope_world_liquor:bar_cabinet/birch_cellar_cabinet",
+      "item": "minecraft:birch_slab"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_cabinet/birch_glass_bar_cabinet",
+      "criterion": "has_slab",
+      "recipe": "kaleidoscope_world_liquor:bar_cabinet/birch_glass_bar_cabinet",
+      "item": "minecraft:birch_slab"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_cabinet/cherry_bar_cabinet",
+      "criterion": "has_slab",
+      "recipe": "kaleidoscope_world_liquor:bar_cabinet/cherry_bar_cabinet",
+      "item": "minecraft:cherry_slab"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_cabinet/cherry_cellar_cabinet",
+      "criterion": "has_slab",
+      "recipe": "kaleidoscope_world_liquor:bar_cabinet/cherry_cellar_cabinet",
+      "item": "minecraft:cherry_slab"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_cabinet/cherry_glass_bar_cabinet",
+      "criterion": "has_slab",
+      "recipe": "kaleidoscope_world_liquor:bar_cabinet/cherry_glass_bar_cabinet",
+      "item": "minecraft:cherry_slab"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_cabinet/dark_oak_bar_cabinet",
+      "criterion": "has_slab",
+      "recipe": "kaleidoscope_world_liquor:bar_cabinet/dark_oak_bar_cabinet",
+      "item": "minecraft:dark_oak_slab"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_cabinet/dark_oak_cellar_cabinet",
+      "criterion": "has_slab",
+      "recipe": "kaleidoscope_world_liquor:bar_cabinet/dark_oak_cellar_cabinet",
+      "item": "minecraft:dark_oak_slab"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_cabinet/dark_oak_glass_bar_cabinet",
+      "criterion": "has_slab",
+      "recipe": "kaleidoscope_world_liquor:bar_cabinet/dark_oak_glass_bar_cabinet",
+      "item": "minecraft:dark_oak_slab"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_cabinet/oak_bar_cabinet",
+      "criterion": "has_slab",
+      "recipe": "kaleidoscope_world_liquor:bar_cabinet/oak_bar_cabinet",
+      "item": "minecraft:oak_slab"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_cabinet/oak_cellar_cabinet",
+      "criterion": "has_slab",
+      "recipe": "kaleidoscope_world_liquor:bar_cabinet/oak_cellar_cabinet",
+      "item": "minecraft:oak_slab"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_cabinet/oak_glass_bar_cabinet",
+      "criterion": "has_slab",
+      "recipe": "kaleidoscope_world_liquor:bar_cabinet/oak_glass_bar_cabinet",
+      "item": "minecraft:oak_slab"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_cabinet/spruce_bar_cabinet",
+      "criterion": "has_slab",
+      "recipe": "kaleidoscope_world_liquor:bar_cabinet/spruce_bar_cabinet",
+      "item": "minecraft:spruce_slab"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_cabinet/spruce_cellar_cabinet",
+      "criterion": "has_slab",
+      "recipe": "kaleidoscope_world_liquor:bar_cabinet/spruce_cellar_cabinet",
+      "item": "minecraft:spruce_slab"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_cabinet/spruce_glass_bar_cabinet",
+      "criterion": "has_slab",
+      "recipe": "kaleidoscope_world_liquor:bar_cabinet/spruce_glass_bar_cabinet",
+      "item": "minecraft:spruce_slab"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/bar_stool_black",
+      "criterion": "has_iron_ingot",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/bar_stool_black",
+      "item": "#c:ingots/iron"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/bar_stool_blue",
+      "criterion": "has_iron_ingot",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/bar_stool_blue",
+      "item": "#c:ingots/iron"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/bar_stool_brown",
+      "criterion": "has_iron_ingot",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/bar_stool_brown",
+      "item": "#c:ingots/iron"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/bar_stool_cyan",
+      "criterion": "has_iron_ingot",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/bar_stool_cyan",
+      "item": "#c:ingots/iron"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/bar_stool_gray",
+      "criterion": "has_iron_ingot",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/bar_stool_gray",
+      "item": "#c:ingots/iron"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/bar_stool_green",
+      "criterion": "has_iron_ingot",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/bar_stool_green",
+      "item": "#c:ingots/iron"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/bar_stool_light_blue",
+      "criterion": "has_iron_ingot",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/bar_stool_light_blue",
+      "item": "#c:ingots/iron"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/bar_stool_light_gray",
+      "criterion": "has_iron_ingot",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/bar_stool_light_gray",
+      "item": "#c:ingots/iron"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/bar_stool_lime",
+      "criterion": "has_iron_ingot",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/bar_stool_lime",
+      "item": "#c:ingots/iron"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/bar_stool_magenta",
+      "criterion": "has_iron_ingot",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/bar_stool_magenta",
+      "item": "#c:ingots/iron"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/bar_stool_orange",
+      "criterion": "has_iron_ingot",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/bar_stool_orange",
+      "item": "#c:ingots/iron"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/bar_stool_pink",
+      "criterion": "has_iron_ingot",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/bar_stool_pink",
+      "item": "#c:ingots/iron"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/bar_stool_purple",
+      "criterion": "has_iron_ingot",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/bar_stool_purple",
+      "item": "#c:ingots/iron"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/bar_stool_red",
+      "criterion": "has_iron_ingot",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/bar_stool_red",
+      "item": "#c:ingots/iron"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/bar_stool_white",
+      "criterion": "has_iron_ingot",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/bar_stool_white",
+      "item": "#c:ingots/iron"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/bar_stool_yellow",
+      "criterion": "has_iron_ingot",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/bar_stool_yellow",
+      "item": "#c:ingots/iron"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/dye_bar_stool_black",
+      "criterion": "has_stool",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/dye_bar_stool_black",
+      "inputs": [
+        "minecraft:chain",
+        "minecraft:iron_chain"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/dye_bar_stool_blue",
+      "criterion": "has_stool",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/dye_bar_stool_blue",
+      "inputs": [
+        "minecraft:chain",
+        "minecraft:iron_chain"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/dye_bar_stool_brown",
+      "criterion": "has_stool",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/dye_bar_stool_brown",
+      "inputs": [
+        "minecraft:chain",
+        "minecraft:iron_chain"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/dye_bar_stool_cyan",
+      "criterion": "has_stool",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/dye_bar_stool_cyan",
+      "inputs": [
+        "minecraft:chain",
+        "minecraft:iron_chain"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/dye_bar_stool_gray",
+      "criterion": "has_stool",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/dye_bar_stool_gray",
+      "inputs": [
+        "minecraft:chain",
+        "minecraft:iron_chain"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/dye_bar_stool_green",
+      "criterion": "has_stool",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/dye_bar_stool_green",
+      "inputs": [
+        "minecraft:chain",
+        "minecraft:iron_chain"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/dye_bar_stool_light_blue",
+      "criterion": "has_stool",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/dye_bar_stool_light_blue",
+      "inputs": [
+        "minecraft:chain",
+        "minecraft:iron_chain"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/dye_bar_stool_light_gray",
+      "criterion": "has_stool",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/dye_bar_stool_light_gray",
+      "inputs": [
+        "minecraft:chain",
+        "minecraft:iron_chain"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/dye_bar_stool_lime",
+      "criterion": "has_stool",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/dye_bar_stool_lime",
+      "inputs": [
+        "minecraft:chain",
+        "minecraft:iron_chain"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/dye_bar_stool_magenta",
+      "criterion": "has_stool",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/dye_bar_stool_magenta",
+      "inputs": [
+        "minecraft:chain",
+        "minecraft:iron_chain"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/dye_bar_stool_orange",
+      "criterion": "has_stool",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/dye_bar_stool_orange",
+      "inputs": [
+        "minecraft:chain",
+        "minecraft:iron_chain"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/dye_bar_stool_pink",
+      "criterion": "has_stool",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/dye_bar_stool_pink",
+      "inputs": [
+        "minecraft:chain",
+        "minecraft:iron_chain"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/dye_bar_stool_purple",
+      "criterion": "has_stool",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/dye_bar_stool_purple",
+      "inputs": [
+        "minecraft:chain",
+        "minecraft:iron_chain"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/dye_bar_stool_red",
+      "criterion": "has_stool",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/dye_bar_stool_red",
+      "inputs": [
+        "minecraft:chain",
+        "minecraft:iron_chain"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/dye_bar_stool_white",
+      "criterion": "has_stool",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/dye_bar_stool_white",
+      "inputs": [
+        "minecraft:chain",
+        "minecraft:iron_chain"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/bar_stool/dye_bar_stool_yellow",
+      "criterion": "has_stool",
+      "recipe": "kaleidoscope_world_liquor:bar_stool/dye_bar_stool_yellow",
+      "inputs": [
+        "minecraft:chain",
+        "minecraft:iron_chain"
+      ]
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/blue_pendant_lamp",
+      "criterion": "has_yellow_pendant_lamp",
+      "recipe": "kaleidoscope_world_liquor:blue_pendant_lamp",
+      "item": "kaleidoscope_tavern:yellow_pendant_lamp"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/black_bar_stool",
+      "criterion": "has_bar_stool",
+      "recipe": "kaleidoscope_world_liquor:dye/black_bar_stool",
+      "item": "kaleidoscope_tavern:black_bar_stool"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/black_sofa",
+      "criterion": "has_sofa",
+      "recipe": "kaleidoscope_world_liquor:dye/black_sofa",
+      "item": "kaleidoscope_tavern:black_sofa"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/blue_bar_stool",
+      "criterion": "has_bar_stool",
+      "recipe": "kaleidoscope_world_liquor:dye/blue_bar_stool",
+      "item": "kaleidoscope_tavern:blue_bar_stool"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/blue_sofa",
+      "criterion": "has_sofa",
+      "recipe": "kaleidoscope_world_liquor:dye/blue_sofa",
+      "item": "kaleidoscope_tavern:blue_sofa"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/brown_bar_stool",
+      "criterion": "has_bar_stool",
+      "recipe": "kaleidoscope_world_liquor:dye/brown_bar_stool",
+      "item": "kaleidoscope_tavern:brown_bar_stool"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/brown_sofa",
+      "criterion": "has_sofa",
+      "recipe": "kaleidoscope_world_liquor:dye/brown_sofa",
+      "item": "kaleidoscope_tavern:brown_sofa"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/cyan_bar_stool",
+      "criterion": "has_bar_stool",
+      "recipe": "kaleidoscope_world_liquor:dye/cyan_bar_stool",
+      "item": "kaleidoscope_tavern:cyan_bar_stool"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/cyan_sofa",
+      "criterion": "has_sofa",
+      "recipe": "kaleidoscope_world_liquor:dye/cyan_sofa",
+      "item": "kaleidoscope_tavern:cyan_sofa"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/gray_bar_stool",
+      "criterion": "has_bar_stool",
+      "recipe": "kaleidoscope_world_liquor:dye/gray_bar_stool",
+      "item": "kaleidoscope_tavern:gray_bar_stool"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/gray_sofa",
+      "criterion": "has_sofa",
+      "recipe": "kaleidoscope_world_liquor:dye/gray_sofa",
+      "item": "kaleidoscope_tavern:gray_sofa"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/green_bar_stool",
+      "criterion": "has_bar_stool",
+      "recipe": "kaleidoscope_world_liquor:dye/green_bar_stool",
+      "item": "kaleidoscope_tavern:green_bar_stool"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/green_sofa",
+      "criterion": "has_sofa",
+      "recipe": "kaleidoscope_world_liquor:dye/green_sofa",
+      "item": "kaleidoscope_tavern:green_sofa"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/light_blue_bar_stool",
+      "criterion": "has_bar_stool",
+      "recipe": "kaleidoscope_world_liquor:dye/light_blue_bar_stool",
+      "item": "kaleidoscope_tavern:light_blue_bar_stool"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/light_blue_sofa",
+      "criterion": "has_sofa",
+      "recipe": "kaleidoscope_world_liquor:dye/light_blue_sofa",
+      "item": "kaleidoscope_tavern:light_blue_sofa"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/light_gray_bar_stool",
+      "criterion": "has_bar_stool",
+      "recipe": "kaleidoscope_world_liquor:dye/light_gray_bar_stool",
+      "item": "kaleidoscope_tavern:light_gray_bar_stool"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/light_gray_sofa",
+      "criterion": "has_sofa",
+      "recipe": "kaleidoscope_world_liquor:dye/light_gray_sofa",
+      "item": "kaleidoscope_tavern:light_gray_sofa"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/lime_bar_stool",
+      "criterion": "has_bar_stool",
+      "recipe": "kaleidoscope_world_liquor:dye/lime_bar_stool",
+      "item": "kaleidoscope_tavern:lime_bar_stool"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/lime_sofa",
+      "criterion": "has_sofa",
+      "recipe": "kaleidoscope_world_liquor:dye/lime_sofa",
+      "item": "kaleidoscope_tavern:lime_sofa"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/magenta_bar_stool",
+      "criterion": "has_bar_stool",
+      "recipe": "kaleidoscope_world_liquor:dye/magenta_bar_stool",
+      "item": "kaleidoscope_tavern:magenta_bar_stool"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/magenta_sofa",
+      "criterion": "has_sofa",
+      "recipe": "kaleidoscope_world_liquor:dye/magenta_sofa",
+      "item": "kaleidoscope_tavern:magenta_sofa"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/orange_bar_stool",
+      "criterion": "has_bar_stool",
+      "recipe": "kaleidoscope_world_liquor:dye/orange_bar_stool",
+      "item": "kaleidoscope_tavern:orange_bar_stool"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/orange_sofa",
+      "criterion": "has_sofa",
+      "recipe": "kaleidoscope_world_liquor:dye/orange_sofa",
+      "item": "kaleidoscope_tavern:orange_sofa"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/pink_bar_stool",
+      "criterion": "has_bar_stool",
+      "recipe": "kaleidoscope_world_liquor:dye/pink_bar_stool",
+      "item": "kaleidoscope_tavern:pink_bar_stool"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/pink_sofa",
+      "criterion": "has_sofa",
+      "recipe": "kaleidoscope_world_liquor:dye/pink_sofa",
+      "item": "kaleidoscope_tavern:pink_sofa"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/purple_bar_stool",
+      "criterion": "has_bar_stool",
+      "recipe": "kaleidoscope_world_liquor:dye/purple_bar_stool",
+      "item": "kaleidoscope_tavern:purple_bar_stool"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/purple_sofa",
+      "criterion": "has_sofa",
+      "recipe": "kaleidoscope_world_liquor:dye/purple_sofa",
+      "item": "kaleidoscope_tavern:purple_sofa"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/red_bar_stool",
+      "criterion": "has_bar_stool",
+      "recipe": "kaleidoscope_world_liquor:dye/red_bar_stool",
+      "item": "kaleidoscope_tavern:red_bar_stool"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/red_sofa",
+      "criterion": "has_sofa",
+      "recipe": "kaleidoscope_world_liquor:dye/red_sofa",
+      "item": "kaleidoscope_tavern:red_sofa"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/white_bar_stool",
+      "criterion": "has_bar_stool",
+      "recipe": "kaleidoscope_world_liquor:dye/white_bar_stool",
+      "item": "kaleidoscope_tavern:white_bar_stool"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/white_sofa",
+      "criterion": "has_sofa",
+      "recipe": "kaleidoscope_world_liquor:dye/white_sofa",
+      "item": "kaleidoscope_tavern:white_sofa"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/yellow_bar_stool",
+      "criterion": "has_bar_stool",
+      "recipe": "kaleidoscope_world_liquor:dye/yellow_bar_stool",
+      "item": "kaleidoscope_tavern:yellow_bar_stool"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/dye/yellow_sofa",
+      "criterion": "has_sofa",
+      "recipe": "kaleidoscope_world_liquor:dye/yellow_sofa",
+      "item": "kaleidoscope_tavern:yellow_sofa"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/freezer",
+      "criterion": "has_iron_ingot",
+      "recipe": "kaleidoscope_world_liquor:freezer",
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/green_pendant_lamp",
+      "criterion": "has_yellow_pendant_lamp",
+      "recipe": "kaleidoscope_world_liquor:green_pendant_lamp",
+      "item": "kaleidoscope_tavern:yellow_pendant_lamp"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/painting/bfxm_painting",
+      "criterion": "has_item_frame",
+      "recipe": "kaleidoscope_world_liquor:painting/bfxm_painting",
+      "item": "minecraft:item_frame"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/painting/bmt_painting",
+      "criterion": "has_item_frame",
+      "recipe": "kaleidoscope_world_liquor:painting/bmt_painting",
+      "item": "minecraft:item_frame"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/painting/ch_painting",
+      "criterion": "has_item_frame",
+      "recipe": "kaleidoscope_world_liquor:painting/ch_painting",
+      "item": "minecraft:item_frame"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/painting/cha_painting",
+      "criterion": "has_item_frame",
+      "recipe": "kaleidoscope_world_liquor:painting/cha_painting",
+      "item": "minecraft:item_frame"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/painting/chen_painting",
+      "criterion": "has_item_frame",
+      "recipe": "kaleidoscope_world_liquor:painting/chen_painting",
+      "item": "minecraft:item_frame"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/painting/dream_painting",
+      "criterion": "has_item_frame",
+      "recipe": "kaleidoscope_world_liquor:painting/dream_painting",
+      "item": "minecraft:item_frame"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/painting/qxxy_painting",
+      "criterion": "has_item_frame",
+      "recipe": "kaleidoscope_world_liquor:painting/qxxy_painting",
+      "item": "minecraft:item_frame"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/painting/rabbit_painting",
+      "criterion": "has_item_frame",
+      "recipe": "kaleidoscope_world_liquor:painting/rabbit_painting",
+      "item": "minecraft:item_frame"
+    },
+    {
+      "advancement": "kaleidoscope_world_liquor:recipes/misc/pink_pendant_lamp",
+      "criterion": "has_yellow_pendant_lamp",
+      "recipe": "kaleidoscope_world_liquor:pink_pendant_lamp",
+      "item": "kaleidoscope_tavern:yellow_pendant_lamp"
+    }
+  ]
+}

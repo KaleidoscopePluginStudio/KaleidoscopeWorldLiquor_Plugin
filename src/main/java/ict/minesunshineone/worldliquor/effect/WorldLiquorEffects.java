@@ -58,7 +58,8 @@ final class WorldLiquorEffects implements Listener, AutoCloseable {
     private static final NamespacedKey EMPTY_LOOT_TABLE = NamespacedKey.minecraft("empty");
     private static final Registry<DamageType> DAMAGE_TYPE_REGISTRY = RegistryAccess.registryAccess().getRegistry(RegistryKey.DAMAGE_TYPE);
     private static final TagKey<DamageType> PROJECTILE=TagKey.create(RegistryKey.DAMAGE_TYPE,net.kyori.adventure.key.Key.key("minecraft:is_projectile")),
-            EXPLOSION=TagKey.create(RegistryKey.DAMAGE_TYPE,net.kyori.adventure.key.Key.key("minecraft:is_explosion"));
+            EXPLOSION=TagKey.create(RegistryKey.DAMAGE_TYPE,net.kyori.adventure.key.Key.key("minecraft:is_explosion")),
+            BYPASSES_INVULNERABILITY=TagKey.create(RegistryKey.DAMAGE_TYPE,net.kyori.adventure.key.Key.key("minecraft:bypasses_invulnerability"));
     private static final Key CROP_TAG = Key.of("minecraft:crops");
     private static final List<Key> ORE_TAGS=java.util.stream.Stream.of("c:ores","minecraft:coal_ores","minecraft:copper_ores",
             "minecraft:iron_ores","minecraft:gold_ores","minecraft:redstone_ores","minecraft:lapis_ores","minecraft:diamond_ores","minecraft:emerald_ores").map(Key::of).toList();
@@ -143,7 +144,7 @@ final class WorldLiquorEffects implements Listener, AutoCloseable {
             damage=WorldLiquorRules.doubleDamage((float)damage);
             doubleDamageFeedback(credited,target);
         }
-        if (tequila>=0) {
+        if (tequila>=0 && !bypassesInvulnerability(event)) {
             var maxHealth=target.getAttribute(MAX_HEALTH);
             if (maxHealth!=null) damage=Math.min(damage,WorldLiquorRules.damageCap((float) maxHealth.getValue(), tequila, (float) effects.balance().tequilaFloor()));
         }
@@ -157,6 +158,12 @@ final class WorldLiquorEffects implements Listener, AutoCloseable {
     private static boolean nativeCritical(Player player) {
         return !player.isOnGround() && !player.isClimbing() && !player.isInWater() && !player.hasPotionEffect(PotionEffectType.BLINDNESS)
                 && !player.isInsideVehicle() && player.getVelocity().getY()<0;
+    }
+    private static boolean bypassesInvulnerability(EntityDamageEvent event) {
+        DamageType damageType=event.getDamageSource().getDamageType();
+        if (damageType==DamageType.OUT_OF_WORLD || damageType==DamageType.GENERIC_KILL) return true;
+        var type=TypedKey.create(RegistryKey.DAMAGE_TYPE,damageType.key());
+        return DAMAGE_TYPE_REGISTRY.hasTag(BYPASSES_INVULNERABILITY) && DAMAGE_TYPE_REGISTRY.getTag(BYPASSES_INVULNERABILITY).contains(type);
     }
     private static boolean melee(EntityDamageEvent event) {
         var type=TypedKey.create(RegistryKey.DAMAGE_TYPE,event.getDamageSource().getDamageType().key());

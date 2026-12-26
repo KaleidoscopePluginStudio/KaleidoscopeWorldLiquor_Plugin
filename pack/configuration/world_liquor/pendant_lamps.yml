@@ -22,6 +22,7 @@ items:
 blocks:
   kaleidoscope_world_liquor:green_pendant_lamp:
     settings:
+      push_reaction: immoveable
       item: kaleidoscope_world_liquor:green_pendant_lamp
       hardness: 0.8
       resistance: 0.8
@@ -106,6 +107,7 @@ blocks:
               item: kaleidoscope_world_liquor:green_pendant_lamp
   kaleidoscope_world_liquor:pink_pendant_lamp:
     settings:
+      push_reaction: immoveable
       item: kaleidoscope_world_liquor:pink_pendant_lamp
       hardness: 0.8
       resistance: 0.8

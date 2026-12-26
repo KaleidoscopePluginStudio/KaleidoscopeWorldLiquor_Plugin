@@ -2753,6 +2753,10 @@ kaleidoscope_tavern:effects:
           duration: 80
           effect: kaleidoscope_world_liquor:ground_crit
           probability: 1.0
+        - amplifier: 0
+          duration: 80
+          effect: kaleidoscope_world_liquor:double_damage
+          probability: 1.0
       '4':
         - amplifier: 0
           duration: 30
@@ -2761,6 +2765,10 @@ kaleidoscope_tavern:effects:
         - amplifier: 0
           duration: 240
           effect: kaleidoscope_world_liquor:ground_crit
+          probability: 1.0
+        - amplifier: 0
+          duration: 240
+          effect: kaleidoscope_world_liquor:double_damage
           probability: 1.0
       '5':
         - amplifier: 0
@@ -2771,6 +2779,10 @@ kaleidoscope_tavern:effects:
           duration: 600
           effect: kaleidoscope_world_liquor:ground_crit
           probability: 1.0
+        - amplifier: 1
+          duration: 600
+          effect: kaleidoscope_world_liquor:double_damage
+          probability: 1.0
       '6':
         - amplifier: 0
           duration: 10
@@ -2779,6 +2791,10 @@ kaleidoscope_tavern:effects:
         - amplifier: 2
           duration: 1920
           effect: kaleidoscope_world_liquor:ground_crit
+          probability: 1.0
+        - amplifier: 2
+          duration: 1920
+          effect: kaleidoscope_world_liquor:double_damage
           probability: 1.0
   kaleidoscope_world_liquor:lafite_1982:
     duration-unit: seconds

@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "criteria": {
+    "highball": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "title": {
+      "translate": "advancements.kaleidoscope_world_liquor.cheers.title"
+    },
+    "description": {
+      "translate": "advancements.kaleidoscope_world_liquor.cheers.description"
+    },
+    "icon": {
+      "id": "minecraft:honey_bottle",
+      "count": 1
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "highball"
+    ]
+  ]
+}

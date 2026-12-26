@@ -46,10 +46,10 @@ final class FrostWalker implements AutoCloseable {
     private volatile boolean closed;
     FrostWalker(AddonPlugin plugin,WorldLiquorEffectManager effects) { this.plugin=plugin;this.effects=effects; }
     void tick(Player player,int amplifier) {
-        if(closed || !player.isOnGround()) { clear(player.getUniqueId()); return; }
+        if(closed || !player.isOnGround()) { pause(player.getUniqueId()); return; }
         World world=player.getWorld();
         int bx=(int)Math.floor(player.getX()),y=(int)Math.floor(player.getY())-1,bz=(int)Math.floor(player.getZ());
-        if(y<world.getMinHeight() || y+1>=world.getMaxHeight()) { clear(player.getUniqueId()); return; }
+        if(y<world.getMinHeight() || y+1>=world.getMaxHeight()) { pause(player.getUniqueId()); return; }
         int radius=3+amplifier;
         Row row=rows.computeIfAbsent(player.getUniqueId(),id->new Row());
         Frame frame=row.latest;
@@ -97,6 +97,7 @@ final class FrostWalker implements AutoCloseable {
                 LevelAccessorProxy.INSTANCE.scheduleTick$0(level,LocationUtils.toBlockPos(new BlockPos(x,frame.y,z)),ice,60);
         }
     }
+    private void pause(UUID id) { Row row=rows.get(id); if(row!=null) row.latest=null; }
     void clear(UUID id) { Row row=rows.remove(id); if(row!=null) row.latest=null; }
     static long key(int x,int z) { return ((long)x<<32)|(z&0xffffffffL); }
     @Override public void close() { closed=true; for(Row row:rows.values()) row.latest=null;rows.clear(); }
