@@ -1036,29 +1036,49 @@ kaleidoscope_tavern:cabinet_items:
 config_factory#cellar_cabinets_visuals:
   instances:
     - path: brew/birch_cellar_cabinet/left
+      label: block.kaleidoscope_world_liquor.birch_cellar_cabinet
     - path: brew/birch_cellar_cabinet/middle
+      label: block.kaleidoscope_world_liquor.birch_cellar_cabinet
     - path: brew/birch_cellar_cabinet/right
+      label: block.kaleidoscope_world_liquor.birch_cellar_cabinet
     - path: brew/birch_cellar_cabinet/single
+      label: block.kaleidoscope_world_liquor.birch_cellar_cabinet
     - path: brew/cherry_cellar_cabinet/left
+      label: block.kaleidoscope_world_liquor.cherry_cellar_cabinet
     - path: brew/cherry_cellar_cabinet/middle
+      label: block.kaleidoscope_world_liquor.cherry_cellar_cabinet
     - path: brew/cherry_cellar_cabinet/right
+      label: block.kaleidoscope_world_liquor.cherry_cellar_cabinet
     - path: brew/cherry_cellar_cabinet/single
+      label: block.kaleidoscope_world_liquor.cherry_cellar_cabinet
     - path: brew/dark_oak_cellar_cabinet/left
+      label: block.kaleidoscope_world_liquor.dark_oak_cellar_cabinet
     - path: brew/dark_oak_cellar_cabinet/middle
+      label: block.kaleidoscope_world_liquor.dark_oak_cellar_cabinet
     - path: brew/dark_oak_cellar_cabinet/right
+      label: block.kaleidoscope_world_liquor.dark_oak_cellar_cabinet
     - path: brew/dark_oak_cellar_cabinet/single
+      label: block.kaleidoscope_world_liquor.dark_oak_cellar_cabinet
     - path: brew/oak_cellar_cabinet/left
+      label: block.kaleidoscope_world_liquor.oak_cellar_cabinet
     - path: brew/oak_cellar_cabinet/middle
+      label: block.kaleidoscope_world_liquor.oak_cellar_cabinet
     - path: brew/oak_cellar_cabinet/right
+      label: block.kaleidoscope_world_liquor.oak_cellar_cabinet
     - path: brew/oak_cellar_cabinet/single
+      label: block.kaleidoscope_world_liquor.oak_cellar_cabinet
     - path: brew/spruce_cellar_cabinet/left
+      label: block.kaleidoscope_world_liquor.spruce_cellar_cabinet
     - path: brew/spruce_cellar_cabinet/middle
+      label: block.kaleidoscope_world_liquor.spruce_cellar_cabinet
     - path: brew/spruce_cellar_cabinet/right
+      label: block.kaleidoscope_world_liquor.spruce_cellar_cabinet
     - path: brew/spruce_cellar_cabinet/single
+      label: block.kaleidoscope_world_liquor.spruce_cellar_cabinet
   blueprint:
     items:
       show:kaleidoscope_world_liquor/visual/${path}:
         material: minecraft:paper
         model: kaleidoscope_world_liquor:block/${path}
         data:
-          item_name: <!i><gray>展示模型
+          item_name: <!i><white><lang:${label}>

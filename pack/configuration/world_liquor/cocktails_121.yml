@@ -43,7 +43,7 @@ items:
           index: 0
           default: 16777215
     data:
-      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.around_the_world> <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.around_the_world>
   kaleidoscope_world_liquor:gin_tonic:
     material: minecraft:paper
     data:
@@ -88,7 +88,7 @@ items:
           index: 0
           default: 16777215
     data:
-      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.gin_tonic> <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.gin_tonic>
   kaleidoscope_world_liquor:highball:
     material: minecraft:paper
     data:
@@ -133,7 +133,7 @@ items:
           index: 0
           default: 16777215
     data:
-      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.highball> <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.highball>
   kaleidoscope_world_liquor:jerk:
     material: minecraft:paper
     data:
@@ -178,7 +178,7 @@ items:
           index: 0
           default: 16777215
     data:
-      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.jerk> <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.jerk>
   kaleidoscope_world_liquor:long_island_iced_tea:
     material: minecraft:paper
     data:
@@ -223,7 +223,7 @@ items:
           index: 0
           default: 16777215
     data:
-      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.long_island_iced_tea> <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.long_island_iced_tea>
   kaleidoscope_world_liquor:pine_colada:
     material: minecraft:paper
     data:
@@ -268,7 +268,7 @@ items:
           index: 0
           default: 16777215
     data:
-      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.pine_colada> <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.pine_colada>
   kaleidoscope_world_liquor:shrimp_cocktail:
     material: minecraft:paper
     data:
@@ -313,7 +313,7 @@ items:
           index: 0
           default: 16777215
     data:
-      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.shrimp_cocktail> <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.shrimp_cocktail>
 blocks:
   kaleidoscope_world_liquor:around_the_world:
     settings:

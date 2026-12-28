@@ -1,10 +1,15 @@
+items:
+  show:kaleidoscope_world_liquor/category/maotai:
+    material: minecraft:paper
+    model: kaleidoscope_world_liquor:item/maotai
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.maotai>
+
 categories:
   kaleidoscope_world_liquor:world_liquor:
     priority: 19
     name: <!i><gold><lang:category.kaleidoscope_world_liquor.world_liquor>
-    icon: kaleidoscope_world_liquor:maotai
-    lore:
-      - <!i><gray><lang:tooltip.kaleidoscope_world_liquor.world_liquor.requires_tavern>
+    icon: show:kaleidoscope_world_liquor/category/maotai
     list:
       - '#kaleidoscope_world_liquor:drinks'
       - '#kaleidoscope_world_liquor:furniture'
@@ -13,7 +18,7 @@ categories:
   kaleidoscope_world_liquor:drinks:
     hidden: true
     name: <!i><white><lang:category.kaleidoscope_world_liquor.drinks>
-    icon: kaleidoscope_world_liquor:maotai
+    icon: show:kaleidoscope_world_liquor/category/maotai
     list:
       - kaleidoscope_world_liquor:maotai
       - kaleidoscope_world_liquor:bamboo_leaf_green_liquor
@@ -63,6 +68,13 @@ categories:
       - kaleidoscope_world_liquor:dark_oak_cellar_cabinet
       - kaleidoscope_world_liquor:cherry_bar_cabinet
       - kaleidoscope_world_liquor:cherry_cellar_cabinet
+      - kaleidoscope_world_liquor:oak_glass_bar_cabinet
+      - kaleidoscope_world_liquor:spruce_glass_bar_cabinet
+      - kaleidoscope_world_liquor:birch_glass_bar_cabinet
+      - kaleidoscope_world_liquor:dark_oak_glass_bar_cabinet
+      - kaleidoscope_world_liquor:cherry_glass_bar_cabinet
+      - kaleidoscope_world_liquor:green_pendant_lamp
+      - kaleidoscope_world_liquor:pink_pendant_lamp
   kaleidoscope_world_liquor:bar_stools:
     hidden: true
     name: <!i><white><lang:category.kaleidoscope_world_liquor.bar_stools>

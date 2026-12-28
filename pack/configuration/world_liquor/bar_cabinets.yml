@@ -93,7 +93,7 @@ items:
     material: minecraft:paper
     model: minecraft:block/cake
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.minecraft.cake>
 blocks:
   kaleidoscope_world_liquor:oak_bar_cabinet:
     settings:
@@ -1053,29 +1053,49 @@ kaleidoscope_tavern:cabinet_items:
 config_factory#bar_cabinets_visuals:
   instances:
     - path: brew/birch_bar_cabinet/left
+      label: block.kaleidoscope_world_liquor.birch_bar_cabinet
     - path: brew/birch_bar_cabinet/middle
+      label: block.kaleidoscope_world_liquor.birch_bar_cabinet
     - path: brew/birch_bar_cabinet/right
+      label: block.kaleidoscope_world_liquor.birch_bar_cabinet
     - path: brew/birch_bar_cabinet/single
+      label: block.kaleidoscope_world_liquor.birch_bar_cabinet
     - path: brew/cherry_bar_cabinet/left
+      label: block.kaleidoscope_world_liquor.cherry_bar_cabinet
     - path: brew/cherry_bar_cabinet/middle
+      label: block.kaleidoscope_world_liquor.cherry_bar_cabinet
     - path: brew/cherry_bar_cabinet/right
+      label: block.kaleidoscope_world_liquor.cherry_bar_cabinet
     - path: brew/cherry_bar_cabinet/single
+      label: block.kaleidoscope_world_liquor.cherry_bar_cabinet
     - path: brew/dark_oak_bar_cabinet/left
+      label: block.kaleidoscope_world_liquor.dark_oak_bar_cabinet
     - path: brew/dark_oak_bar_cabinet/middle
+      label: block.kaleidoscope_world_liquor.dark_oak_bar_cabinet
     - path: brew/dark_oak_bar_cabinet/right
+      label: block.kaleidoscope_world_liquor.dark_oak_bar_cabinet
     - path: brew/dark_oak_bar_cabinet/single
+      label: block.kaleidoscope_world_liquor.dark_oak_bar_cabinet
     - path: brew/oak_bar_cabinet/left
+      label: block.kaleidoscope_world_liquor.oak_bar_cabinet
     - path: brew/oak_bar_cabinet/middle
+      label: block.kaleidoscope_world_liquor.oak_bar_cabinet
     - path: brew/oak_bar_cabinet/right
+      label: block.kaleidoscope_world_liquor.oak_bar_cabinet
     - path: brew/oak_bar_cabinet/single
+      label: block.kaleidoscope_world_liquor.oak_bar_cabinet
     - path: brew/spruce_bar_cabinet/left
+      label: block.kaleidoscope_world_liquor.spruce_bar_cabinet
     - path: brew/spruce_bar_cabinet/middle
+      label: block.kaleidoscope_world_liquor.spruce_bar_cabinet
     - path: brew/spruce_bar_cabinet/right
+      label: block.kaleidoscope_world_liquor.spruce_bar_cabinet
     - path: brew/spruce_bar_cabinet/single
+      label: block.kaleidoscope_world_liquor.spruce_bar_cabinet
   blueprint:
     items:
       show:kaleidoscope_world_liquor/visual/${path}:
         material: minecraft:paper
         model: kaleidoscope_world_liquor:block/${path}
         data:
-          item_name: <!i><gray>展示模型
+          item_name: <!i><white><lang:${label}>

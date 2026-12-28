@@ -13,12 +13,12 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/fridge_close
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_open:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/fridge_open
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   kaleidoscope_twilight:liangshan_ice_cone:
     material: minecraft:apple
     model: kaleidoscope_twilight:item/liangshan_ice_cone
@@ -227,7 +227,7 @@ items:
         - type: constant
           value: 4159204
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/minecraft/water/east:
     material: minecraft:paper
     model:
@@ -237,7 +237,7 @@ items:
         - type: constant
           value: 4159204
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/minecraft/water/south:
     material: minecraft:paper
     model:
@@ -247,7 +247,7 @@ items:
         - type: constant
           value: 4159204
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/minecraft/water/west:
     material: minecraft:paper
     model:
@@ -257,7 +257,7 @@ items:
         - type: constant
           value: 4159204
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/minecraft/lava/north:
     material: minecraft:paper
     model:
@@ -267,7 +267,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/minecraft/lava/east:
     material: minecraft:paper
     model:
@@ -277,7 +277,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/minecraft/lava/south:
     material: minecraft:paper
     model:
@@ -287,7 +287,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/minecraft/lava/west:
     material: minecraft:paper
     model:
@@ -297,7 +297,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/minecraft/milk/north:
     material: minecraft:paper
     model:
@@ -307,7 +307,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/minecraft/milk/east:
     material: minecraft:paper
     model:
@@ -317,7 +317,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/minecraft/milk/south:
     material: minecraft:paper
     model:
@@ -327,7 +327,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/minecraft/milk/west:
     material: minecraft:paper
     model:
@@ -337,7 +337,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/kaleidoscope_tavern/grape_juice/north:
     material: minecraft:paper
     model:
@@ -347,7 +347,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/kaleidoscope_tavern/grape_juice/east:
     material: minecraft:paper
     model:
@@ -357,7 +357,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/kaleidoscope_tavern/grape_juice/south:
     material: minecraft:paper
     model:
@@ -367,7 +367,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/kaleidoscope_tavern/grape_juice/west:
     material: minecraft:paper
     model:
@@ -377,7 +377,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/kaleidoscope_tavern/sweet_berries_juice/north:
     material: minecraft:paper
     model:
@@ -387,7 +387,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/kaleidoscope_tavern/sweet_berries_juice/east:
     material: minecraft:paper
     model:
@@ -397,7 +397,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/kaleidoscope_tavern/sweet_berries_juice/south:
     material: minecraft:paper
     model:
@@ -407,7 +407,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/fluid/kaleidoscope_tavern/sweet_berries_juice/west:
     material: minecraft:paper
     model:
@@ -417,7 +417,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/minecraft/block/ice/north:
     material: minecraft:paper
     model:
@@ -427,7 +427,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/minecraft/block/ice/east:
     material: minecraft:paper
     model:
@@ -437,7 +437,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/minecraft/block/ice/south:
     material: minecraft:paper
     model:
@@ -447,7 +447,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/minecraft/block/ice/west:
     material: minecraft:paper
     model:
@@ -457,7 +457,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/minecraft/block/snow/north:
     material: minecraft:paper
     model:
@@ -467,7 +467,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/minecraft/block/snow/east:
     material: minecraft:paper
     model:
@@ -477,7 +477,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/minecraft/block/snow/south:
     material: minecraft:paper
     model:
@@ -487,7 +487,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/minecraft/block/snow/west:
     material: minecraft:paper
     model:
@@ -497,7 +497,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/minecraft/block/obsidian/north:
     material: minecraft:paper
     model:
@@ -507,7 +507,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/minecraft/block/obsidian/east:
     material: minecraft:paper
     model:
@@ -517,7 +517,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/minecraft/block/obsidian/south:
     material: minecraft:paper
     model:
@@ -527,7 +527,7 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/minecraft/block/obsidian/west:
     material: minecraft:paper
     model:
@@ -537,8 +537,10 @@ items:
         - type: constant
           value: 16777215
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
   show:kaleidoscope_tavern/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/ice/north:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
     material: minecraft:paper
     model:
       type: model
@@ -547,6 +549,8 @@ items:
         - type: constant
           value: 16777215
   show:kaleidoscope_tavern/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/ice/east:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
     material: minecraft:paper
     model:
       type: model
@@ -555,6 +559,8 @@ items:
         - type: constant
           value: 16777215
   show:kaleidoscope_tavern/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/ice/south:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
     material: minecraft:paper
     model:
       type: model
@@ -563,6 +569,8 @@ items:
         - type: constant
           value: 16777215
   show:kaleidoscope_tavern/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/ice/west:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
     material: minecraft:paper
     model:
       type: model
@@ -571,6 +579,8 @@ items:
         - type: constant
           value: 16777215
   show:kaleidoscope_tavern/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/snow/north:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
     material: minecraft:paper
     model:
       type: model
@@ -579,6 +589,8 @@ items:
         - type: constant
           value: 16777215
   show:kaleidoscope_tavern/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/snow/east:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
     material: minecraft:paper
     model:
       type: model
@@ -587,6 +599,8 @@ items:
         - type: constant
           value: 16777215
   show:kaleidoscope_tavern/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/snow/south:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
     material: minecraft:paper
     model:
       type: model
@@ -595,6 +609,8 @@ items:
         - type: constant
           value: 16777215
   show:kaleidoscope_tavern/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/snow/west:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
     material: minecraft:paper
     model:
       type: model
@@ -603,6 +619,8 @@ items:
         - type: constant
           value: 16777215
   show:kaleidoscope_tavern/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/magma/north:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
     material: minecraft:paper
     model:
       type: model
@@ -611,6 +629,8 @@ items:
         - type: constant
           value: 16777215
   show:kaleidoscope_tavern/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/magma/east:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
     material: minecraft:paper
     model:
       type: model
@@ -619,6 +639,8 @@ items:
         - type: constant
           value: 16777215
   show:kaleidoscope_tavern/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/magma/south:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
     material: minecraft:paper
     model:
       type: model
@@ -627,6 +649,8 @@ items:
         - type: constant
           value: 16777215
   show:kaleidoscope_tavern/world_liquor/freezer_surface/kaleidoscope_world_liquor/block/magma/west:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_world_liquor.freezer>
     material: minecraft:paper
     model:
       type: model

@@ -93,7 +93,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/bfxm
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:tooltip.kaleidoscope_tavern.bfxm_painting>
   kaleidoscope_tavern:bmt_painting:
     material: minecraft:paper
     model: kaleidoscope_tavern:item/bmt_painting
@@ -188,7 +188,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/bmt
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:tooltip.kaleidoscope_tavern.bmt_painting>
   kaleidoscope_tavern:ch_painting:
     material: minecraft:paper
     model: kaleidoscope_tavern:item/ch_painting
@@ -283,7 +283,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/ch
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:tooltip.kaleidoscope_tavern.ch_painting>
   kaleidoscope_tavern:cha_painting:
     material: minecraft:paper
     model: kaleidoscope_tavern:item/cha_painting
@@ -378,7 +378,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/cha
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:tooltip.kaleidoscope_tavern.cha_painting>
   kaleidoscope_tavern:chen_painting:
     material: minecraft:paper
     model: kaleidoscope_tavern:item/chen_painting
@@ -473,7 +473,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/chen
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:tooltip.kaleidoscope_tavern.chen_painting>
   kaleidoscope_tavern:dream_painting:
     material: minecraft:paper
     model: kaleidoscope_tavern:item/dream_painting
@@ -568,7 +568,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/dream
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:tooltip.kaleidoscope_tavern.dream_painting>
   kaleidoscope_tavern:qxxy_painting:
     material: minecraft:paper
     model: kaleidoscope_tavern:item/qxxy_painting
@@ -663,7 +663,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/qxxy
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:tooltip.kaleidoscope_tavern.qxxy_painting>
   kaleidoscope_tavern:rabbit_painting:
     material: minecraft:paper
     model: kaleidoscope_tavern:item/rabbit_painting
@@ -758,7 +758,7 @@ items:
     material: minecraft:paper
     model: kaleidoscope_tavern:block/deco/painting/rabbit
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:tooltip.kaleidoscope_tavern.rabbit_painting>
 recipes:
   kaleidoscope_world_liquor:painting/bfxm_painting:
     type: shapeless

@@ -3,4 +3,4 @@ items:
     material: minecraft:paper
     model: kaleidoscope_tavern:block/world_liquor/treasure_outline
     data:
-      item_name: <!i><gray>酒馆内部模型 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:effect.kaleidoscope_world_liquor.treasure_sense>

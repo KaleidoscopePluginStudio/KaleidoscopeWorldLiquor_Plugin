@@ -45,22 +45,22 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/absolut_vodka/count1
     data:
-      item_name: <!i><white>绝对伏特加 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.absolut_vodka>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/absolut_vodka/2:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/absolut_vodka/count2
     data:
-      item_name: <!i><white>绝对伏特加 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.absolut_vodka>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/absolut_vodka/3:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/absolut_vodka/count3
     data:
-      item_name: <!i><white>绝对伏特加 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.absolut_vodka>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/absolut_vodka/4:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/absolut_vodka/count4
     data:
-      item_name: <!i><white>绝对伏特加 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.absolut_vodka>
   kaleidoscope_world_liquor:bacardi_carta_blanca:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bacardi_carta_blanca
@@ -107,22 +107,22 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/bacardi_carta_blanca/count1
     data:
-      item_name: <!i><white>百加得白朗姆 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bacardi_carta_blanca>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/bacardi_carta_blanca/2:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/bacardi_carta_blanca/count2
     data:
-      item_name: <!i><white>百加得白朗姆 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bacardi_carta_blanca>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/bacardi_carta_blanca/3:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/bacardi_carta_blanca/count3
     data:
-      item_name: <!i><white>百加得白朗姆 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bacardi_carta_blanca>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/bacardi_carta_blanca/4:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/bacardi_carta_blanca/count4
     data:
-      item_name: <!i><white>百加得白朗姆 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bacardi_carta_blanca>
   kaleidoscope_world_liquor:bamboo_leaf_green_liquor:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bamboo_leaf_green_liquor
@@ -169,22 +169,22 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/bamboo_leaf_green_liquor/count1
     data:
-      item_name: <!i><white>竹叶青 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bamboo_leaf_green_liquor>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/bamboo_leaf_green_liquor/2:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/bamboo_leaf_green_liquor/count2
     data:
-      item_name: <!i><white>竹叶青 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bamboo_leaf_green_liquor>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/bamboo_leaf_green_liquor/3:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/bamboo_leaf_green_liquor/count3
     data:
-      item_name: <!i><white>竹叶青 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bamboo_leaf_green_liquor>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/bamboo_leaf_green_liquor/4:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/bamboo_leaf_green_liquor/count4
     data:
-      item_name: <!i><white>竹叶青 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bamboo_leaf_green_liquor>
   kaleidoscope_world_liquor:bombay_sapphire_gin:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/bombay_sapphire_gin
@@ -231,22 +231,22 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/bombay_sapphire_gin/count1
     data:
-      item_name: <!i><white>孟买蓝宝石金酒 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bombay_sapphire_gin>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/bombay_sapphire_gin/2:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/bombay_sapphire_gin/count2
     data:
-      item_name: <!i><white>孟买蓝宝石金酒 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bombay_sapphire_gin>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/bombay_sapphire_gin/3:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/bombay_sapphire_gin/count3
     data:
-      item_name: <!i><white>孟买蓝宝石金酒 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bombay_sapphire_gin>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/bombay_sapphire_gin/4:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/bombay_sapphire_gin/count4
     data:
-      item_name: <!i><white>孟买蓝宝石金酒 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.bombay_sapphire_gin>
   kaleidoscope_world_liquor:cool_tea:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/cool_tea
@@ -293,22 +293,22 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/cool_ice_tea/count1
     data:
-      item_name: <!i><white>劲凉冰红茶 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.cool_tea>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/cool_tea/2:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/cool_ice_tea/count2
     data:
-      item_name: <!i><white>劲凉冰红茶 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.cool_tea>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/cool_tea/3:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/cool_ice_tea/count3
     data:
-      item_name: <!i><white>劲凉冰红茶 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.cool_tea>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/cool_tea/4:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/cool_ice_tea/count4
     data:
-      item_name: <!i><white>劲凉冰红茶 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.cool_tea>
   kaleidoscope_world_liquor:dassai:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/dassai
@@ -355,22 +355,22 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/dassai/count1
     data:
-      item_name: <!i><white>獺祭 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.dassai>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/dassai/2:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/dassai/count2
     data:
-      item_name: <!i><white>獺祭 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.dassai>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/dassai/3:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/dassai/count3
     data:
-      item_name: <!i><white>獺祭 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.dassai>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/dassai/4:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/dassai/count4
     data:
-      item_name: <!i><white>獺祭 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.dassai>
   smc:ice_tea:
     material: minecraft:paper
     model: smc:item/ice_tea
@@ -417,22 +417,22 @@ items:
     material: minecraft:paper
     model: smc:block/brew/drink/ice_tea/count1
     data:
-      item_name: <!i><white>冰红茶 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.smc.ice_tea>
   show:kaleidoscope_tavern/drink/smc/ice_tea/2:
     material: minecraft:paper
     model: smc:block/brew/drink/ice_tea/count2
     data:
-      item_name: <!i><white>冰红茶 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.smc.ice_tea>
   show:kaleidoscope_tavern/drink/smc/ice_tea/3:
     material: minecraft:paper
     model: smc:block/brew/drink/ice_tea/count3
     data:
-      item_name: <!i><white>冰红茶 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.smc.ice_tea>
   show:kaleidoscope_tavern/drink/smc/ice_tea/4:
     material: minecraft:paper
     model: smc:block/brew/drink/ice_tea/count4
     data:
-      item_name: <!i><white>冰红茶 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.smc.ice_tea>
   smc:friends_drink:
     material: minecraft:paper
     model: smc:item/friends_drink
@@ -479,22 +479,22 @@ items:
     material: minecraft:paper
     model: smc:block/brew/drink/friends_drink/count1
     data:
-      item_name: <!i><white>朋友的酒 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.smc.friends_drink>
   show:kaleidoscope_tavern/drink/smc/friends_drink/2:
     material: minecraft:paper
     model: smc:block/brew/drink/friends_drink/count2
     data:
-      item_name: <!i><white>朋友的酒 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.smc.friends_drink>
   show:kaleidoscope_tavern/drink/smc/friends_drink/3:
     material: minecraft:paper
     model: smc:block/brew/drink/friends_drink/count3
     data:
-      item_name: <!i><white>朋友的酒 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.smc.friends_drink>
   show:kaleidoscope_tavern/drink/smc/friends_drink/4:
     material: minecraft:paper
     model: smc:block/brew/drink/friends_drink/count4
     data:
-      item_name: <!i><white>朋友的酒 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:item.smc.friends_drink>
   kaleidoscope_world_liquor:jack_daniel:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/jack_daniel
@@ -541,22 +541,22 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/jack_daniel/count1
     data:
-      item_name: <!i><white>杰克丹尼 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.jack_daniel>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/jack_daniel/2:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/jack_daniel/count2
     data:
-      item_name: <!i><white>杰克丹尼 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.jack_daniel>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/jack_daniel/3:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/jack_daniel/count3
     data:
-      item_name: <!i><white>杰克丹尼 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.jack_daniel>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/jack_daniel/4:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/jack_daniel/count4
     data:
-      item_name: <!i><white>杰克丹尼 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.jack_daniel>
   kaleidoscope_world_liquor:johnnie_walker:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/johnnie_walker
@@ -603,22 +603,22 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/johnnie_walker/count1
     data:
-      item_name: <!i><white>尊尼获加 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.johnnie_walker>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/johnnie_walker/2:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/johnnie_walker/count2
     data:
-      item_name: <!i><white>尊尼获加 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.johnnie_walker>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/johnnie_walker/3:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/johnnie_walker/count3
     data:
-      item_name: <!i><white>尊尼获加 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.johnnie_walker>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/johnnie_walker/4:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/johnnie_walker/count4
     data:
-      item_name: <!i><white>尊尼获加 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.johnnie_walker>
   kaleidoscope_world_liquor:kwas_chlebowy:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/kwas_chlebowy
@@ -664,22 +664,22 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/kwas_chlebowy/count1
     data:
-      item_name: <!i><white>格瓦斯 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.kwas_chlebowy>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/kwas_chlebowy/2:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/kwas_chlebowy/count2
     data:
-      item_name: <!i><white>格瓦斯 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.kwas_chlebowy>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/kwas_chlebowy/3:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/kwas_chlebowy/count3
     data:
-      item_name: <!i><white>格瓦斯 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.kwas_chlebowy>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/kwas_chlebowy/4:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/kwas_chlebowy/count4
     data:
-      item_name: <!i><white>格瓦斯 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.kwas_chlebowy>
   kaleidoscope_world_liquor:lafite_1982:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/lafite_1982
@@ -726,22 +726,22 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/lafite_1982/count1
     data:
-      item_name: <!i><white>拉菲1982 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.lafite_1982>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/lafite_1982/2:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/lafite_1982/count2
     data:
-      item_name: <!i><white>拉菲1982 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.lafite_1982>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/lafite_1982/3:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/lafite_1982/count3
     data:
-      item_name: <!i><white>拉菲1982 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.lafite_1982>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/lafite_1982/4:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/lafite_1982/count4
     data:
-      item_name: <!i><white>拉菲1982 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.lafite_1982>
   kaleidoscope_world_liquor:maotai:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/maotai
@@ -788,22 +788,22 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/maotai/count1
     data:
-      item_name: <!i><white>飞天茅台 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.maotai>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/maotai/2:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/maotai/count2
     data:
-      item_name: <!i><white>飞天茅台 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.maotai>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/maotai/3:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/maotai/count3
     data:
-      item_name: <!i><white>飞天茅台 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.maotai>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/maotai/4:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/maotai/count4
     data:
-      item_name: <!i><white>飞天茅台 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.maotai>
   kaleidoscope_world_liquor:pina_colada:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/pina_colada
@@ -850,22 +850,22 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/pina_colada/count1
     data:
-      item_name: <!i><white>马利宝椰子朗姆酒 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.pina_colada>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/pina_colada/2:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/pina_colada/count2
     data:
-      item_name: <!i><white>马利宝椰子朗姆酒 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.pina_colada>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/pina_colada/3:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/pina_colada/count3
     data:
-      item_name: <!i><white>马利宝椰子朗姆酒 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.pina_colada>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/pina_colada/4:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/pina_colada/count4
     data:
-      item_name: <!i><white>马利宝椰子朗姆酒 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.pina_colada>
   kaleidoscope_world_liquor:skyy_vodka:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/skyy_vodka
@@ -912,22 +912,22 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/skyy_vodka/count1
     data:
-      item_name: <!i><white>深蓝伏特加 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.skyy_vodka>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/skyy_vodka/2:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/skyy_vodka/count2
     data:
-      item_name: <!i><white>深蓝伏特加 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.skyy_vodka>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/skyy_vodka/3:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/skyy_vodka/count3
     data:
-      item_name: <!i><white>深蓝伏特加 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.skyy_vodka>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/skyy_vodka/4:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/skyy_vodka/count4
     data:
-      item_name: <!i><white>深蓝伏特加 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.skyy_vodka>
   kaleidoscope_world_liquor:smirnoff_red_vodka:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/smirnoff_red_vodka
@@ -974,22 +974,22 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/smirnoff_red_vodka/count1
     data:
-      item_name: <!i><white>斯米诺红牌伏特加 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.smirnoff_red_vodka>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/smirnoff_red_vodka/2:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/smirnoff_red_vodka/count2
     data:
-      item_name: <!i><white>斯米诺红牌伏特加 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.smirnoff_red_vodka>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/smirnoff_red_vodka/3:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/smirnoff_red_vodka/count3
     data:
-      item_name: <!i><white>斯米诺红牌伏特加 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.smirnoff_red_vodka>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/smirnoff_red_vodka/4:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/smirnoff_red_vodka/count4
     data:
-      item_name: <!i><white>斯米诺红牌伏特加 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.smirnoff_red_vodka>
   kaleidoscope_world_liquor:sour_plum:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/sour_plum
@@ -1036,22 +1036,22 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/sour_plum/count1
     data:
-      item_name: <!i><white>酸梅汤 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.sour_plum>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/sour_plum/2:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/sour_plum/count2
     data:
-      item_name: <!i><white>酸梅汤 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.sour_plum>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/sour_plum/3:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/sour_plum/count3
     data:
-      item_name: <!i><white>酸梅汤 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.sour_plum>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/sour_plum/4:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/sour_plum/count4
     data:
-      item_name: <!i><white>酸梅汤 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.sour_plum>
   kaleidoscope_world_liquor:spiryt_vodka:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/spiryt_vodka
@@ -1098,22 +1098,22 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/spiryt_vodka/count1
     data:
-      item_name: <!i><white>生命之水96 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.spiryt_vodka>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/spiryt_vodka/2:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/spiryt_vodka/count2
     data:
-      item_name: <!i><white>生命之水96 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.spiryt_vodka>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/spiryt_vodka/3:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/spiryt_vodka/count3
     data:
-      item_name: <!i><white>生命之水96 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.spiryt_vodka>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/spiryt_vodka/4:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/spiryt_vodka/count4
     data:
-      item_name: <!i><white>生命之水96 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.spiryt_vodka>
   kaleidoscope_world_liquor:strongbow:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/strongbow
@@ -1160,22 +1160,22 @@ items:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/strongbow/count1
     data:
-      item_name: <!i><white>诗庄堡 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.strongbow>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/strongbow/2:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/strongbow/count2
     data:
-      item_name: <!i><white>诗庄堡 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.strongbow>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/strongbow/3:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/strongbow/count3
     data:
-      item_name: <!i><white>诗庄堡 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.strongbow>
   show:kaleidoscope_tavern/drink/kaleidoscope_world_liquor/strongbow/4:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:block/brew/drink/strongbow/count4
     data:
-      item_name: <!i><white>诗庄堡 <dark_gray>（展示模型）
+      item_name: <!i><white><lang:block.kaleidoscope_world_liquor.strongbow>
   kaleidoscope_world_liquor:cola:
     material: minecraft:paper
     model: kaleidoscope_world_liquor:item/cola
