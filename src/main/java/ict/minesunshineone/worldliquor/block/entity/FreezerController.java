@@ -213,9 +213,10 @@ public final class FreezerController extends BlockEntityController {
             sound("minecraft:item.bucket.fill"); return true;
         }
         if (plugin.tavern().barrelFluids().container(heldId)) return true;
-        if (held.asOne().serializeAsBytes().length > 2_250_000) return true;
         for (int slot=0; slot<4; slot++) if (inputs[slot].isEmpty()) {
-            int index=slot;ItemStack added=copy(held.asOne()),remaining=player.getGameMode()==GameMode.CREATIVE?held:held.asQuantity(held.getAmount()-1);
+            ItemStack single = held.asOne();
+            if (single.serializeAsBytes().length > 2_250_000) return true;
+            int index=slot;ItemStack added=copy(single),remaining=player.getGameMode()==GameMode.CREATIVE?held:held.asQuantity(held.getAmount()-1);
             if(transfer(player,()->inputs[index]=added,(allowed,commit)->PreparedPlayerOutput.replaceHand(player,hand,held,remaining,List.of(),plugin,allowed,commit)))sound("minecraft:entity.item_frame.add_item");return true;
         }
         return true;
@@ -282,12 +283,17 @@ public final class FreezerController extends BlockEntityController {
     @Override public <C extends BlockEntityController> BlockEntityTicker<C> createBlockEntityTicker(CEWorld world,ImmutableBlockState state) {
         return createTickerHelper(ticker);
     }
+    private boolean canSleep(FreezerRecipes recipes) {
+        // A paid batch cannot match again until its last serving is taken. Extraction calls changed().
+        return !state.working() && pendingPower == null && !renderDirty && recipeVersion == recipes.version()
+                && (state.hasOutput() || !matchDirty && (matched == null || open()));
+    }
     private void tick() {
         FreezerRecipes recipes = plugin.freezerRecipes();
         if (recipes == null) return;
         if (pendingPower != null && owned()) drainPendingPower();
-        if (!state.working() && !matchDirty && !renderDirty && (matched == null || open()) && recipeVersion == recipes.version()) {
-            if (pendingPower == null) ticker.sleep();
+        if (canSleep(recipes)) {
+            ticker.sleep();
             return;
         }
         if (!owned()) return;
@@ -297,14 +303,13 @@ public final class FreezerController extends BlockEntityController {
             else if (++saveCounter>=20) { saveCounter=0; blockEntity.world.blockEntityChanged(blockEntity.pos); }
         } else if (state.mutable()) { match(); if (!open() && matched!=null) begin(); }
         render();
-        if (!state.working() && !matchDirty && !renderDirty && (matched == null || open()) && pendingPower == null && recipeVersion == recipes.version()) {
-            ticker.sleep();
-        }
+        if (canSleep(recipes)) ticker.sleep();
     }
     private void render() {
         if (!renderDirty || !owned()) return;
         int signal=signal(); if (signal!=lastSignal) { lastSignal=signal; LevelProxy.INSTANCE.updateNeighbourForOutputSignal(level(),pos(),BlockStateUtils.getBlockOwner(blockEntity.blockState.customBlockState().minecraftState())); }
-        contents.rebuild(inputs,state.fluid(),state.amount(),state.batch()==null?"":state.batch().texture(),state.output(),state.batch()==null?0:state.batch().count(),blockEntity.blockState.get(blockEntity.blockState.<Direction>getProperty("facing")));
+        if (!open()) contents.display.publish(List.of());
+        else contents.rebuild(inputs,state.fluid(),state.amount(),state.batch()==null?"":state.batch().texture(),state.output(),state.batch()==null?0:state.batch().count(),blockEntity.blockState.get(blockEntity.blockState.<Direction>getProperty("facing")));
         renderDirty=false;
     }
     @Override public boolean hasElement() { return true; }
@@ -364,7 +369,12 @@ public final class FreezerController extends BlockEntityController {
     private static ItemStack decode(String data) { return net.kaleidoscope.lib.item.Items.decodeBytes(data); }
     private final class Container implements BukkitContainer,WorldlyContainer,InventoryHolder {
         @Override public int containerSize() { return 5; }
-        @Override public boolean isEmpty() { for (int i=0;i<5;i++) if (!getItem(i).isEmpty()) return false; return true; }
+        @Override public boolean isEmpty() {
+            if (!owned() || state.working()) return true;
+            for (ItemStack input : inputs) if (!input.isEmpty()) return false;
+            // Products requiring a carrier are not visible to hoppers (same as getItem(4)).
+            return !state.hasOutput() || !state.batch().carriers().isEmpty();
+        }
         @Override public Item getItem(int slot) {
             if (!owned() || state.working()) return Item.empty();
             if (slot>=0 && slot<4) return inputs[slot].isEmpty()?Item.empty():ItemStackUtils.wrap(inputs[slot]);

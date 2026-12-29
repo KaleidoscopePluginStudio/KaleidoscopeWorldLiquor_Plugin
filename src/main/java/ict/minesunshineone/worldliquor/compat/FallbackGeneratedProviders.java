@@ -17,6 +17,13 @@ public final class FallbackGeneratedProviders {
     private static final Set<Key> IDS=FallbackProviders.IDS.stream().map(Key::of).collect(java.util.stream.Collectors.toUnmodifiableSet());
     private FallbackGeneratedProviders(){ }
 
+    /** Do not impose the bundled bottle geometry on another pack's replacement block. */
+    public static boolean externalBlock(String id) {
+        if (!FallbackProviders.IDS.contains(id)) return false;
+        var parser = BuiltInRegistries.CONFIG_PARSER.getValue(Key.of("kaleidoscope_world_liquor:optional_blocks"));
+        return !(parser instanceof Parser blocks) || blocks.external(Key.of(id));
+    }
+
     public static AutoCloseable install(Path root) {
         var manager = CraftEngine.instance().packManager();
         var installed = new ArrayList<Parser>(2);
@@ -95,6 +102,7 @@ public final class FallbackGeneratedProviders {
         private final List<CachedConfigSection> configurations=new ArrayList<>();
         private Set<Key> selected;
         Parser(ConfigParser delegate, Key type) { this.delegate = delegate; this.type = type; }
+        synchronized boolean external(Key id) { return selected == null || selected.contains(id); }
         synchronized void activate(Path root, Object activation) {
             if (this.activation != null) throw new IllegalStateException("Optional provider filter already active: " + type);
             this.root = root.toAbsolutePath().normalize();

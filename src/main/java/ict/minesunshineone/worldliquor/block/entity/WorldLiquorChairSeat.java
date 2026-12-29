@@ -8,8 +8,8 @@ import org.bukkit.entity.Player;
 public final class WorldLiquorChairSeat {
     private WorldLiquorChairSeat() { }
 
-    public static Entity mount(Player actor, double x, int blockY, double z) {
-        return WorldLiquorBlockBridge.INSTANCE.mountWorldLiquorChairSeat(actor, x, blockY, z);
+    public static Entity mount(Player actor, double x, int blockY, double z, float yaw) {
+        return WorldLiquorBlockBridge.INSTANCE.mountWorldLiquorChairSeat(actor, x, blockY, z, yaw);
     }
 
     public static void beforeRemove(Entity entity) {

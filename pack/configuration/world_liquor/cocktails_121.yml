@@ -4,7 +4,7 @@ items:
     data:
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.around_the_world>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -49,7 +49,7 @@ items:
     data:
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.gin_tonic>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -94,7 +94,7 @@ items:
     data:
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.highball>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -139,7 +139,7 @@ items:
     data:
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.jerk>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -184,7 +184,7 @@ items:
     data:
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.long_island_iced_tea>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -229,7 +229,7 @@ items:
     data:
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.pine_colada>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -274,7 +274,7 @@ items:
     data:
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.shrimp_cocktail>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -318,6 +318,11 @@ blocks:
   kaleidoscope_world_liquor:around_the_world:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:around_the_world
@@ -358,6 +363,11 @@ blocks:
   kaleidoscope_world_liquor:gin_tonic:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:gin_tonic
@@ -398,6 +408,11 @@ blocks:
   kaleidoscope_world_liquor:highball:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:highball
@@ -438,6 +453,11 @@ blocks:
   kaleidoscope_world_liquor:jerk:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:jerk
@@ -478,6 +498,11 @@ blocks:
   kaleidoscope_world_liquor:long_island_iced_tea:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:long_island_iced_tea
@@ -518,6 +543,11 @@ blocks:
   kaleidoscope_world_liquor:pine_colada:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:pine_colada
@@ -558,6 +588,11 @@ blocks:
   kaleidoscope_world_liquor:shrimp_cocktail:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:shrimp_cocktail

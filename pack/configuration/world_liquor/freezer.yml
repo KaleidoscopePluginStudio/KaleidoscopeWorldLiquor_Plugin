@@ -662,6 +662,8 @@ blocks:
   kaleidoscope_world_liquor:freezer:
     settings:
       item: kaleidoscope_world_liquor:freezer
+      can_occlude: false
+      is_redstone_conductor: false
       hardness: 5
       resistance: 1200
       push_reaction: immoveable

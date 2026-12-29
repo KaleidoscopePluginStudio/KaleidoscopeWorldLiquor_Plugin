@@ -46,7 +46,7 @@ public final class WorldLiquorBlockCompat implements WorldLiquorBlockBridge {
     public WorldLiquorBlockCompat() { }
 
     @Override
-    public Entity mountWorldLiquorChairSeat(Player actor, double x, int blockY, double z) {
+    public Entity mountWorldLiquorChairSeat(Player actor, double x, int blockY, double z, float yaw) {
         var rider = ((CraftPlayer) actor).getHandle();
         if (!(((net.minecraft.world.entity.Entity) rider).level() instanceof ServerLevel world) || rider.isPassenger()) {
             return null;
@@ -54,7 +54,7 @@ public final class WorldLiquorBlockCompat implements WorldLiquorBlockBridge {
         WorldLiquorChairSeatEntity seat = new WorldLiquorChairSeatEntity(world);
         // Zero-height display, with the same native passenger offset as the old ChairEntity.
         seat.setPos(x, blockY + .9, z);
-        seat.setYRot(0);
+        seat.setYRot(yaw);
         seat.setXRot(0);
         Entity entity = seat.getBukkitEntity();
         entity.setPersistent(false);

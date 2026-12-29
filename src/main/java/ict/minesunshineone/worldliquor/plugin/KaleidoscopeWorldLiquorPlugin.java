@@ -9,6 +9,7 @@ import ict.minesunshineone.tavern.item.DrinkTooltipText;
 import ict.minesunshineone.tavern.plugin.KaleidoscopeTavernPlugin;
 import ict.minesunshineone.worldliquor.block.FixedChairExtension;
 import ict.minesunshineone.worldliquor.block.GlasswareClientShapes;
+import ict.minesunshineone.worldliquor.block.WorldLiquorDrinkShapes;
 import ict.minesunshineone.worldliquor.block.WorldLiquorGlassware;
 import ict.minesunshineone.worldliquor.block.behavior.FreezerBehavior;
 import ict.minesunshineone.worldliquor.block.behavior.FreezerEvents;
@@ -327,6 +328,7 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
         this.freezerNative = manage(new FreezerNative());
         getServer().getPluginManager().registerEvents(this.freezerNative, this);
         registerShapeRestore(this.freezerNative::close);
+        manage(net.kaleidoscope.lib.block.ClientShapes.instance().register(this, FreezerBehavior.class));
 
         this.effects = manage(new WorldLiquorEffectManager(this));
         manage(TavernEffects.registerTooltipBonusProvider(this.effects::addConfiguredBonuses));
@@ -373,6 +375,8 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
         manage(tavernPlugin.registerStoolVariant(new FixedChairExtension()));
         manage(tavernPlugin.stoolSeats().registerRemovalHook(WorldLiquorChairSeat::beforeRemove));
         manage(tavernPlugin.storageBlockShapes().registerFixedGlassPredicate(WorldLiquorGlassware::isFixedSourceGlass));
+        manage(tavernPlugin.storageBlockShapes().registerDrinkShapes(id ->
+                FallbackGeneratedProviders.externalBlock(id) ? null : WorldLiquorDrinkShapes.boxes(id)));
         manage(tavernPlugin.registerTapSink(new TapSink() {
             @Override
             public Session match(World world, BlockPos below, String fluidId) {

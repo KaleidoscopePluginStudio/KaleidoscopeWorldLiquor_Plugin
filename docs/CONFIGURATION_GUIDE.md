@@ -210,7 +210,7 @@ kaleidoscope_tavern:cabinet_items:
 
 若启动时出现 `Cannot select World Liquor fallback providers`，请先检查异常中指向的世界名酒自有文件及行列号。`drinks.yml` 和 `freezer.yml` 可能需要写回，因此仍严格检查重复键、复杂键和循环引用；任一文件校验失败时不会写回这两份配置。不要删除 `inactive-fallback-assets/` 或 `.bak` 备份。冰柜行为 `kaleidoscope_tavern:freezer` 由世界名酒注册，若同时提示“未知的方块行为类型”，请先解决世界名酒的启动错误，保留酒馆并完整重启。
 
-**朋友的酒**：酒桶用水、小麦、甘蔗酿造，`unit_time: 2400`，用酒馆空瓶取出。潜行放置可同格堆叠 1～4 瓶，吧台酒柜、玻璃酒柜和地窖柜均可收纳（不同于冰红茶，不在地窖黑名单）。饮用返还空瓶；品质 1 为饥饿 30 秒，2～6 为微醺 45/30/30/20/10 秒，3～6 另有 `smc:ohh_ye_ye` 187/374/561/748 秒。三份品质至少为 4 的朋友的酒可按原深绿色标签配方调制 `jerk`。回退外观沿用包内 `lafite_1982` 瓶型，使用独立绘制的绿色瓶贴和物品图标，不附带音乐。
+**朋友的酒**：酒桶用水、小麦、甘蔗酿造，`unit_time: 2400`，用酒馆空瓶取出。右键有效方块放置，对空气右键饮用；同格可堆叠 1～4 瓶，吧台酒柜、玻璃酒柜和地窖柜均可收纳（不同于冰红茶，不在地窖黑名单）。饮用返还空瓶；品质 1 为饥饿 30 秒，2～6 为微醺 45/30/30/20/10 秒，3～6 另有 `smc:ohh_ye_ye` 187/374/561/748 秒。三份品质至少为 4 的朋友的酒可按原深绿色标签配方调制 `jerk`。回退外观沿用包内 `lafite_1982` 瓶型，使用独立绘制的绿色瓶贴和物品图标，不附带音乐。
 
 外部包可分别提供 `smc:friends_drink` 物品、同名方块或 `show:kaleidoscope_tavern/drink/smc/friends_drink/1`～`4` 展示条目。冰红茶的 `smc:ice_tea` 和 `show:kaleidoscope_tavern/drink/smc/ice_tea/1`～`4` 也按项独立避让。静态定义按项停放，CE 工厂生成的定义在解析阶段避让。外部物品须保留 `kaleidoscope_tavern:cocktail_ingredient_dark_green` 标签和饮用、放置行为；同名方块须使用 `kaleidoscope_tavern:drink` 且 `bottled: true`，才能保留品质与酒柜逻辑。插件不会改写外部定义。切换提供方后重启；若服主自定义过旧版配置，请合并新增条目并更新资源包。
 
@@ -254,6 +254,7 @@ blocks:
 ```yaml
 behavior:
   type: kaleidoscope_tavern:bar_cabinet
+  shape_inset: 0
   item_profile: kaleidoscope_world_liquor:bar_cabinet
   wood_type: oak
   glass: true
@@ -275,6 +276,8 @@ states:
 | --- | --- | --- | --- |
 | **吧台酒柜** | `{oak,birch,spruce,dark_oak,cherry}_bar_cabinet` | `type: kaleidoscope_tavern:bar_cabinet`<br>`item_profile: kaleidoscope_world_liquor:bar_cabinet` | `facing(4)` + `position`（`single`/`left`/`middle`/`right`） |
 | **窖藏酒柜** | `{oak,birch,spruce,dark_oak,cherry}_cellar_cabinet` | `type: kaleidoscope_tavern:cellar_cabinet`<br>`item_profile: kaleidoscope_world_liquor:cellar_cabinet` | `facing(4)` + `position`（`single`/`left`/`middle`/`right`） |
+
+三类酒柜的 `behavior.shape_inset` 均设为 `0`，使柜顶达到完整方块高度，可支撑杯瓶。保留旧配置时请同步此项。
 
 > 吧台酒柜可摆放常规小瓶与异形/盛宴类展示品（含 `display_items` 映射）；窖藏酒柜专用于横放瓶装酒，`blocked` 中的特殊瓶型与饮品不可放入。
 
@@ -310,10 +313,14 @@ states:
 
 | 分类 | 配置文件 | 数量与说明 |
 | --- | --- | --- |
-| **瓶装世界名酒方块** | `drinks.yml` | **19 种**可潜行放置方块（`absolut_vodka`、`bacardi_carta_blanca`、`bamboo_leaf_green_liquor`、`bombay_sapphire_gin`、`cool_tea`、`dassai`、`smc:ice_tea`、`smc:friends_drink`、`jack_daniel`、`johnnie_walker`、`kwas_chlebowy`、`lafite_1982`、`maotai`、`pina_colada`、`skyy_vodka`、`smirnoff_red_vodka`、`sour_plum`、`spiryt_vodka`、`strongbow`），采用 `kaleidoscope_tavern:drink`，支持 1~4 瓶同格堆叠展示；另含 `cola`、`tonic_water` 2 款调酒基液物品。 |
-| **固定玻璃杯特调方块** | `cocktails_121.yml` | **7 种**（`around_the_world`、`gin_tonic`、`highball`、`jerk`、`long_island_iced_tea`、`pine_colada`、`shrimp_cocktail`），全部绑定独占原版载体 `minecraft:oxidized_copper_grate[waterlogged=false/true]`；当 `GlasswareClientShapes` 验证该干/湿载体被严格独占时，会向装有客户端增强模组的玩家推送 `ict_kaleidoscope:glassware_shape/v1` 以渲染精确酒杯轮廓碰撞箱。 |
+| **瓶装世界名酒方块** | `drinks.yml` | **19 种**可放置方块（`absolut_vodka`、`bacardi_carta_blanca`、`bamboo_leaf_green_liquor`、`bombay_sapphire_gin`、`cool_tea`、`dassai`、`smc:ice_tea`、`smc:friends_drink`、`jack_daniel`、`johnnie_walker`、`kwas_chlebowy`、`lafite_1982`、`maotai`、`pina_colada`、`skyy_vodka`、`smirnoff_red_vodka`、`sour_plum`、`spiryt_vodka`、`strongbow`），采用 `kaleidoscope_tavern:drink`，支持 1~4 瓶同格堆叠展示；另含 `cola`、`tonic_water` 2 款调酒基液物品。 |
+| **固定玻璃杯特调方块** | `cocktails_121.yml` | **7 种**（`around_the_world`、`gin_tonic`、`highball`、`jerk`、`long_island_iced_tea`、`pine_colada`、`shrimp_cocktail`），全部绑定独占原版载体 `minecraft:oxidized_copper_grate[waterlogged=false/true]`；杯型按杯底、杯脚和杯身分别计算。启用客户端增强后优先使用逐位置碰撞数据，独占载体的旧版统一杯形仅作回退。 |
 
 > 所有可饮用物品均通过 `events` 挂载 `conditions: ['!kaleidoscope_world_liquor:enabled']` 的消费守卫（`ConsumptionGuards`），避免插件未启用时误食造成无效果消耗。
+
+瓶身、瓶颈与杯型通过基础酒馆的 `registerDrinkShapes` 注册，按实际数量和朝向旋转；更新时需配套升级基础酒馆及客户端增强。
+
+瓶装酒和杯装特调均可直接右键有效方块放置，对空气右键饮用，无需潜行。同种瓶装酒可继续右键叠放，杯装特调每格一杯。灌装、酒柜存取和工作站交互仍优先。
 
 ### 🖼️ 扩展挂画、唱片与酿造加速附魔
 

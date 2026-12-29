@@ -67,9 +67,10 @@ public final class BrewAccelerator implements Listener {
     }
     @EventHandler(priority=EventPriority.LOWEST)
     public void cooldown(PlayerInteractEvent event) {
+        if (event.getAction() != Action.RIGHT_CLICK_BLOCK || event.getHand() != EquipmentSlot.HAND
+                || event.getClickedBlock() == null || event.getMaterial() != Material.ENCHANTED_BOOK) return;
         Player player=event.getPlayer();ItemStack book=event.getItem();
-        if(!enabled() || !ItemPolicy.special(book) || event.getHand()!=EquipmentSlot.HAND || event.getAction()!=Action.RIGHT_CLICK_BLOCK
-                || event.getClickedBlock()==null || !Bukkit.isOwnedByCurrentRegion(player) || !matches(book)) return;
+        if (!Bukkit.isOwnedByCurrentRegion(player) || !enabled() || !matches(book) || !ItemPolicy.special(book)) return;
         if(!BarrelBehavior.isBarrel(CraftEngineBlocks.getCustomBlockState(event.getClickedBlock()))) return;
         var actor=BukkitAdaptor.adapt(player);
         if(actor==null || actor.isFakePlayer()) return;

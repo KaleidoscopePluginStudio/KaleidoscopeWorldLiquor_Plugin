@@ -7,7 +7,7 @@ import org.bukkit.entity.Player;
 public interface WorldLiquorBlockBridge {
     WorldLiquorBlockBridge INSTANCE = load();
 
-    Entity mountWorldLiquorChairSeat(Player actor, double x, int blockY, double z);
+    Entity mountWorldLiquorChairSeat(Player actor, double x, int blockY, double z, float yaw);
 
     void beforeRemoveWorldLiquorChairSeat(Entity entity);
 

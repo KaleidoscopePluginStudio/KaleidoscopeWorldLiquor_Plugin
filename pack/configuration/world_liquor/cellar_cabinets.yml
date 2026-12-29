@@ -114,6 +114,7 @@ blocks:
         fall: minecraft:block.wood.fall
     behavior:
       type: kaleidoscope_tavern:cellar_cabinet
+      shape_inset: 0
       item_profile: kaleidoscope_world_liquor:cellar_cabinet
     states:
       properties:
@@ -272,6 +273,7 @@ blocks:
         fall: minecraft:block.wood.fall
     behavior:
       type: kaleidoscope_tavern:cellar_cabinet
+      shape_inset: 0
       item_profile: kaleidoscope_world_liquor:cellar_cabinet
     states:
       properties:
@@ -430,6 +432,7 @@ blocks:
         fall: minecraft:block.wood.fall
     behavior:
       type: kaleidoscope_tavern:cellar_cabinet
+      shape_inset: 0
       item_profile: kaleidoscope_world_liquor:cellar_cabinet
     states:
       properties:
@@ -588,6 +591,7 @@ blocks:
         fall: minecraft:block.wood.fall
     behavior:
       type: kaleidoscope_tavern:cellar_cabinet
+      shape_inset: 0
       item_profile: kaleidoscope_world_liquor:cellar_cabinet
     states:
       properties:
@@ -746,6 +750,7 @@ blocks:
         fall: minecraft:block.wood.fall
     behavior:
       type: kaleidoscope_tavern:cellar_cabinet
+      shape_inset: 0
       item_profile: kaleidoscope_world_liquor:cellar_cabinet
     states:
       properties:

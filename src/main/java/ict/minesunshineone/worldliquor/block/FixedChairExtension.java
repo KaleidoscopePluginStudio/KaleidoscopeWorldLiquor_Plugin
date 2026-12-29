@@ -88,7 +88,7 @@ public final class FixedChairExtension implements StoolVariantExtension {
         if (!nativeChair) {
             return null;
         }
-        return WorldLiquorChairSeat.mount(actor, entity.pos.x() + 0.5, entity.pos.y(), entity.pos.z() + 0.5);
+        return WorldLiquorChairSeat.mount(actor, entity.pos.x() + 0.5, entity.pos.y(), entity.pos.z() + 0.5, defaultYaw - 180);
     }
 
     @Override
@@ -97,6 +97,6 @@ public final class FixedChairExtension implements StoolVariantExtension {
             return null;
         }
         double anchor = entity.pos.y() - (Float.compare(config.position().y, 0.3375f) == 0 ? 0.0375 : 0.0);
-        return new WorldPosition(entity.world.world(), entity.pos.x() + 0.5, anchor, entity.pos.z() + 0.5, 0, -180);
+        return new WorldPosition(entity.world.world(), entity.pos.x() + 0.5, anchor, entity.pos.z() + 0.5, 0, defaultYaw);
     }
 }

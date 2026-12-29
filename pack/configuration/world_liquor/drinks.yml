@@ -7,7 +7,7 @@ items:
         kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.absolut_vodka>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -69,7 +69,7 @@ items:
         kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.bacardi_carta_blanca>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -131,7 +131,7 @@ items:
         kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.bamboo_leaf_green_liquor>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -193,7 +193,7 @@ items:
         kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.bombay_sapphire_gin>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -255,7 +255,7 @@ items:
         kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.cool_tea>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -317,7 +317,7 @@ items:
         kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.dassai>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -379,7 +379,7 @@ items:
         kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white><lang:item.smc.ice_tea>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -441,7 +441,7 @@ items:
         kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white><lang:item.smc.friends_drink>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -503,7 +503,7 @@ items:
         kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.jack_daniel>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -565,7 +565,7 @@ items:
         kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.johnnie_walker>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -627,7 +627,7 @@ items:
         kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.kwas_chlebowy>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -688,7 +688,7 @@ items:
         kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.lafite_1982>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -750,7 +750,7 @@ items:
         kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.maotai>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -812,7 +812,7 @@ items:
         kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.pina_colada>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -874,7 +874,7 @@ items:
         kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.skyy_vodka>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -936,7 +936,7 @@ items:
         kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.smirnoff_red_vodka>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -998,7 +998,7 @@ items:
         kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.sour_plum>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -1060,7 +1060,7 @@ items:
         kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.spiryt_vodka>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -1122,7 +1122,7 @@ items:
         kaleidoscope_tavern:brew_level: 6
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.strongbow>
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable_sneak>
+        - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
       components:
         $$>=1.21.2:
           minecraft:consumable:
@@ -1292,6 +1292,11 @@ blocks:
   kaleidoscope_world_liquor:absolut_vodka:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:absolut_vodka
@@ -1327,6 +1332,11 @@ blocks:
   kaleidoscope_world_liquor:bacardi_carta_blanca:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:bacardi_carta_blanca
@@ -1362,6 +1372,11 @@ blocks:
   kaleidoscope_world_liquor:bamboo_leaf_green_liquor:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:bamboo_leaf_green_liquor
@@ -1397,6 +1412,11 @@ blocks:
   kaleidoscope_world_liquor:bombay_sapphire_gin:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:bombay_sapphire_gin
@@ -1432,6 +1452,11 @@ blocks:
   kaleidoscope_world_liquor:cool_tea:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:cool_tea
@@ -1467,6 +1492,11 @@ blocks:
   kaleidoscope_world_liquor:dassai:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:dassai
@@ -1502,6 +1532,11 @@ blocks:
   smc:ice_tea:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: smc:ice_tea
@@ -1537,6 +1572,11 @@ blocks:
   smc:friends_drink:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: smc:friends_drink
@@ -1572,6 +1612,11 @@ blocks:
   kaleidoscope_world_liquor:jack_daniel:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:jack_daniel
@@ -1607,6 +1652,11 @@ blocks:
   kaleidoscope_world_liquor:johnnie_walker:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:johnnie_walker
@@ -1642,6 +1692,11 @@ blocks:
   kaleidoscope_world_liquor:kwas_chlebowy:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:kwas_chlebowy
@@ -1677,6 +1732,11 @@ blocks:
   kaleidoscope_world_liquor:lafite_1982:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:lafite_1982
@@ -1712,6 +1772,11 @@ blocks:
   kaleidoscope_world_liquor:maotai:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:maotai
@@ -1747,6 +1812,11 @@ blocks:
   kaleidoscope_world_liquor:pina_colada:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:pina_colada
@@ -1782,6 +1852,11 @@ blocks:
   kaleidoscope_world_liquor:skyy_vodka:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:skyy_vodka
@@ -1817,6 +1892,11 @@ blocks:
   kaleidoscope_world_liquor:smirnoff_red_vodka:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:smirnoff_red_vodka
@@ -1852,6 +1932,11 @@ blocks:
   kaleidoscope_world_liquor:sour_plum:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:sour_plum
@@ -1887,6 +1972,11 @@ blocks:
   kaleidoscope_world_liquor:spiryt_vodka:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:spiryt_vodka
@@ -1922,6 +2012,11 @@ blocks:
   kaleidoscope_world_liquor:strongbow:
     settings:
       hardness: 0
+      can_occlude: false
+      is_redstone_conductor: false
+      is_suffocating: false
+      is_view_blocking: false
+      light_block: 0
       resistance: 0.3
       push_reaction: popped
       item: kaleidoscope_world_liquor:strongbow

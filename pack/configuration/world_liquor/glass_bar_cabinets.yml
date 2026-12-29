@@ -114,6 +114,7 @@ blocks:
         fall: minecraft:block.wood.fall
     behavior:
       type: kaleidoscope_tavern:bar_cabinet
+      shape_inset: 0
       item_profile: kaleidoscope_world_liquor:bar_cabinet
       wood_type: oak
       glass: true
@@ -419,6 +420,7 @@ blocks:
         fall: minecraft:block.wood.fall
     behavior:
       type: kaleidoscope_tavern:bar_cabinet
+      shape_inset: 0
       item_profile: kaleidoscope_world_liquor:bar_cabinet
       wood_type: birch
       glass: true
@@ -724,6 +726,7 @@ blocks:
         fall: minecraft:block.wood.fall
     behavior:
       type: kaleidoscope_tavern:bar_cabinet
+      shape_inset: 0
       item_profile: kaleidoscope_world_liquor:bar_cabinet
       wood_type: spruce
       glass: true
@@ -1029,6 +1032,7 @@ blocks:
         fall: minecraft:block.wood.fall
     behavior:
       type: kaleidoscope_tavern:bar_cabinet
+      shape_inset: 0
       item_profile: kaleidoscope_world_liquor:bar_cabinet
       wood_type: dark_oak
       glass: true
@@ -1334,6 +1338,7 @@ blocks:
         fall: minecraft:block.wood.fall
     behavior:
       type: kaleidoscope_tavern:bar_cabinet
+      shape_inset: 0
       item_profile: kaleidoscope_world_liquor:bar_cabinet
       wood_type: cherry
       glass: true

@@ -12,6 +12,7 @@ import org.bukkit.entity.*;
 import org.bukkit.event.*;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
+import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.util.Vector;
 import java.nio.ByteBuffer;
 import java.util.*;
@@ -88,6 +89,13 @@ final class WorldLiquorMotion implements Listener,AutoCloseable {
         if(!closed && plugin.isEnabled() && effects.balance().fallImmunity() && event.getCause()==EntityDamageEvent.DamageCause.FALL && event.getEntity() instanceof LivingEntity actor
                 && Bukkit.isOwnedByCurrentRegion(actor) && effects.has(actor.getUniqueId(),MULTI)) event.setCancelled(true);
     }
+    private static boolean usableElytra(Player player) {
+        var chest = player.getInventory().getChestplate();
+        if (chest == null || chest.getType() != Material.ELYTRA) return false;
+        if (!(chest.getItemMeta() instanceof Damageable meta) || meta.isUnbreakable()) return true;
+        int maximum = meta.hasMaxDamage() ? meta.getMaxDamage() : chest.getType().getMaxDurability();
+        return meta.getDamage() < maximum - 1;
+    }
     private void input(Player player) {
         if(closed || activeInputUsers.isEmpty() || !activeInputUsers.contains(player.getUniqueId()) || !plugin.isEnabled() || !Bukkit.isOwnedByCurrentRegion(player)) return;
         int jump=effects.effectLevel(player,MULTI),boat=effects.effectLevel(player,BOAT);
@@ -107,10 +115,11 @@ final class WorldLiquorMotion implements Listener,AutoCloseable {
             if(EntityProxy.INSTANCE.getHurtMarked(CraftEntityProxy.INSTANCE.getEntity(player))) {
                 var pending=player.getVelocity(); current=new MovementRules.Motion(pending.getX(),pending.getY(),pending.getZ());
             }
-            var chest=player.getInventory().getChestplate();
-            boolean allowed=!player.isFlying() && !player.isGliding() && !player.isInsideVehicle() && !player.isInWater()
-                    && !player.hasPotionEffect(org.bukkit.potion.PotionEffectType.LEVITATION) && (chest==null || chest.getType()!=Material.ELYTRA);
-            if(current.finite() && state.jumps.press(jump,player.isOnGround(),player.isClimbing(),jumpPressed,current.y()<0,allowed)) {
+            boolean grounded = player.isOnGround(), falling = current.y() < 0;
+            boolean allowed = jumpPressed && falling && !grounded && !player.isFlying() && !player.isGliding()
+                    && !player.isInsideVehicle() && !player.isInWater()
+                    && !player.hasPotionEffect(org.bukkit.potion.PotionEffectType.LEVITATION) && !usableElytra(player);
+            if(current.finite() && state.jumps.press(jump,grounded,player.isClimbing(),jumpPressed,falling,allowed)) {
                 float power=MovementNative.power(player);
                 var velocity=MovementRules.jump(current,power,player.isSprinting(),player.getYaw(),false);
                 if(!closed && plugin.isEnabled() && velocity.finite()) {

@@ -1,5 +1,6 @@
 package ict.minesunshineone.worldliquor.block.entity.render;
 
+import ict.minesunshineone.worldliquor.recipe.FreezerLayout;
 import net.kaleidoscope.lib.block.ItemDisplaySlots;
 import net.momirealms.craftengine.bukkit.util.ItemStackUtils;
 import net.momirealms.craftengine.core.item.Item;
@@ -23,18 +24,20 @@ public final class FreezerContents {
     public void invalidate() { surfaces.clear(); }
     public void rebuild(ItemStack[] inputs, String fluid, int amount, String texture, int count, int maximum, Direction facing) {
         List<ItemDisplaySlots.Draw> frame = new ArrayList<>();
-        for (int slot=0; slot<4; slot++) {
-            ItemStack stack = inputs[slot];
-            if (stack.isEmpty()) { frame.add(null); continue; }
+        int occupied = 0;
+        for (ItemStack stack : inputs) if (!stack.isEmpty()) occupied++;
+        for (ItemStack stack : inputs) {
+            if (stack.isEmpty()) continue;
             Item item = ItemStackUtils.wrap(stack.asOne());
             boolean block = stack.getType().isBlock() || item.getBehavior().map(behavior -> behavior.getFirst(BlockItem.class) != null).orElse(false);
-            var layout=ict.minesunshineone.worldliquor.recipe.FreezerLayout.input(this.pos,slot,block,amount>0,facing);
-            Vector3f pos = new Vector3f(layout.x(),layout.y(),layout.z()).rotateY(layout.frameYaw());
+            var layout = FreezerLayout.input(pos, frame.size(), occupied, block, amount, facing);
+            Vector3f offset = new Vector3f(layout.x(),layout.y(),layout.z()).rotateY(layout.frameYaw());
             Quaternionf rotation = new Quaternionf().rotateY(layout.frameYaw()).rotateY(layout.itemYaw()).rotateX((float)java.lang.Math.PI/2);
-            frame.add(new ItemDisplaySlots.Draw(new ItemDisplaySlots.Appearance(item,new Vector3f(layout.scale()),rotation,(byte)8,-1),pos));
+            frame.add(new ItemDisplaySlots.Draw(new ItemDisplaySlots.Appearance(item,new Vector3f(layout.scale()),rotation,(byte)8,-1),offset));
         }
-        plane(frame, amount>0 ? surface("fluid/"+fluid,facing) : null, ict.minesunshineone.worldliquor.recipe.FreezerLayout.fluidHeight(amount));
-        plane(frame, count>0 ? surface(texture,facing) : null, ict.minesunshineone.worldliquor.recipe.FreezerLayout.outputHeight(count,maximum));
+        while (frame.size() < 4) frame.add(null);
+        plane(frame, amount>0 ? surface("fluid/"+fluid,facing) : null, FreezerLayout.fluidHeight(amount));
+        plane(frame, count>0 ? surface(texture,facing) : null, FreezerLayout.outputHeight(count,maximum));
         display.publish(frame);
     }
     private void plane(List<ItemDisplaySlots.Draw> frame, Item item, float y) {

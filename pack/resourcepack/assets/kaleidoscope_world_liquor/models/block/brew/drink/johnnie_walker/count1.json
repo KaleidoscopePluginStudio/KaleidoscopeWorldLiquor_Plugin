@@ -8,9 +8,9 @@
 	"render_type": "minecraft:cutout",
 	"elements": [
 		{
-			"from": [10, 11.05, 10],
-			"to": [6, 0.05, 6],
-			"rotation": {"angle": 0, "axis": "y", "origin": [11, 11.05, 11]},
+			"from": [10, 11, 10],
+			"to": [6, 0, 6],
+			"rotation": {"angle": 0, "axis": "y", "origin": [11, 11, 11]},
 			"faces": {
 				"north": {"uv": [0, 0, 4, 11], "texture": "#1"},
 				"east": {"uv": [0, 0, 4, 11], "texture": "#1"},
@@ -21,9 +21,9 @@
 			}
 		},
 		{
-			"from": [7, 11.05, 7],
-			"to": [9, 14.05, 9],
-			"rotation": {"angle": 0, "axis": "y", "origin": [7, 11.05, 7]},
+			"from": [7, 11, 7],
+			"to": [9, 14, 9],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 11, 7]},
 			"faces": {
 				"north": {"uv": [14, 0, 16, 3], "texture": "#1"},
 				"east": {"uv": [14, 0, 16, 3], "texture": "#1"},
@@ -33,9 +33,9 @@
 			}
 		},
 		{
-			"from": [6.5, 0.55, 6.5],
-			"to": [9.5, 10.55, 9.5],
-			"rotation": {"angle": 0, "axis": "y", "origin": [7.5, 0.55, 6.5]},
+			"from": [6.5, 0.5, 6.5],
+			"to": [9.5, 10.5, 9.5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7.5, 0.5, 6.5]},
 			"faces": {
 				"north": {"uv": [5, 0, 8, 10], "texture": "#1"},
 				"east": {"uv": [5, 0, 8, 10], "texture": "#1"},
@@ -46,9 +46,9 @@
 			}
 		},
 		{
-			"from": [6, 3.05, 6],
-			"to": [10, 8.05, 10],
-			"rotation": {"angle": 0, "axis": "y", "origin": [6, 0.05, 6]},
+			"from": [6, 3, 6],
+			"to": [10, 8, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [6, 0, 6]},
 			"faces": {
 				"north": {"uv": [9, 0, 13, 5], "texture": "#1"},
 				"east": {"uv": [9, 0, 13, 5], "texture": "#1"},
@@ -60,7 +60,7 @@
 	"groups": [
 		{
 			"name": "group",
-			"origin": [11, 11, 11],
+			"origin": [11, 10.95, 11],
 			"color": 0,
 			"children": [0, 1, 2, 3]
 		}

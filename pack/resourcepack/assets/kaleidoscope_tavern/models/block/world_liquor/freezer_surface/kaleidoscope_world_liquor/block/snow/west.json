@@ -7,23 +7,23 @@
   "elements": [
     {
       "from": [
-        3,
+        2,
         8,
-        1
+        2
       ],
       "to": [
         14,
         8,
-        15
+        14
       ],
       "faces": {
         "up": {
           "texture": "#surface",
           "uv": [
-            0,
-            0,
-            16,
-            16
+            2,
+            2,
+            14,
+            14
           ],
           "rotation": 90,
           "tintindex": 0
