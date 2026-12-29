@@ -1,6 +1,8 @@
 items:
+  # 只复用实物的 item_model，避免依赖新版展示物品路径；保留 model 供旧版生成 CMD。
   show:kaleidoscope_world_liquor/category/maotai:
     material: minecraft:paper
+    item_model: kaleidoscope_world_liquor:maotai
     model: kaleidoscope_world_liquor:item/maotai
     data:
       item_name: <!i><white><lang:item.kaleidoscope_world_liquor.maotai>
