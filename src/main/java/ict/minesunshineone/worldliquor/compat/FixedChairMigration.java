@@ -14,7 +14,7 @@ import java.util.Arrays;
 import java.util.HexFormat;
 import static ict.minesunshineone.worldliquor.compat.YamlNodes.*;
 
-/** Upgrade only the property schema; keep all serialized states, models, and local tuning. */
+/** Upgrade the property and stock placer together; keep all serialized states, models, and local tuning. */
 public final class FixedChairMigration {
     private FixedChairMigration() { }
     public static int apply(Path pack) throws IOException {
@@ -28,13 +28,25 @@ public final class FixedChairMigration {
         var root=load(yaml,new String(before,StandardCharsets.UTF_8));
         if(!(child(root,"blocks") instanceof MappingNode blocks))return 0;
         int changed=0;
+        var items = child(root, "items");
         for(var entry:blocks.getValue()){
             if(!(entry.getKeyNode() instanceof ScalarNode id)||!id.getValue().startsWith("kaleidoscope_world_liquor:bar_stool_"))continue;
             var definition=entry.getValueNode();
             if(!(child(child(definition,"states"),"properties") instanceof MappingNode properties) ||
                 !(child(properties,"waterlogged") instanceof MappingNode old) || !(child(old,"type") instanceof ScalarNode type))
                 throw new IOException("Missing fixed chair state schema: "+id.getValue());
-            if(type.getValue().equals(FixedChairWaterProperty.TYPE))continue;
+            // Only rewrite the original self-targeting block item. Preserve third-party placers.
+            boolean upgradedItem = false;
+            if (child(child(items, id.getValue()), "behavior") instanceof MappingNode placer
+                    && child(placer, "type") instanceof ScalarNode kind && kind.getValue().equals("block_item")
+                    && child(placer, "block") instanceof ScalarNode targetId && id.getValue().equals(targetId.getValue())) {
+                put(placer, "type", yaml.represent(FixedChairWaterProperty.ITEM_TYPE));
+                upgradedItem = true;
+            }
+            if (type.getValue().equals(FixedChairWaterProperty.TYPE)) {
+                if (upgradedItem) changed++;
+                continue;
+            }
             if(!java.util.Set.of("boolean","string").contains(type.getValue()) ||
                     !(child(old,"default") instanceof ScalarNode fallback)||
                     !java.util.Set.of("true","false").contains(fallback.getValue()))

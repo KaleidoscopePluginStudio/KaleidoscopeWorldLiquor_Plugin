@@ -84,7 +84,7 @@ public final class WorldLiquorBlockCompat implements WorldLiquorBlockBridge {
 
     @Override
     public Object pickupFixedChairWater(Object[] args) {
-        // Keep the serialized waterlogged=true/false tokens but bypass CE's automatically appended Boolean behavior.
+        // Retain bucket pickup for water saved before fixed chairs became dry-only.
         // The BucketPickup signature is (rider, world, pos, current state).
         if (args.length != 4 || !(args[1] instanceof LevelAccessor world)
                 || !(args[2] instanceof BlockPos pos) || !(args[3] instanceof BlockState raw)) {
@@ -94,8 +94,8 @@ public final class WorldLiquorBlockCompat implements WorldLiquorBlockBridge {
         if (state == null || !state.owner().value().id().asString().startsWith("kaleidoscope_world_liquor:bar_stool_")) {
             return ItemStack.EMPTY;
         }
-        var legacy = state.<String>getProperty("waterlogged");
-        if (!"true".equals(state.get(legacy))) {
+        var legacy = state.<Boolean>getProperty("waterlogged");
+        if (!state.get(legacy)) {
             return ItemStack.EMPTY;
         }
         // CraftBukkit asks with a read-only singleton before firing the real bucket-fill event.
@@ -105,7 +105,7 @@ public final class WorldLiquorBlockCompat implements WorldLiquorBlockBridge {
         if (world.getBlockState(pos) != raw) {
             return ItemStack.EMPTY;
         }
-        var dry = (BlockState) state.with(legacy, "false").customBlockState().minecraftState();
+        var dry = (BlockState) state.with(legacy, false).customBlockState().minecraftState();
         return world.setBlock(pos, dry, 3) ? new ItemStack(Items.WATER_BUCKET) : ItemStack.EMPTY;
     }
 

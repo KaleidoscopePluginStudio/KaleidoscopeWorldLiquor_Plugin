@@ -7,7 +7,7 @@ items:
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
+      type: kaleidoscope_world_liquor:fixed_chair_item
       block: kaleidoscope_world_liquor:bar_stool_white
   kaleidoscope_world_liquor:bar_stool_orange:
     material: minecraft:paper
@@ -17,7 +17,7 @@ items:
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
+      type: kaleidoscope_world_liquor:fixed_chair_item
       block: kaleidoscope_world_liquor:bar_stool_orange
   kaleidoscope_world_liquor:bar_stool_magenta:
     material: minecraft:paper
@@ -27,7 +27,7 @@ items:
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
+      type: kaleidoscope_world_liquor:fixed_chair_item
       block: kaleidoscope_world_liquor:bar_stool_magenta
   kaleidoscope_world_liquor:bar_stool_light_blue:
     material: minecraft:paper
@@ -37,7 +37,7 @@ items:
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
+      type: kaleidoscope_world_liquor:fixed_chair_item
       block: kaleidoscope_world_liquor:bar_stool_light_blue
   kaleidoscope_world_liquor:bar_stool_yellow:
     material: minecraft:paper
@@ -47,7 +47,7 @@ items:
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
+      type: kaleidoscope_world_liquor:fixed_chair_item
       block: kaleidoscope_world_liquor:bar_stool_yellow
   kaleidoscope_world_liquor:bar_stool_lime:
     material: minecraft:paper
@@ -57,7 +57,7 @@ items:
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
+      type: kaleidoscope_world_liquor:fixed_chair_item
       block: kaleidoscope_world_liquor:bar_stool_lime
   kaleidoscope_world_liquor:bar_stool_pink:
     material: minecraft:paper
@@ -67,7 +67,7 @@ items:
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
+      type: kaleidoscope_world_liquor:fixed_chair_item
       block: kaleidoscope_world_liquor:bar_stool_pink
   kaleidoscope_world_liquor:bar_stool_gray:
     material: minecraft:paper
@@ -77,7 +77,7 @@ items:
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
+      type: kaleidoscope_world_liquor:fixed_chair_item
       block: kaleidoscope_world_liquor:bar_stool_gray
   kaleidoscope_world_liquor:bar_stool_light_gray:
     material: minecraft:paper
@@ -87,7 +87,7 @@ items:
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
+      type: kaleidoscope_world_liquor:fixed_chair_item
       block: kaleidoscope_world_liquor:bar_stool_light_gray
   kaleidoscope_world_liquor:bar_stool_cyan:
     material: minecraft:paper
@@ -97,7 +97,7 @@ items:
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
+      type: kaleidoscope_world_liquor:fixed_chair_item
       block: kaleidoscope_world_liquor:bar_stool_cyan
   kaleidoscope_world_liquor:bar_stool_purple:
     material: minecraft:paper
@@ -107,7 +107,7 @@ items:
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
+      type: kaleidoscope_world_liquor:fixed_chair_item
       block: kaleidoscope_world_liquor:bar_stool_purple
   kaleidoscope_world_liquor:bar_stool_blue:
     material: minecraft:paper
@@ -117,7 +117,7 @@ items:
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
+      type: kaleidoscope_world_liquor:fixed_chair_item
       block: kaleidoscope_world_liquor:bar_stool_blue
   kaleidoscope_world_liquor:bar_stool_brown:
     material: minecraft:paper
@@ -127,7 +127,7 @@ items:
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
+      type: kaleidoscope_world_liquor:fixed_chair_item
       block: kaleidoscope_world_liquor:bar_stool_brown
   kaleidoscope_world_liquor:bar_stool_green:
     material: minecraft:paper
@@ -137,7 +137,7 @@ items:
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
+      type: kaleidoscope_world_liquor:fixed_chair_item
       block: kaleidoscope_world_liquor:bar_stool_green
   kaleidoscope_world_liquor:bar_stool_red:
     material: minecraft:paper
@@ -147,7 +147,7 @@ items:
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
+      type: kaleidoscope_world_liquor:fixed_chair_item
       block: kaleidoscope_world_liquor:bar_stool_red
   kaleidoscope_world_liquor:bar_stool_black:
     material: minecraft:paper
@@ -157,7 +157,7 @@ items:
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscopecookery.placeable>
     behavior:
-      type: block_item
+      type: kaleidoscope_world_liquor:fixed_chair_item
       block: kaleidoscope_world_liquor:bar_stool_black
 blocks:
   kaleidoscope_world_liquor:bar_stool_white:

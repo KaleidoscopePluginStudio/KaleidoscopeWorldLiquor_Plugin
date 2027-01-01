@@ -1,5 +1,6 @@
 package ict.minesunshineone.worldliquor.effect;
 
+import net.kaleidoscope.lib.compat.PacketTransport;
 import ict.minesunshineone.tavern.effect.NativeWaterWalking;
 import io.netty.buffer.Unpooled;
 import net.kaleidoscope.lib.compat.IdentifierCompat;
@@ -58,7 +59,7 @@ final class CaptainGift implements Listener, PluginMessageListener, AutoCloseabl
         byte[] empty = new byte[0];
         Object data = DiscardedPayloadProxy.PAPER_PATCH ? empty : Unpooled.wrappedBuffer(empty);
         Object payload = DiscardedPayloadProxy.CONSTRUCTOR.newInstance(OFFER, data);
-        user.sendPacket(ClientboundCustomPayloadPacketProxy.INSTANCE.newInstance(payload), false);
+        PacketTransport.send(user, ClientboundCustomPayloadPacketProxy.INSTANCE.newInstance(payload));
     }
     @Override public void onPluginMessageReceived(String channel, Player player, byte[] data) {
         if (closed || !CHANNEL.equals(channel) || data.length != 0 || offered.get(player.getUniqueId()) != player) return;

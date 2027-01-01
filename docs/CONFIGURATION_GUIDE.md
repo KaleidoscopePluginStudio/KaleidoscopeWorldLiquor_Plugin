@@ -299,7 +299,7 @@ states:
 ```
 
 - 固定高度坐姿（不可调整高度），要求**空主手**右键落座（`requireEmptyMainHandWhenStatic() = true`）；
-- `waterlogged` 必须声明为 `kaleidoscope_world_liquor:legacy_chair_water`（由 `FixedChairWaterProperty` 在 `onLoad()` 注册，并在 `FixedChairMigration` 自动迁移旧配置），从而禁用主动含水同时保留历史存档的含水方块状态令牌并允许水桶取走历史水源。
+- `waterlogged` 必须声明为 `kaleidoscope_world_liquor:legacy_chair_water`（由 `FixedChairWaterProperty` 在 `onLoad()` 注册，并在 `FixedChairMigration` 自动迁移旧配置），该类型使用 CE 布尔属性，保留历史存档的含水字节和方块状态键。放置物品使用 `kaleidoscope_world_liquor:fixed_chair_item`，在 CE 自动判断含水之后强制新凳为干态；仍允许水桶取走旧水源。自定义放置行为需自行保证该约束。
 
 ### 💡 2 款垂灯 `green_pendant_lamp` / `pink_pendant_lamp`
 

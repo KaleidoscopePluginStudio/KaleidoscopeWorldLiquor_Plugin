@@ -1,5 +1,6 @@
 package ict.minesunshineone.worldliquor.effect;
 
+import net.kaleidoscope.lib.compat.PacketTransport;
 import net.kaleidoscope.lib.scheduler.SafeScheduler;
 import net.kaleidoscope.lib.hud.ClientEnhancedHandshake;
 import net.kaleidoscope.lib.plugin.AddonPlugin;
@@ -59,7 +60,7 @@ final class TreasureSense implements Listener,AutoCloseable {
                     if(!Arrays.equals(lastEnhanced,encoded)) {lastEnhanced=encoded;sendEnhanced=true;}
                 }
                 if(removed!=null && user.isOnline() && user.encoderState()==ConnectionState.PLAY) {
-                    user.sendPacket(ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(removed),false);
+                    PacketTransport.send(user, ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(removed));
                 }
                 if(sendEnhanced && !closed && !TreasureSense.this.closed && player.isOnline()) {
                     ClientEnhancedHandshake.instance().sendPayload(player,ENHANCED_CHANNEL,encoded);
@@ -97,7 +98,7 @@ final class TreasureSense implements Listener,AutoCloseable {
                     packets.add(ClientboundSetEntityDataPacketProxy.INSTANCE.newInstance(id,data));
                 }
             }
-            if(packets!=null && !closed && !TreasureSense.this.closed && user.isOnline() && user.encoderState()==ConnectionState.PLAY) user.sendPackets(packets,false);
+            if(packets!=null && !closed && !TreasureSense.this.closed && user.isOnline() && user.encoderState()==ConnectionState.PLAY) PacketTransport.sendAll(user, packets);
         }
         void reset() {
             IntArrayList ids=null;
@@ -109,7 +110,7 @@ final class TreasureSense implements Listener,AutoCloseable {
                 lastEnhanced=EMPTY;
                 begun=false;
             }
-            if(ids!=null && user.isOnline() && user.encoderState()==ConnectionState.PLAY) user.sendPacket(ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(ids),false);
+            if(ids!=null && user.isOnline() && user.encoderState()==ConnectionState.PLAY) PacketTransport.send(user, ClientboundRemoveEntitiesPacketProxy.INSTANCE.newInstance(ids));
             if(clearEnhanced && player.isOnline()) ClientEnhancedHandshake.instance().sendIfEnhanced(player,ENHANCED_CHANNEL,EMPTY);
         }
         void align(UUID current) {

@@ -1,5 +1,6 @@
 package ict.minesunshineone.worldliquor.effect;
 
+import net.kaleidoscope.lib.compat.PacketTransport;
 import io.netty.buffer.Unpooled;
 import net.kaleidoscope.lib.compat.IdentifierCompat;
 import net.kaleidoscope.lib.effect.TrackedLivingEffect;
@@ -66,7 +67,7 @@ final class ReverseGravity implements Listener, PluginMessageListener, AutoClose
     private static void sendPayload(BukkitServerPlayer user, Object channel, byte[] bytes) {
         Object data = DiscardedPayloadProxy.PAPER_PATCH ? bytes : Unpooled.wrappedBuffer(bytes);
         Object payload = DiscardedPayloadProxy.CONSTRUCTOR.newInstance(channel, data);
-        user.sendPacket(ClientboundCustomPayloadPacketProxy.INSTANCE.newInstance(payload), false);
+        PacketTransport.send(user, ClientboundCustomPayloadPacketProxy.INSTANCE.newInstance(payload));
     }
     private void offer(Player player) {
         var user=adapt(player);

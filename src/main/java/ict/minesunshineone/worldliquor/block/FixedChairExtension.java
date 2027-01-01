@@ -37,21 +37,21 @@ public final class FixedChairExtension implements StoolVariantExtension {
 
     @Override
     public void validateDefinition(BlockDefinition definition) {
-        if (!(definition.defaultState().getProperty("waterlogged") instanceof FixedChairWaterProperty)) {
+        if (!FixedChairWaterProperty.matches(definition.defaultState())) {
             throw new IllegalArgumentException("Missing the fixed World Liquor legacy water property on " + definition.id());
         }
     }
 
     @Override
     public ImmutableBlockState updateStateForPlacement(BlockPlaceContext context, ImmutableBlockState state, Direction facing) {
-        return state.with(state.<String>getProperty("waterlogged"), "false")
+        return state.with(state.<Boolean>getProperty("waterlogged"), false)
                 .with(state.<Direction>getProperty("facing"), facing);
     }
 
     @Override
     public Object updateShape(Object block, Object[] args) {
         ImmutableBlockState state = BlockStateUtils.getOptionalCustomBlockState(args[0]).orElse(null);
-        if (state != null && "true".equals(state.get(state.<String>getProperty("waterlogged")))) {
+        if (state != null && state.get(state.<Boolean>getProperty("waterlogged"))) {
             LevelAccessorProxy.INSTANCE.scheduleTick$1(args[BukkitBlockBehavior.updateShape$level],
                     args[BukkitBlockBehavior.updateShape$blockPos], FluidsProxy.WATER, 5);
         }

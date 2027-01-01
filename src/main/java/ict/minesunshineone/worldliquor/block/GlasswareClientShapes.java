@@ -1,5 +1,6 @@
 package ict.minesunshineone.worldliquor.block;
 
+import net.kaleidoscope.lib.compat.PacketTransport;
 import io.netty.buffer.Unpooled;
 import net.kaleidoscope.lib.compat.IdentifierCompat;
 import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
@@ -104,7 +105,7 @@ public final class GlasswareClientShapes implements Listener, AutoCloseable {
         byte[] bytes = new byte[]{(byte) (active ? 2 : 0)};
         Object data = DiscardedPayloadProxy.PAPER_PATCH ? bytes : Unpooled.wrappedBuffer(bytes);
         Object payload = DiscardedPayloadProxy.CONSTRUCTOR.newInstance(STATUS, data);
-        user.sendPacket(ClientboundCustomPayloadPacketProxy.INSTANCE.newInstance(payload), false);
+        PacketTransport.send(user, ClientboundCustomPayloadPacketProxy.INSTANCE.newInstance(payload));
     }
 
     @Override public synchronized void close() {
