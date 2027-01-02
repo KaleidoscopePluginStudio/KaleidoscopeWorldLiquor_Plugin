@@ -39,16 +39,18 @@ final class CreativeFlight implements Listener, AutoCloseable {
     // Tracks ONLY players whose allowFlight was granted by this effect; never touches Creative/Spectator or pre-existing flight.
     private final Set<UUID> granted = ConcurrentHashMap.newKeySet();
     private final Set<UUID> notifiedDisabled = ConcurrentHashMap.newKeySet();
+    private volatile boolean enabled;
     private volatile boolean closed;
 
     CreativeFlight(AddonPlugin plugin, WorldLiquorEffectManager effects) {
         this.plugin = plugin;
         this.effects = effects;
+        this.enabled = plugin.getConfig().getBoolean(CONFIG_KEY, false);
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
     }
 
     boolean enabled() {
-        return plugin.getConfig().getBoolean(CONFIG_KEY, false);
+        return this.enabled;
     }
 
     private static boolean naturallyFlies(Player player) {
@@ -139,6 +141,7 @@ final class CreativeFlight implements Listener, AutoCloseable {
     }
 
     void reloadConfig() {
+        this.enabled = plugin.getConfig().getBoolean(CONFIG_KEY, false);
         if (closed || !plugin.isEnabled()) {
             return;
         }

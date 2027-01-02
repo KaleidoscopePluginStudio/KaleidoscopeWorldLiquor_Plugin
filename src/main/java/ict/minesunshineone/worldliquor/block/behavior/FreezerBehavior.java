@@ -42,6 +42,8 @@ public final class FreezerBehavior extends BukkitBlockBehavior implements Entity
         if (player.getGameMode()==GameMode.SPECTATOR || !Bukkit.isOwnedByCurrentRegion(player) || !Bukkit.isOwnedByCurrentRegion(location)
                 || !BukkitCraftEngine.instance().antiGriefProvider().test(player,Flag.INTERACT,location)) return InteractionResult.FAIL;
         var controller=controller(world,pos);
+        var vessel = net.kaleidoscope.lib.fluid.PortableFluidItem.sneaking(context);
+        if (controller != null && vessel != null && controller.open()) return vessel.transferToPort(context, pos, controller);
         return controller!=null && controller.interact(player,context.getHand()==InteractionHand.MAIN_HAND?EquipmentSlot.HAND:EquipmentSlot.OFF_HAND)
                 ?InteractionResult.SUCCESS_AND_CANCEL:InteractionResult.PASS;
     }

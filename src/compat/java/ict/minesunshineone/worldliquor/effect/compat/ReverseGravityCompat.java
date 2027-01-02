@@ -25,6 +25,7 @@ import net.momirealms.craftengine.libraries.bytebuddy.jar.asm.ClassVisitor;
 import net.momirealms.craftengine.libraries.bytebuddy.jar.asm.ClassWriter;
 import net.momirealms.craftengine.libraries.bytebuddy.jar.asm.MethodVisitor;
 import net.momirealms.craftengine.libraries.bytebuddy.jar.asm.Opcodes;
+import org.bukkit.Bukkit;
 import org.bukkit.World;
 
 import static net.momirealms.craftengine.libraries.bytebuddy.matcher.ElementMatchers.named;
@@ -49,19 +50,49 @@ public final class ReverseGravityCompat {
         return Double.isFinite(eye.y) && Double.isFinite(offset) ? new Vec3(eye.x, eye.y + offset, eye.z) : original;
     }
 
-    static double[] entityDeltaMovement(Object actor) {
-        Vec3 motion = ((net.minecraft.world.entity.Entity) actor).getDeltaMovement();
-        return new double[] { motion.x, motion.y, motion.z };
+    static void addVerticalBoost(Object actor, double deltaY) {
+        net.minecraft.world.entity.Entity entity = (net.minecraft.world.entity.Entity) actor;
+        Vec3 motion = entity.getDeltaMovement();
+        if (Double.isFinite(motion.x) && Double.isFinite(motion.y) && Double.isFinite(motion.z)) {
+            entity.setDeltaMovement(motion.x, motion.y + deltaY, motion.z);
+        }
+    }
+
+    static void setVerticalVelocity(Object actor, double targetY) {
+        net.minecraft.world.entity.Entity entity = (net.minecraft.world.entity.Entity) actor;
+        Vec3 motion = entity.getDeltaMovement();
+        if (Double.isFinite(motion.x) && Double.isFinite(motion.y) && Double.isFinite(motion.z)) {
+            entity.setDeltaMovement(motion.x, targetY, motion.z);
+        }
     }
 
     static void setEntityOnGround(Object actor, boolean onGround) {
         ((net.minecraft.world.entity.Entity) actor).setOnGround(onGround);
     }
 
-    static boolean worldHasCollision(World world, double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
-        AABB shifted = new AABB(minX, minY, minZ, maxX, maxY, maxZ);
+    static Boolean checkCeilingCollision(World world, Object actor) {
+        AABB box = ((net.minecraft.world.entity.Entity) actor).getBoundingBox();
+        if (!Double.isFinite(box.minX) || !Double.isFinite(box.minZ)
+                || !Double.isFinite(box.maxX) || !Double.isFinite(box.maxZ)
+                || box.minX > box.maxX || box.minZ > box.maxZ) {
+            return null;
+        }
+        int minChunkX = (int) Math.floor(box.minX - 3.0) >> 4;
+        int minChunkZ = (int) Math.floor(box.minZ - 3.0) >> 4;
+        int maxChunkX = (int) Math.floor(box.maxX + 3.0) >> 4;
+        int maxChunkZ = (int) Math.floor(box.maxZ + 3.0) >> 4;
+        if ((long) maxChunkX - minChunkX > 8 || (long) maxChunkZ - minChunkZ > 8) {
+            return null;
+        }
+        for (int cx = minChunkX; cx <= maxChunkX; cx++) {
+            for (int cz = minChunkZ; cz <= maxChunkZ; cz++) {
+                if (!world.isChunkLoaded(cx, cz) || !Bukkit.isOwnedByCurrentRegion(world, cx, cz)) {
+                    return null;
+                }
+            }
+        }
         CollisionGetter level = (CollisionGetter) BukkitAdaptor.adapt(world).minecraftWorld();
-        return !level.noCollision(shifted);
+        return !level.noCollision(box.move(0.0, 0.1, 0.0));
     }
 
     @SuppressWarnings("unchecked")

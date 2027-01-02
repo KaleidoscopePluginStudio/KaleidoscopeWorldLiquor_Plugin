@@ -2,11 +2,13 @@ package ict.minesunshineone.worldliquor.loot;
 
 import java.util.Set;
 import java.util.function.Consumer;
+import net.kaleidoscope.lib.compat.CompatLoader;
 import org.bukkit.entity.LivingEntity;
 
 /** Main-side bridge isolating NMS LootContext/LootTable calls into compat sourceSet. */
 public interface WorldLiquorLootBridge {
-    WorldLiquorLootBridge INSTANCE = load();
+    WorldLiquorLootBridge INSTANCE = CompatLoader.create(
+            "ict.minesunshineone.worldliquor.loot.compat.WorldLiquorLootCompat", WorldLiquorLootBridge.class);
 
     Object lootContextRandom(Object nmsContext);
 
@@ -23,13 +25,4 @@ public interface WorldLiquorLootBridge {
     Object lastHurtByPlayer(Object nativeEntity);
 
     boolean isLivingEntity(Object nativeEntity);
-
-    private static WorldLiquorLootBridge load() {
-        try {
-            Class<?> impl = Class.forName("ict.minesunshineone.worldliquor.loot.compat.WorldLiquorLootCompat");
-            return (WorldLiquorLootBridge) impl.getDeclaredConstructor().newInstance();
-        } catch (ReflectiveOperationException error) {
-            throw new IllegalStateException("Cannot load WorldLiquorLootCompat", error);
-        }
-    }
 }

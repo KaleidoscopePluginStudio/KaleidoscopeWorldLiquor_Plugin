@@ -41,6 +41,10 @@ public final class WorldLiquorEffectManager extends LivingEffects implements Aut
             .collect(Collectors.toUnmodifiableSet());
 
     private final FeatureSwitches features;
+    private volatile boolean treasureSenseEnabled;
+    private volatile boolean hostileDetectionEnabled;
+    private volatile boolean reverseGravityEnabled;
+    private volatile boolean waterWalkingEnabled;
     private volatile LiquorBalance balance;
     private final Set<UUID> combatHolders = ConcurrentHashMap.newKeySet();
     private final Set<UUID> treasureGuideHolders = ConcurrentHashMap.newKeySet();
@@ -65,6 +69,7 @@ public final class WorldLiquorEffectManager extends LivingEffects implements Aut
     public WorldLiquorEffectManager(AddonPlugin plugin) {
         super(plugin, plugin.namespace());
         this.features = plugin.features();
+        refreshFeatureFlags();
         this.balance = LiquorBalance.DEFAULTS.reload(plugin);
         this.ohhYeYeProjection = new TrackedLivingEffect(plugin, "ohh_ye_ye/tracked_v1");
         List<AutoCloseable> created = new ArrayList<>();
@@ -110,14 +115,21 @@ public final class WorldLiquorEffectManager extends LivingEffects implements Aut
         return FULL_IDS;
     }
 
+    private void refreshFeatureFlags() {
+        this.treasureSenseEnabled = this.features.enabled("treasure-sense");
+        this.hostileDetectionEnabled = this.features.enabled("hostile-detection");
+        this.reverseGravityEnabled = this.features.enabled("reverse-gravity");
+        this.waterWalkingEnabled = this.features.enabled("water-walking");
+    }
+
     // Keep the effect registry stable; only application, restoration and gameplay are gated.
     @Override
     public boolean effectEnabled(String id) {
         return switch (id) {
-            case TreasureSense.EFFECT -> features.enabled("treasure-sense");
-            case HostileDetection.EFFECT -> features.enabled("hostile-detection");
-            case ReverseGravity.EFFECT -> features.enabled("reverse-gravity");
-            case CaptainGift.EFFECT -> features.enabled("water-walking");
+            case TreasureSense.EFFECT -> this.treasureSenseEnabled;
+            case HostileDetection.EFFECT -> this.hostileDetectionEnabled;
+            case ReverseGravity.EFFECT -> this.reverseGravityEnabled;
+            case CaptainGift.EFFECT -> this.waterWalkingEnabled;
             default -> true;
         };
     }
@@ -143,6 +155,7 @@ public final class WorldLiquorEffectManager extends LivingEffects implements Aut
     }
 
     public void reloadConfig() {
+        refreshFeatureFlags();
         LiquorBalance previous = balance;
         balance = previous.reload(plugin);
         if (previous.elbowPerLevel() != balance.elbowPerLevel() || previous.elbowCap() != balance.elbowCap()) {
@@ -153,6 +166,7 @@ public final class WorldLiquorEffectManager extends LivingEffects implements Aut
 
     @Override
     public void start() {
+        refreshFeatureFlags();
         this.ohhYeYeProjection.start();
         this.reverse.start();
         this.captain.start();
@@ -173,10 +187,6 @@ public final class WorldLiquorEffectManager extends LivingEffects implements Aut
 
     public int luckAmplifier(LivingEntity entity) {
         return amplifier(entity, "kaleidoscope_world_liquor:luck");
-    }
-
-    public static void addTooltipBonuses(String id, int amplifier, List<EffectTooltipText.Bonus> bonuses) {
-        addTooltipBonuses(LiquorBalance.DEFAULTS, id, amplifier, bonuses);
     }
 
     public void addConfiguredBonuses(String id, int amplifier, List<EffectTooltipText.Bonus> bonuses) {
@@ -273,10 +283,10 @@ public final class WorldLiquorEffectManager extends LivingEffects implements Aut
     @Override
     protected void tick(LivingEntity entity, int tick) {
         // LivingEffects defers removal to the end of this entity's frame, including HUD and PDC cleanup.
-        removeDisabled(entity, TreasureSense.EFFECT);
-        removeDisabled(entity, HostileDetection.EFFECT);
-        removeDisabled(entity, ReverseGravity.EFFECT);
-        removeDisabled(entity, CaptainGift.EFFECT);
+        if (!this.treasureSenseEnabled) removeDisabled(entity, TreasureSense.EFFECT);
+        if (!this.hostileDetectionEnabled) removeDisabled(entity, HostileDetection.EFFECT);
+        if (!this.reverseGravityEnabled) removeDisabled(entity, ReverseGravity.EFFECT);
+        if (!this.waterWalkingEnabled) removeDisabled(entity, CaptainGift.EFFECT);
         this.motion.tick(entity);
         this.creativeFlight.tick(entity);
         this.hostile.tick(entity);

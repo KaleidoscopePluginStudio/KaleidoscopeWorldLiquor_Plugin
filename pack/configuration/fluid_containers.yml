@@ -1,0 +1,116 @@
+# Whole-container exchanges, in mB. Only unmodified items are accepted.
+kaleidoscope_world_liquor:fluid_containers:
+  kaleidoscope_world_liquor:absolut_vodka:
+    fluid: kaleidoscope_world_liquor:absolut_vodka
+    empty: kaleidoscope_tavern:empty_bottle
+    amount: 250
+    label: "绝对伏特加"
+    rgb: 15001069
+  kaleidoscope_world_liquor:bacardi_carta_blanca:
+    fluid: kaleidoscope_world_liquor:bacardi_carta_blanca
+    empty: kaleidoscope_tavern:empty_bottle
+    amount: 250
+    label: "百加得白朗姆"
+    rgb: 14194241
+  kaleidoscope_world_liquor:bamboo_leaf_green_liquor:
+    fluid: kaleidoscope_world_liquor:bamboo_leaf_green_liquor
+    empty: kaleidoscope_tavern:empty_bottle
+    amount: 250
+    label: "竹叶青"
+    rgb: 14194241
+  kaleidoscope_world_liquor:bombay_sapphire_gin:
+    fluid: kaleidoscope_world_liquor:bombay_sapphire_gin
+    empty: kaleidoscope_tavern:empty_bottle
+    amount: 250
+    label: "孟买蓝宝石金酒"
+    rgb: 15001069
+  kaleidoscope_world_liquor:cool_tea:
+    fluid: kaleidoscope_world_liquor:cool_tea
+    empty: kaleidoscope_tavern:empty_bottle
+    amount: 250
+    label: "劲凉冰红茶"
+    rgb: 14194241
+  kaleidoscope_world_liquor:dassai:
+    fluid: kaleidoscope_world_liquor:dassai
+    empty: kaleidoscope_tavern:empty_bottle
+    amount: 250
+    label: "獺祭"
+    rgb: 14194241
+  kaleidoscope_world_liquor:jack_daniel:
+    fluid: kaleidoscope_world_liquor:jack_daniel
+    empty: kaleidoscope_tavern:empty_bottle
+    amount: 250
+    label: "杰克丹尼"
+    rgb: 14194241
+  kaleidoscope_world_liquor:johnnie_walker:
+    fluid: kaleidoscope_world_liquor:johnnie_walker
+    empty: kaleidoscope_tavern:empty_bottle
+    amount: 250
+    label: "尊尼获加"
+    rgb: 14194241
+  kaleidoscope_world_liquor:kwas_chlebowy:
+    fluid: kaleidoscope_world_liquor:kwas_chlebowy
+    empty: kaleidoscope_tavern:empty_bottle
+    amount: 250
+    label: "格瓦斯"
+    rgb: 14194241
+  kaleidoscope_world_liquor:lafite_1982:
+    fluid: kaleidoscope_world_liquor:lafite_1982
+    empty: kaleidoscope_tavern:empty_bottle
+    amount: 250
+    label: "拉菲1982"
+    rgb: 14194241
+  kaleidoscope_world_liquor:maotai:
+    fluid: kaleidoscope_world_liquor:maotai
+    empty: kaleidoscope_tavern:empty_bottle
+    amount: 250
+    label: "飞天茅台"
+    rgb: 14194241
+  kaleidoscope_world_liquor:pina_colada:
+    fluid: kaleidoscope_world_liquor:pina_colada
+    empty: kaleidoscope_tavern:empty_bottle
+    amount: 250
+    label: "马利宝椰子朗姆酒"
+    rgb: 14194241
+  kaleidoscope_world_liquor:skyy_vodka:
+    fluid: kaleidoscope_world_liquor:skyy_vodka
+    empty: kaleidoscope_tavern:empty_bottle
+    amount: 250
+    label: "深蓝伏特加"
+    rgb: 15001069
+  kaleidoscope_world_liquor:smirnoff_red_vodka:
+    fluid: kaleidoscope_world_liquor:smirnoff_red_vodka
+    empty: kaleidoscope_tavern:empty_bottle
+    amount: 250
+    label: "斯米诺红牌伏特加"
+    rgb: 10037571
+  kaleidoscope_world_liquor:sour_plum:
+    fluid: kaleidoscope_world_liquor:sour_plum
+    empty: kaleidoscope_tavern:empty_bottle
+    amount: 250
+    label: "酸梅汤"
+    rgb: 14194241
+  kaleidoscope_world_liquor:spiryt_vodka:
+    fluid: kaleidoscope_world_liquor:spiryt_vodka
+    empty: kaleidoscope_tavern:empty_bottle
+    amount: 250
+    label: "生命之水96"
+    rgb: 15001069
+  kaleidoscope_world_liquor:strongbow:
+    fluid: kaleidoscope_world_liquor:strongbow
+    empty: kaleidoscope_tavern:empty_bottle
+    amount: 250
+    label: "诗庄堡"
+    rgb: 14194241
+  kaleidoscope_world_liquor:cola:
+    fluid: kaleidoscope_world_liquor:cola
+    empty: minecraft:glass_bottle
+    amount: 250
+    label: "可乐"
+    rgb: 8737574
+  kaleidoscope_world_liquor:tonic_water:
+    fluid: kaleidoscope_world_liquor:tonic_water
+    empty: minecraft:glass_bottle
+    amount: 250
+    label: "汤力水"
+    rgb: 14194241

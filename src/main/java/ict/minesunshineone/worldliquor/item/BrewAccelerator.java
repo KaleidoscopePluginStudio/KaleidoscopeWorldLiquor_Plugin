@@ -1,8 +1,8 @@
 package ict.minesunshineone.worldliquor.item;
 
+import net.kaleidoscope.lib.compat.ItemCompat;
 import net.kaleidoscope.lib.recipe.ItemPolicy;
 
-import ict.minesunshineone.worldliquor.effect.WorldLiquorEffectBridge;
 import ict.minesunshineone.worldliquor.plugin.KaleidoscopeWorldLiquorPlugin;
 import ict.minesunshineone.tavern.block.behavior.BarrelBehavior;
 import ict.minesunshineone.tavern.block.entity.BarrelController;
@@ -61,8 +61,8 @@ public final class BrewAccelerator implements Listener {
         return plugin.isEnabled() && plugin.features().enabled("enchantment:" + ID) && plugin.features().enabled("brew-accelerator-book");
     }
     private boolean cooling(Player player,ItemStack book) {
-        if(!WorldLiquorEffectBridge.INSTANCE.hasItemCooldown(player,book)) return false;
-        player.sendActionBar(Component.translatable("message.kaleidoscope_world_liquor.brew_accelerator.cooldown",Component.text(WorldLiquorEffectBridge.INSTANCE.getItemCooldown(player,book)/20)));
+        if(!ItemCompat.hasCooldown(player,book)) return false;
+        player.sendActionBar(Component.translatable("message.kaleidoscope_world_liquor.brew_accelerator.cooldown",Component.text(ItemCompat.getCooldown(player,book)/20)));
         return true;
     }
     @EventHandler(priority=EventPriority.LOWEST)
@@ -86,7 +86,7 @@ public final class BrewAccelerator implements Listener {
             player.sendActionBar(Component.translatable("message.kaleidoscope_world_liquor.brew_accelerator."+(result==BarrelController.Acceleration.MAXIMUM?"max_level":"not_brewing")));return true;
         }
         int ticks = cooldownTicks;
-        if (ticks > 0) WorldLiquorEffectBridge.INSTANCE.setItemCooldown(player, book, ticks);
+        if (ticks > 0) ItemCompat.setCooldown(player, book, ticks);
         player.getWorld().playSound(clicked,Sound.BLOCK_ENCHANTMENT_TABLE_USE,SoundCategory.BLOCKS,1,1.2f);
         player.sendActionBar(Component.translatable("message.kaleidoscope_world_liquor.brew_accelerator.success",Component.text(barrel.quality())));return true;
     }

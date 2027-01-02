@@ -1,6 +1,5 @@
 package ict.minesunshineone.worldliquor.compat;
 
-import net.kaleidoscope.lib.plugin.ContentInstaller;
 import net.kaleidoscope.lib.util.AtomicFiles;
 import org.yaml.snakeyaml.DumperOptions;
 import org.yaml.snakeyaml.error.YAMLException;
@@ -8,7 +7,6 @@ import org.yaml.snakeyaml.nodes.*;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
-import java.security.*;
 import java.util.*;
 import java.util.function.Consumer;
 import static ict.minesunshineone.worldliquor.compat.YamlNodes.*;
@@ -311,19 +309,9 @@ public final class FallbackProviders {
         visited.put(node,false);
     }
     private static void save(Path root,Update update)throws IOException {
-        String hash;
-        try{hash=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(update.before)).substring(0,16);}
-        catch(NoSuchAlgorithmException error){throw new IllegalStateException(error);}
-        Path file=update.file,backup=file.resolveSibling(file.getFileName()+".pre-fallback-provider-"+hash+".bak");
-        if(Files.exists(backup)){if(!Arrays.equals(Files.readAllBytes(backup),update.before))throw new IOException("Conflicting fallback-provider backup: " + backup);}
-        else Files.write(backup,update.before,StandardOpenOption.CREATE_NEW);
         byte[] after=update.after.getBytes(StandardCharsets.UTF_8);
-        Path temporary=Files.createTempFile(file.getParent(),"fallback-provider-",".tmp");
-        try {
-            Files.write(temporary,after);
-            if(!Arrays.equals(Files.readAllBytes(file),update.before))throw new IOException("Fallback configuration changed during selection: " + file);
-            AtomicFiles.moveReplace(temporary,file);
-        } finally {Files.deleteIfExists(temporary);}
-        ContentInstaller.recordMigration(root,file,update.before,after);
+        if (AtomicFiles.migrateFile(root, update.file, update.before, after, "pre-fallback-provider") == null) {
+            throw new IOException("Fallback configuration changed during selection: " + update.file);
+        }
     }
 }

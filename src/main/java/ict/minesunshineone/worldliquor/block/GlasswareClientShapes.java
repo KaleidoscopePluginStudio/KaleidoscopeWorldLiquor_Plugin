@@ -1,15 +1,12 @@
 package ict.minesunshineone.worldliquor.block;
 
 import net.kaleidoscope.lib.compat.PacketTransport;
-import io.netty.buffer.Unpooled;
 import net.kaleidoscope.lib.compat.IdentifierCompat;
 import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
 import net.momirealms.craftengine.bukkit.api.event.CraftEngineReloadEvent;
 import net.momirealms.craftengine.bukkit.block.BukkitBlockManager;
 import net.momirealms.craftengine.bukkit.plugin.network.BukkitNetworkManager;
 import net.momirealms.craftengine.bukkit.plugin.user.BukkitServerPlayer;
-import net.momirealms.craftengine.proxy.minecraft.network.protocol.common.ClientboundCustomPayloadPacketProxy;
-import net.momirealms.craftengine.proxy.minecraft.network.protocol.common.custom.DiscardedPayloadProxy;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -102,10 +99,7 @@ public final class GlasswareClientShapes implements Listener, AutoCloseable {
 
     private static void send(BukkitServerPlayer user, boolean active) {
         // 1 was the old double slab. Older companions must not resize an ordinary slab.
-        byte[] bytes = new byte[]{(byte) (active ? 2 : 0)};
-        Object data = DiscardedPayloadProxy.PAPER_PATCH ? bytes : Unpooled.wrappedBuffer(bytes);
-        Object payload = DiscardedPayloadProxy.CONSTRUCTOR.newInstance(STATUS, data);
-        PacketTransport.send(user, ClientboundCustomPayloadPacketProxy.INSTANCE.newInstance(payload));
+        PacketTransport.sendCustomPayload(user, STATUS, new byte[]{(byte) (active ? 2 : 0)});
     }
 
     @Override public synchronized void close() {

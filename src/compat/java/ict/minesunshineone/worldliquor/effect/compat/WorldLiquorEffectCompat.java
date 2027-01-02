@@ -1,24 +1,16 @@
 package ict.minesunshineone.worldliquor.effect.compat;
 
-import ict.minesunshineone.worldliquor.effect.RespawnPoint;
 import ict.minesunshineone.worldliquor.effect.ReverseGravityHandle;
 import ict.minesunshineone.worldliquor.effect.WorldLiquorEffectBridge;
 import java.util.List;
 import java.util.function.BiFunction;
-import net.kaleidoscope.lib.compat.InputCompat;
-import net.kaleidoscope.lib.compat.ItemCompat;
-import net.kaleidoscope.lib.compat.RespawnCompat;
 import net.momirealms.craftengine.core.world.BlockPos;
 import org.bukkit.World;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 
-/**
- * Multi-version (1.21.1-26.3) compat facade for World Liquor effects, delegating to focused adapters
- * and shared {@code kaleidoscope-lib} bridges ({@link InputCompat}, {@link RespawnCompat}, {@link ItemCompat}).
- */
+/** Multi-version (1.21.1-26.3) compat facade for World Liquor NMS effects. */
 public final class WorldLiquorEffectCompat implements WorldLiquorEffectBridge {
     public WorldLiquorEffectCompat() { }
 
@@ -38,17 +30,6 @@ public final class WorldLiquorEffectCompat implements WorldLiquorEffectBridge {
     }
 
     @Override
-    public RespawnPoint respawnTarget(Player player) {
-        RespawnCompat.RespawnPoint target = RespawnCompat.respawnTarget(player);
-        return target == null ? null : new RespawnPoint(target.world(), target.x(), target.y(), target.z());
-    }
-
-    @Override
-    public boolean isRespawnPositionSafe(World world, int x, int y, int z) {
-        return RespawnCompat.isPositionSafe(world, x, y, z);
-    }
-
-    @Override
     public Object adjustWaterWalk(Object nativeActor, Object original, LivingEntity entity) {
         return WorldLiquorCombatCompat.adjustWaterWalk(nativeActor, original, entity);
     }
@@ -59,8 +40,13 @@ public final class WorldLiquorEffectCompat implements WorldLiquorEffectBridge {
     }
 
     @Override
-    public double[] entityDeltaMovement(Object actor) {
-        return ReverseGravityCompat.entityDeltaMovement(actor);
+    public void addReverseGravityVerticalBoost(Object actor, double deltaY) {
+        ReverseGravityCompat.addVerticalBoost(actor, deltaY);
+    }
+
+    @Override
+    public void setReverseGravityVerticalVelocity(Object actor, double targetY) {
+        ReverseGravityCompat.setVerticalVelocity(actor, targetY);
     }
 
     @Override
@@ -69,8 +55,8 @@ public final class WorldLiquorEffectCompat implements WorldLiquorEffectBridge {
     }
 
     @Override
-    public boolean worldHasCollision(World world, double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
-        return ReverseGravityCompat.worldHasCollision(world, minX, minY, minZ, maxX, maxY, maxZ);
+    public Boolean checkReverseGravityCeiling(World world, Object actor) {
+        return ReverseGravityCompat.checkCeilingCollision(world, actor);
     }
 
     @Override
@@ -101,25 +87,5 @@ public final class WorldLiquorEffectCompat implements WorldLiquorEffectBridge {
     @Override
     public boolean isUnopenedMinecartContainer(Entity entity) {
         return WorldLiquorSensingCompat.isUnopenedMinecartContainer(entity);
-    }
-
-    @Override
-    public int playerInputFlags(Player player) {
-        return InputCompat.jumpForwardFlags(player);
-    }
-
-    @Override
-    public boolean hasItemCooldown(Player player, ItemStack item) {
-        return ItemCompat.hasCooldown(player, item);
-    }
-
-    @Override
-    public int getItemCooldown(Player player, ItemStack item) {
-        return ItemCompat.getCooldown(player, item);
-    }
-
-    @Override
-    public void setItemCooldown(Player player, ItemStack item, int ticks) {
-        ItemCompat.setCooldown(player, item, ticks);
     }
 }

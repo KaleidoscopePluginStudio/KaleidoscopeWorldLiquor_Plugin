@@ -1,90 +1,56 @@
 package ict.minesunshineone.worldliquor.effect;
 
-import net.kaleidoscope.lib.compat.PacketTransport;
 import ict.minesunshineone.tavern.effect.NativeWaterWalking;
-import io.netty.buffer.Unpooled;
-import net.kaleidoscope.lib.compat.IdentifierCompat;
-import net.kaleidoscope.lib.effect.TrackedLivingEffect;
-import net.kaleidoscope.lib.plugin.AddonPlugin;
-import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
-import net.momirealms.craftengine.bukkit.plugin.user.BukkitServerPlayer;
-import net.momirealms.craftengine.proxy.minecraft.network.protocol.common.ClientboundCustomPayloadPacketProxy;
-import net.momirealms.craftengine.proxy.minecraft.network.protocol.common.custom.DiscardedPayloadProxy;
-import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityProxy;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.HandlerList;
-import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerJoinEvent;
-import org.bukkit.plugin.messaging.PluginMessageListener;
-
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
+import net.kaleidoscope.lib.effect.TrackedLivingEffect;
+import net.kaleidoscope.lib.plugin.AddonPlugin;
+import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityProxy;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
 
 /** Source post-collision water surface, with a connection-scoped opt-in for predicted player movement. */
-final class CaptainGift implements Listener, PluginMessageListener, AutoCloseable {
+final class CaptainGift implements AutoCloseable {
     static final String EFFECT="kaleidoscope_world_liquor:captain_gift";
     private final AddonPlugin plugin;
     private final WorldLiquorEffectManager effects;
     private final NativeWaterWalking nativeHook;
     static final String CHANNEL = "ict_kaleidoscope:captain_collision_v1";
-    private static final Object OFFER = IdentifierCompat.of("ict_kaleidoscope", "captain_collision_v1");
+    private final ClientCapabilityChannel channel;
     private final TrackedLivingEffect tracked;
-    private final ConcurrentHashMap<UUID, Player> offered = new ConcurrentHashMap<>(), capable = new ConcurrentHashMap<>();
     private final Set<UUID> failed=ConcurrentHashMap.newKeySet();
     private final AtomicBoolean bindingFailed=new AtomicBoolean();
     private volatile boolean closed;
     CaptainGift(AddonPlugin plugin,WorldLiquorEffectManager effects) {
         this.plugin=plugin;this.effects=effects;
+        this.channel = new ClientCapabilityChannel(plugin, "ict_kaleidoscope", "captain_collision_v1", this::changed, this::departed);
         tracked = new TrackedLivingEffect(plugin, "captain_prediction/tracked_v1");
         nativeHook=new NativeWaterWalking(plugin.getClass().getClassLoader(),this::adjust);
     }
     void start() {
-        var server = plugin.getServer();
-        server.getMessenger().registerIncomingPluginChannel(plugin, CHANNEL, this);
-        server.getPluginManager().registerEvents(this, plugin);
+        this.channel.start();
         tracked.start();
-        for (var player : Bukkit.getOnlinePlayers()) player.getScheduler().run(plugin, task -> offer(player), null);
-    }
-    @EventHandler public void join(PlayerJoinEvent event) { offer(event.getPlayer()); }
-    private void offer(Player player) {
-        if (closed || !player.isOnline()) return;
-        BukkitServerPlayer user = BukkitAdaptor.adapt(player);
-        if (user == null) return;
-        offered.put(player.getUniqueId(), player);
-        byte[] empty = new byte[0];
-        Object data = DiscardedPayloadProxy.PAPER_PATCH ? empty : Unpooled.wrappedBuffer(empty);
-        Object payload = DiscardedPayloadProxy.CONSTRUCTOR.newInstance(OFFER, data);
-        PacketTransport.send(user, ClientboundCustomPayloadPacketProxy.INSTANCE.newInstance(payload));
-    }
-    @Override public void onPluginMessageReceived(String channel, Player player, byte[] data) {
-        if (closed || !CHANNEL.equals(channel) || data.length != 0 || offered.get(player.getUniqueId()) != player) return;
-        player.getScheduler().run(plugin, task -> {
-            if (!closed && player.isOnline() && offered.get(player.getUniqueId()) == player && capable.put(player.getUniqueId(), player) != player)
-                changed(player);
-        }, null);
     }
     void changed(LivingEntity entity) {
         UUID id=entity.getUniqueId();
         boolean enabled = !closed && !bindingFailed.get() && effects.effectLevel(entity,EFFECT)>=0;
-        boolean active = enabled && (!(entity instanceof Player player) || capable.get(id) == player);
+        boolean active = enabled && (!(entity instanceof Player player) || this.channel.acknowledged(player));
         if(!active)failed.remove(id);nativeHook.active(id,active&&!failed.contains(id));
         if(bindingFailed.get())nativeHook.active(id,false);
         tracked.update(entity, active && !failed.contains(id));
     }
     void departed(LivingEntity actor){var id=actor.getUniqueId();nativeHook.active(id,false);failed.remove(id);tracked.departed(actor);
-        if (actor instanceof Player player) { offered.remove(id, player); capable.remove(id, player); }}
+        if (actor instanceof Player player) { this.channel.remove(player); }}
     boolean ready(){return !closed&&!bindingFailed.get()&&nativeHook.ready();}
     @SuppressWarnings("removal") private Object adjust(Object nativeActor,Object original) {
         if(closed||bindingFailed.get()||!plugin.isEnabled())return original;
         LivingEntity entity=null;
         try {
             var raw=EntityProxy.INSTANCE.getBukkitEntity(nativeActor);
-            if(!(raw instanceof LivingEntity living)||living instanceof Player player && capable.get(player.getUniqueId()) != player || !Bukkit.isOwnedByCurrentRegion(living)||!living.isValid()
+            if(!(raw instanceof LivingEntity living)||living instanceof Player player && !this.channel.acknowledged(player) || !Bukkit.isOwnedByCurrentRegion(living)||!living.isValid()
                     ||effects.effectLevel(living,EFFECT)<0)return original;
             entity=living;
             Object adjusted = WorldLiquorEffectBridge.INSTANCE.adjustWaterWalk(nativeActor, original, entity);
@@ -106,9 +72,8 @@ final class CaptainGift implements Listener, PluginMessageListener, AutoCloseabl
     }
     @Override public void close(){
         closed=true;
-        HandlerList.unregisterAll(this);
-        plugin.getServer().getMessenger().unregisterIncomingPluginChannel(plugin, CHANNEL, this);
-        failed.clear();offered.clear();capable.clear();
+        this.channel.close();
+        failed.clear();
         try {tracked.close();} finally {nativeHook.close();}
     }
 }

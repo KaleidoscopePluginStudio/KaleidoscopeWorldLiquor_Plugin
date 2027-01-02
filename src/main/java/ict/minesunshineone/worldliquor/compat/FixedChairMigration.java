@@ -1,6 +1,5 @@
 package ict.minesunshineone.worldliquor.compat;
 
-import net.kaleidoscope.lib.plugin.ContentInstaller;
 import net.kaleidoscope.lib.util.AtomicFiles;
 import org.yaml.snakeyaml.nodes.MappingNode;
 import org.yaml.snakeyaml.nodes.ScalarNode;
@@ -8,10 +7,6 @@ import java.io.IOException;
 import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.util.Arrays;
-import java.util.HexFormat;
 import static ict.minesunshineone.worldliquor.compat.YamlNodes.*;
 
 /** Upgrade the property and stock placer together; keep all serialized states, models, and local tuning. */
@@ -66,20 +61,9 @@ public final class FixedChairMigration {
         return changed;
     }
     private static void save(Path packRoot,Path file,byte[] before,String result)throws IOException {
-        String fingerprint;
-        try{fingerprint=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(before)).substring(0,16);}
-        catch(NoSuchAlgorithmException impossible){throw new IllegalStateException(impossible);}
-        var backup=file.resolveSibling(file.getFileName()+".pre-fixed-chair-"+fingerprint+".bak");
-        if(Files.exists(backup)){
-            if(!Arrays.equals(Files.readAllBytes(backup),before))throw new IOException("Conflicting chair schema backup");
-        }else Files.write(backup,before,StandardOpenOption.CREATE_NEW);
         byte[] after=result.getBytes(StandardCharsets.UTF_8);
-        var temp=Files.createTempFile(file.getParent(),"fixed-chair-",".tmp");
-        try{
-            Files.write(temp,after);
-            if(!Arrays.equals(Files.readAllBytes(file),before))throw new IOException("Chair configuration changed during migration");
-            AtomicFiles.moveReplace(temp,file);
-        }finally{Files.deleteIfExists(temp);}
-        ContentInstaller.recordMigration(packRoot,file,before,after);
+        if (AtomicFiles.migrateFile(packRoot, file, before, after, "pre-fixed-chair") == null) {
+            throw new IOException("Chair configuration changed during migration");
+        }
     }
 }

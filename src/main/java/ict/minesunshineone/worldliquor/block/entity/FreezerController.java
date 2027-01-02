@@ -1,6 +1,8 @@
 package ict.minesunshineone.worldliquor.block.entity;
 
+import net.kaleidoscope.lib.block.LoadedControllers;
 import net.kaleidoscope.lib.compat.GameRuleCompat;
+import net.kaleidoscope.lib.recipe.CraftingPolicy;
 import net.kaleidoscope.lib.item.Items;
 import net.kaleidoscope.lib.util.PreparedPlayerOutput;
 import ict.minesunshineone.tavern.recipe.BarrelFluids;
@@ -34,8 +36,8 @@ import java.util.*;
 import java.util.function.BooleanSupplier;
 
 /** One item per input slot; automation callbacks only mark state dirty and never start a batch reentrantly. */
-public final class FreezerController extends BlockEntityController {
-    private static final Set<FreezerController> LOADED = java.util.concurrent.ConcurrentHashMap.newKeySet();
+public final class FreezerController extends BlockEntityController implements net.kaleidoscope.lib.fluid.FluidPort {
+    private static final LoadedControllers<FreezerController> LOADED = new LoadedControllers<>();
     private static final int[] SLOTS_EMPTY = new int[0];
     private static final int[] SLOTS_OUTPUT = new int[] { 4 };
     private static final int[] SLOTS_INPUT = new int[] { 0, 1, 2, 3 };
@@ -51,32 +53,27 @@ public final class FreezerController extends BlockEntityController {
     private final int chunkX, chunkZ;
     private boolean matchDirty=true, renderDirty=true, suppressDrops, powered, initialized, delivering, destroyed;
     private Boolean pendingPower;
-    private long recipeVersion=-1, revision;
+    private long recipeVersion=-1, revision, previewRevision = -1, previewRecipeVersion = -1;
     private int lastSignal=-1, saveCounter;
     private FreezerRecipe matched;
-    private org.bukkit.World cachedWorld;
-    private Location cachedLocation;
+    private ItemStack cachedPreview = ItemStack.empty();
+    private Object previewPolicy, matchPolicy;
     public FreezerController(BlockEntity entity, KaleidoscopeWorldLiquorPlugin plugin) {
         super(entity); this.plugin=plugin; this.chunkX=entity.pos.x()>>4; this.chunkZ=entity.pos.z()>>4; contents=new FreezerContents(plugin,entity.pos);
         container=CraftEngine.instance().platform().createContainer(new Container()); inventory=CraftInventoryProxy.INSTANCE.newInstance(container);
     }
-    private org.bukkit.World world() {
-        org.bukkit.World current=(org.bukkit.World)blockEntity.world.world().platformWorld();
-        if (cachedWorld!=current) { cachedWorld=current; cachedLocation=null; }
-        return current;
-    }
+    private org.bukkit.World world() { return (org.bukkit.World) blockEntity.world.world().platformWorld(); }
     public Location location() {
-        org.bukkit.World current=world();
-        if (cachedLocation==null) cachedLocation=new Location(current,blockEntity.pos.x()+.5,blockEntity.pos.y()+.5,blockEntity.pos.z()+.5);
-        return cachedLocation;
+        return new Location(world(), blockEntity.pos.x()+.5, blockEntity.pos.y()+.5, blockEntity.pos.z()+.5);
     }
     public static void clearLoaded() { LOADED.clear(); }
     public static void wakeAll() {
-        for (FreezerController controller : LOADED) {
+        LOADED.onRegions(controller -> {
+            controller.previewRevision = -1;
             controller.matchDirty = true;
             controller.renderDirty = true;
             controller.ticker.wakeUp();
-        }
+        });
     }
     private static ItemStack copy(ItemStack item) {
         return item == null || item.isEmpty() ? ItemStack.empty() : ItemStackUtils.ensureCraftItemStack(item.clone());
@@ -95,6 +92,20 @@ public final class FreezerController extends BlockEntityController {
     public boolean open() { return blockEntity.blockState.get(blockEntity.blockState.<Boolean>getProperty("open")); }
     public String fluid() { return state.fluid(); }
     public int fluidAmount() { return state.amount(); }
+    @Override public int amount() { return state.amount(); }
+    @Override public int capacity() { return BUCKET; }
+    @Override public boolean insertExact(String id, int volume, boolean simulate) {
+        if (volume != BUCKET || !owned() || !open() || net.momirealms.craftengine.core.plugin.CraftEngine.instance().isReloading()
+                || !("minecraft:milk".equals(id) || plugin.tavern().barrelFluids().byFluid(id) != null)
+                || state.fill(id, volume, true) != volume) return false;
+        return simulate || fill(id, volume, false) == volume;
+    }
+    @Override public boolean extractExact(String id, int volume, boolean simulate) {
+        if (volume != BUCKET || !owned() || !open() || net.momirealms.craftengine.core.plugin.CraftEngine.instance().isReloading()
+                || !state.fluid().equals(id) || state.drain(volume, true) != volume) return false;
+        if (!simulate) { state.drain(volume, false); changed(); }
+        return true;
+    }
     public boolean working() { return state.working(); }
     public boolean hasOutput() { return state.hasOutput(); }
     public int remainingTicks() { return state.remaining(); }
@@ -112,10 +123,20 @@ public final class FreezerController extends BlockEntityController {
     }
     public ItemStack previewMatchedOutput() {
         if (!owned() || !state.mutable()) return ItemStack.empty();
+        long currentRecipeVersion = plugin.freezerRecipes().version();
+        Object policy = CraftingPolicy.revision();
+        if (previewPolicy == policy && previewRevision == revision && previewRecipeVersion == currentRecipeVersion) {
+            return this.cachedPreview.isEmpty() ? ItemStack.empty() : this.cachedPreview.clone();
+        }
         match();
-        if (matched == null || !matched.allowed()) return ItemStack.empty();
-        ItemStack result = Items.create(matched.result(), matched.count());
-        return result == null ? ItemStack.empty() : result;
+        ItemStack result = (matched == null || !matched.allowed())
+                ? ItemStack.empty()
+                : Items.create(matched.result(), matched.count());
+        this.cachedPreview = result == null ? ItemStack.empty() : result;
+        this.previewPolicy = policy;
+        this.previewRevision = this.revision;
+        this.previewRecipeVersion = currentRecipeVersion;
+        return this.cachedPreview.isEmpty() ? ItemStack.empty() : this.cachedPreview.clone();
     }
     public int signal() { int filled=0; for (ItemStack item:inputs) if (!item.isEmpty()) filled++; return state.signal(filled); }
     public Object container() { return owned() && !state.working() ? container : null; }
@@ -131,17 +152,18 @@ public final class FreezerController extends BlockEntityController {
     private boolean blocked() {
         return ict.minesunshineone.worldliquor.block.behavior.FreezerNative.blocked(level(),pos());
     }
-    public boolean acceptsTap(String fluid) { return owned() && open() && state.fill(fluid,1000,true)>0; }
-    public boolean fillTap(String fluid) { if (!acceptsTap(fluid)) return false; state.fill(fluid,1000,false); changed(); return true; }
+    public boolean acceptsTap(String fluid) { return insertExact(fluid, BUCKET, true); }
+    public boolean fillTap(String fluid) { return insertExact(fluid, BUCKET, false); }
     public int fill(String fluid,int amount,boolean simulate) {
         if (!owned()) return 0;
         java.util.Objects.requireNonNull(fluid, "fluid");
         int filled=state.fill(fluid,amount,simulate); if (!simulate && filled>0) changed(); return filled;
     }
     private void match() {
-        if (!state.mutable() || (!matchDirty && recipeVersion == plugin.freezerRecipes().version())) return;
+        Object policy = CraftingPolicy.revision();
+        if (!state.mutable() || (!matchDirty && matchPolicy == policy && recipeVersion == plugin.freezerRecipes().version())) return;
         List<String> ids=new ArrayList<>(); for (ItemStack item:inputs) if (!item.isEmpty()) ids.add(Items.id(item));
-        matched=plugin.freezerRecipes().match(state.fluid(),state.amount(),ids); matchDirty=false;
+        matched=plugin.freezerRecipes().match(state.fluid(),state.amount(),ids); matchPolicy=policy; matchDirty=false;
     }
     private boolean begin() {
         if (!state.mutable()) return false;
@@ -215,7 +237,7 @@ public final class FreezerController extends BlockEntityController {
         if (plugin.tavern().barrelFluids().container(heldId)) return true;
         for (int slot=0; slot<4; slot++) if (inputs[slot].isEmpty()) {
             ItemStack single = held.asOne();
-            if (single.serializeAsBytes().length > 2_250_000) return true;
+            if (single.hasItemMeta() && single.serializeAsBytes().length > 2_250_000) return true;
             int index=slot;ItemStack added=copy(single),remaining=player.getGameMode()==GameMode.CREATIVE?held:held.asQuantity(held.getAmount()-1);
             if(transfer(player,()->inputs[index]=added,(allowed,commit)->PreparedPlayerOutput.replaceHand(player,hand,held,remaining,List.of(),plugin,allowed,commit)))sound("minecraft:entity.item_frame.add_item");return true;
         }
@@ -316,7 +338,9 @@ public final class FreezerController extends BlockEntityController {
     @Override public void gatherElements(java.util.function.Consumer<BlockEntityElement> consumer) { consumer.accept(contents.display); }
     @Override public void preBlockStateChange(ImmutableBlockState state) { revision++; renderDirty=true; ticker.wakeUp(); }
     @Override public void onLoad() {
-        LOADED.add(this);
+        matchDirty = renderDirty = true;
+        previewRevision = -1;
+        LOADED.add(this, plugin);
         contents.display.activate();
         ticker.wakeUp();
         if (owned()) { if (!initialized) { powered=open() && SignalGetterProxy.INSTANCE.hasNeighborSignal(level(),pos()); initialized=true; } set(open()); render(); }
@@ -344,6 +368,7 @@ public final class FreezerController extends BlockEntityController {
         tag.put("ict:kaleidoscope_tavern_freezer",data);
     }
     @Override public void loadCustomData(CompoundTag tag) {
+        previewRevision = -1;
         revision++;
         var data=tag.getCompound("ict:kaleidoscope_tavern_freezer"); if (data==null) return;
         if (data.getInt("version",0)!=1) throw new IllegalArgumentException("Unknown freezer data version");

@@ -57,13 +57,49 @@ final class WorldLiquorEffects implements Listener, AutoCloseable {
     private static final Attribute LUCK = RegistryCompat.attribute("luck", "generic.luck");
     private static final NamespacedKey EMPTY_LOOT_TABLE = NamespacedKey.minecraft("empty");
     private static final Registry<DamageType> DAMAGE_TYPE_REGISTRY = RegistryAccess.registryAccess().getRegistry(RegistryKey.DAMAGE_TYPE);
-    private static final TagKey<DamageType> PROJECTILE=TagKey.create(RegistryKey.DAMAGE_TYPE,net.kyori.adventure.key.Key.key("minecraft:is_projectile")),
-            EXPLOSION=TagKey.create(RegistryKey.DAMAGE_TYPE,net.kyori.adventure.key.Key.key("minecraft:is_explosion")),
-            BYPASSES_INVULNERABILITY=TagKey.create(RegistryKey.DAMAGE_TYPE,net.kyori.adventure.key.Key.key("minecraft:bypasses_invulnerability"));
+    private static final Set<DamageType> NON_MELEE_TYPES = resolveDamageTagSet(
+            TagKey.create(RegistryKey.DAMAGE_TYPE, net.kyori.adventure.key.Key.key("minecraft:is_projectile")),
+            TagKey.create(RegistryKey.DAMAGE_TYPE, net.kyori.adventure.key.Key.key("minecraft:is_explosion")));
+    private static final Set<DamageType> BYPASSES_INVULNERABILITY_TYPES = resolveBypassesInvulnerability();
+    private static final PotionEffectType[] CRAZY_EFFECTS = resolveCrazyEffects();
     private static final Key CROP_TAG = Key.of("minecraft:crops");
     private static final List<Key> ORE_TAGS=java.util.stream.Stream.of("c:ores","minecraft:coal_ores","minecraft:copper_ores",
             "minecraft:iron_ores","minecraft:gold_ores","minecraft:redstone_ores","minecraft:lapis_ores","minecraft:diamond_ores","minecraft:emerald_ores").map(Key::of).toList();
     private enum BlockDropKind { NONE, MATURE_CROP, ORE }
+
+    @SafeVarargs
+    private static Set<DamageType> resolveDamageTagSet(TagKey<DamageType>... keys) {
+        Set<DamageType> result = new HashSet<>();
+        for (TagKey<DamageType> tagKey : keys) {
+            if (DAMAGE_TYPE_REGISTRY.hasTag(tagKey)) {
+                for (TypedKey<DamageType> entry : DAMAGE_TYPE_REGISTRY.getTag(tagKey)) {
+                    DamageType value = DAMAGE_TYPE_REGISTRY.get(entry);
+                    if (value != null) result.add(value);
+                }
+            }
+        }
+        return Set.copyOf(result);
+    }
+
+    private static Set<DamageType> resolveBypassesInvulnerability() {
+        Set<DamageType> result = new HashSet<>(resolveDamageTagSet(
+                TagKey.create(RegistryKey.DAMAGE_TYPE, net.kyori.adventure.key.Key.key("minecraft:bypasses_invulnerability"))));
+        result.add(DamageType.OUT_OF_WORLD);
+        result.add(DamageType.GENERIC_KILL);
+        return Set.copyOf(result);
+    }
+
+    private static PotionEffectType[] resolveCrazyEffects() {
+        var registry = RegistryAccess.registryAccess().getRegistry(RegistryKey.MOB_EFFECT);
+        PotionEffectType[] types = new PotionEffectType[WorldLiquorRules.CRAZY_ORIGINAL_ORDER.size()];
+        for (int i = 0; i < types.length; i++) {
+            String name = WorldLiquorRules.CRAZY_ORIGINAL_ORDER.get(i);
+            PotionEffectType type = registry.get(NamespacedKey.minecraft(name));
+            if (type == null) throw new IllegalStateException("Missing original Crazy effect: " + name);
+            types[i] = type;
+        }
+        return types;
+    }
 
     private final WorldLiquorEffectManager effects;
     WorldLiquorEffects(AddonPlugin plugin,WorldLiquorEffectManager effects) {
@@ -83,10 +119,7 @@ final class WorldLiquorEffects implements Listener, AutoCloseable {
     }
 
     static void crazy(LivingEntity entity,int amplifier) {
-        var registry=RegistryAccess.registryAccess().getRegistry(RegistryKey.MOB_EFFECT);
-        for(String name:WorldLiquorRules.CRAZY_ORIGINAL_ORDER) {
-            var type=registry.get(NamespacedKey.minecraft(name));
-            if(type==null)throw new IllegalStateException("Missing original Crazy effect: "+name);
+        for(PotionEffectType type:CRAZY_EFFECTS) {
             entity.addPotionEffect(new PotionEffect(type,200,amplifier,false,false,false));
         }
         entity.getWorld().playSound(entity.getLocation(),Sound.BLOCK_BEACON_ACTIVATE,SoundCategory.PLAYERS,1f,1.5f);
@@ -160,14 +193,10 @@ final class WorldLiquorEffects implements Listener, AutoCloseable {
                 && !player.isInsideVehicle() && player.getVelocity().getY()<0;
     }
     private static boolean bypassesInvulnerability(EntityDamageEvent event) {
-        DamageType damageType=event.getDamageSource().getDamageType();
-        if (damageType==DamageType.OUT_OF_WORLD || damageType==DamageType.GENERIC_KILL) return true;
-        var type=TypedKey.create(RegistryKey.DAMAGE_TYPE,damageType.key());
-        return DAMAGE_TYPE_REGISTRY.hasTag(BYPASSES_INVULNERABILITY) && DAMAGE_TYPE_REGISTRY.getTag(BYPASSES_INVULNERABILITY).contains(type);
+        return BYPASSES_INVULNERABILITY_TYPES.contains(event.getDamageSource().getDamageType());
     }
     private static boolean melee(EntityDamageEvent event) {
-        var type=TypedKey.create(RegistryKey.DAMAGE_TYPE,event.getDamageSource().getDamageType().key());
-        return !DAMAGE_TYPE_REGISTRY.getTag(PROJECTILE).contains(type) && !DAMAGE_TYPE_REGISTRY.getTag(EXPLOSION).contains(type);
+        return !NON_MELEE_TYPES.contains(event.getDamageSource().getDamageType());
     }
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
     public void mobDrops(EntityDeathEvent event) {
@@ -240,9 +269,6 @@ final class WorldLiquorEffects implements Listener, AutoCloseable {
         if (kind==BlockDropKind.NONE || ThreadLocalRandom.current().nextDouble()>=WorldLiquorRules.treasureChance(amplifier)) return;
         duplicateDrops(event,kind);
     }
-    static void duplicateDrops(BlockDropItemEvent event) {
-        duplicateDrops(event,classify(event.getBlockState().getBlockData()));
-    }
     private static void duplicateDrops(BlockDropItemEvent event, BlockDropKind kind) {
         if (event.isCancelled() || kind==BlockDropKind.NONE) return;
         BlockData broken=event.getBlockState().getBlockData();
@@ -285,7 +311,7 @@ final class WorldLiquorEffects implements Listener, AutoCloseable {
         if (stack==null || stack.isEmpty()) return false;
         Material type=stack.getType();
         if (Tag.SHULKER_BOXES.isTagged(type) || WorldLiquorRules.isBundleMaterialName(type.name())) return true;
-        if (!stack.hasItemMeta()) return false;
+        if (!type.isBlock() || !stack.hasItemMeta()) return false;
         ItemMeta meta=stack.getItemMeta();
         if (meta instanceof BundleMeta) return true;
         if (meta instanceof BlockStateMeta blockStateMeta && blockStateMeta.hasBlockState()) {

@@ -1,5 +1,6 @@
 package ict.minesunshineone.worldliquor.effect;
 
+import net.kaleidoscope.lib.compat.RespawnCompat;
 import net.kaleidoscope.lib.plugin.AddonPlugin;
 import net.kyori.adventure.text.Component;
 import org.bukkit.*;
@@ -49,7 +50,7 @@ final class CocktailRespawn implements AutoCloseable {
 
     void apply(LivingEntity actor){
         if(closed||!(actor instanceof Player player)||player.isDead()||!player.isOnline())return;
-        var rawTarget = WorldLiquorEffectBridge.INSTANCE.respawnTarget(player);
+        var rawTarget = RespawnCompat.respawnTarget(player);
         var destination = rawTarget == null ? null : new Destination(rawTarget.world(), new Pos(rawTarget.x(), rawTarget.y(), rawTarget.z()));
         if(destination==null){player.sendActionBar(Component.translatable(NO_DIMENSION));return;}
         var uuid=player.getUniqueId();var request=new Request(player,player.getWorld());
@@ -77,7 +78,7 @@ final class CocktailRespawn implements AutoCloseable {
                 if(!Bukkit.isOwnedByCurrentRegion(world,chunk.x,chunk.z)||!world.isChunkLoaded(chunk.x,chunk.z))
                     throw new IllegalStateException("Spawn search chunk lost its owning region or unload raced block sampling");
                 var safe=new HashSet<Pos>();
-                for(var p:positions)if(WorldLiquorEffectBridge.INSTANCE.isRespawnPositionSafe(world,p.x,p.y,p.z))safe.add(p);
+                for(var p:positions)if(RespawnCompat.isPositionSafe(world,p.x,p.y,p.z))safe.add(p);
                 result.complete(safe);
             }catch(RuntimeException error){result.completeExceptionally(error);}
         };

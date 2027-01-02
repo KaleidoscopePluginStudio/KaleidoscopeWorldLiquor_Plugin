@@ -50,7 +50,7 @@ public final class WorldLiquorBlockHud implements BlockHudProvider {
         if (!freezer.owned()) {
             return null;
         }
-        boolean zh = TavernHudSupport.isChinese(player);
+        boolean zh = BlockHudSnapshot.isChinese(player);
         BlockHudSnapshot.Builder builder = BlockHudSnapshot.builder(
                         BlockHudSnapshot.tr("block.kaleidoscope_world_liquor.freezer", "冰柜"))
                 .accentColor(FREEZER_ACCENT);
@@ -65,7 +65,7 @@ public final class WorldLiquorBlockHud implements BlockHudProvider {
                 int total = Math.max(1, freezer.totalTicks());
                 int remaining = Math.max(0, freezer.remainingTicks());
                 float progress = 1.0f - Math.min(1.0f, (float) remaining / total);
-                builder.bar(zh ? "冷冻进度" : "Freezing", progress, FREEZER_ACCENT, formatSeconds((remaining + 19) / 20));
+                builder.bar(zh ? "冷冻进度" : "Freezing", progress, FREEZER_ACCENT, BlockHudSnapshot.formatSeconds((remaining + 19) / 20));
             } else {
                 builder.subtitle(freezer.open()
                         ? (zh ? "冷冻完成 · 右键取出" : "Ready · Right-click to take")
@@ -100,14 +100,5 @@ public final class WorldLiquorBlockHud implements BlockHudProvider {
             builder.line(zh ? "空" : "Empty", MUTED_COLOR);
         }
         return builder.build();
-    }
-
-    private static String formatSeconds(int seconds) {
-        if (seconds >= 60) {
-            int mins = seconds / 60;
-            int secs = seconds % 60;
-            return mins + "m " + (secs < 10 ? "0" : "") + secs + "s";
-        }
-        return seconds + "s";
     }
 }

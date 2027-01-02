@@ -226,7 +226,8 @@ final class HostileDetection implements Listener,AutoCloseable {
                     var chunk = world.getChunkAt(x, z, false);
                     if (!chunk.isEntitiesLoaded()) return;
                     for(Entity entity:chunk.getEntities()) {
-                        if(Bukkit.isOwnedByCurrentRegion(entity) && eligible(viewer, entity) && entity.getTrackedBy().contains(viewer.player)) {
+                        if(Bukkit.isOwnedByCurrentRegion(entity) && eligible(viewer, entity)
+                                && withinSeedRange(viewer, entity) && entity.getTrackedBy().contains(viewer.player)) {
                             track(viewer,entity);
                         }
                     }
@@ -239,6 +240,22 @@ final class HostileDetection implements Listener,AutoCloseable {
             }
         }
     }
+    private static boolean withinSeedRange(Viewer viewer, Entity entity) {
+        Point origin = viewer.point;
+        if (entity instanceof Mob && origin != null) {
+            double dx = entity.getX() - origin.x, dy = entity.getY() - origin.y, dz = entity.getZ() - origin.z;
+            if (dx * dx + dy * dy + dz * dz <= 2304.0) return true; // 48-block margin for moving mobs
+        }
+        Box box = viewer.treasure;
+        if (box != null && !(entity instanceof Mob)) {
+            double x = entity.getX(), y = entity.getY(), z = entity.getZ();
+            return x >= box.minX - 40.0 && x <= box.maxX + 40.0
+                    && y >= box.minY - 40.0 && y <= box.maxY + 40.0
+                    && z >= box.minZ - 40.0 && z <= box.maxZ + 40.0;
+        }
+        return false;
+    }
+
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
     public void track(PlayerTrackEntityEvent event) {
         if(closed || viewers.isEmpty()) return;
@@ -346,10 +363,17 @@ final class HostileDetection implements Listener,AutoCloseable {
         if(effects.active(player.getUniqueId(),EFFECT) || effects.active(player.getUniqueId(),TreasureSense.EFFECT)) activate(player);else deactivate(player);
     }
     void tick(LivingEntity entity) {
-        if(closed || !(entity instanceof org.bukkit.entity.Player player) || ClientEnhancedHandshake.instance().isEnhanced(player) || !effects.active(player.getUniqueId(),EFFECT) && !effects.active(player.getUniqueId(),TreasureSense.EFFECT)) return;
-        Viewer viewer=viewers.get(player.getUniqueId());
+        if(closed || !(entity instanceof org.bukkit.entity.Player player) || ClientEnhancedHandshake.instance().isEnhanced(player)) return;
+        UUID id = player.getUniqueId();
+        boolean hasHostile = effects.active(id, EFFECT);
+        boolean hasTreasure = effects.active(id, TreasureSense.EFFECT);
+        if(!hasHostile && !hasTreasure) return;
+        Viewer viewer=viewers.get(id);
         if(viewer==null || viewer.disposed || viewer.player!=player || (viewer.point==null && viewer.treasure==null)) activate(player);
-        else {position(viewer,player);attach(viewer);}
+        else {
+            position(viewer, player, hasHostile, hasTreasure);
+            if(viewer.context == null && !viewer.hooking.get()) attach(viewer);
+        }
     }
     private void activate(org.bukkit.entity.Player player) {
         Player user=BukkitAdaptor.adapt(player);
@@ -357,7 +381,8 @@ final class HostileDetection implements Listener,AutoCloseable {
         Viewer viewer=viewer(player);
         if(!attach(viewer)) return;
         boolean hadEnemies = viewer.point != null, hadTreasure = viewer.treasure != null;
-        position(viewer,player);
+        UUID id = viewer.id;
+        position(viewer, player, effects.active(id, EFFECT), effects.active(id, TreasureSense.EFFECT));
         if ((!hadEnemies && viewer.point != null) || (!hadTreasure && viewer.treasure != null)) seedNearby(viewer);
         for (Seen seen : viewer.seen.values()) {
             if (seen.interested()) seen.target.kick();
@@ -383,10 +408,10 @@ final class HostileDetection implements Listener,AutoCloseable {
         }
         return new Box(worldId,minX,minY,minZ,maxX,maxY,maxZ);
     }
-    private void position(Viewer viewer,org.bukkit.entity.Player player) {
+    private void position(Viewer viewer,org.bukkit.entity.Player player,boolean hasHostile,boolean hasTreasure) {
         UUID worldId=player.getWorld().getUID();
-        viewer.point=effects.active(viewer.id,EFFECT)?point(player,worldId,viewer.point):null;
-        viewer.treasure=effects.active(viewer.id,TreasureSense.EFFECT)?playerBox(player,worldId,viewer.treasure):null;
+        viewer.point=hasHostile?point(player,worldId,viewer.point):null;
+        viewer.treasure=hasTreasure?playerBox(player,worldId,viewer.treasure):null;
         if(viewer.treasure!=null && viewer.hasUnseededCart) {
             viewer.hasUnseededCart=false;
             for(Seen seen:viewer.seen.values()) if(seen.target.cart && !seen.teamSeeded) {

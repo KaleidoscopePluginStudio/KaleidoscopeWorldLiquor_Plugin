@@ -14,14 +14,18 @@ import java.util.function.Consumer;
 
 /** Optional providers may declare fallback IDs through CE factories and templates. */
 public final class FallbackGeneratedProviders {
-    private static final Set<Key> IDS=FallbackProviders.IDS.stream().map(Key::of).collect(java.util.stream.Collectors.toUnmodifiableSet());
+    private static final Key OPTIONAL_BLOCKS_KEY = Key.of("kaleidoscope_world_liquor:optional_blocks");
+    private static final Map<String, Key> ID_KEYS = FallbackProviders.IDS.stream()
+            .collect(java.util.stream.Collectors.toUnmodifiableMap(id -> id, Key::of));
+    private static final Set<Key> IDS = Set.copyOf(ID_KEYS.values());
     private FallbackGeneratedProviders(){ }
 
     /** Do not impose the bundled bottle geometry on another pack's replacement block. */
     public static boolean externalBlock(String id) {
-        if (!FallbackProviders.IDS.contains(id)) return false;
-        var parser = BuiltInRegistries.CONFIG_PARSER.getValue(Key.of("kaleidoscope_world_liquor:optional_blocks"));
-        return !(parser instanceof Parser blocks) || blocks.external(Key.of(id));
+        Key key = ID_KEYS.get(id);
+        if (key == null) return false;
+        var parser = BuiltInRegistries.CONFIG_PARSER.getValue(OPTIONAL_BLOCKS_KEY);
+        return !(parser instanceof Parser blocks) || blocks.external(key);
     }
 
     public static AutoCloseable install(Path root) {

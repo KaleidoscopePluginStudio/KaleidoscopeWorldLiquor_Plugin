@@ -1,7 +1,6 @@
 package ict.minesunshineone.worldliquor.compat;
 
 import ict.minesunshineone.worldliquor.block.WorldLiquorGlassware;
-import net.kaleidoscope.lib.plugin.ContentInstaller;
 import net.kaleidoscope.lib.util.AtomicFiles;
 import org.yaml.snakeyaml.nodes.MappingNode;
 import org.yaml.snakeyaml.nodes.ScalarNode;
@@ -11,13 +10,8 @@ import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardOpenOption;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashSet;
-import java.util.HexFormat;
 import java.util.List;
 
 import static ict.minesunshineone.worldliquor.compat.YamlNodes.child;
@@ -97,20 +91,9 @@ public final class GlasswareCarrierMigration {
     private record Change(String id, MappingNode block) { }
 
     private static void save(Path packRoot, Path file, byte[] before, String content) throws IOException {
-        String hash;
-        try { hash = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(before)).substring(0, 16); }
-        catch (NoSuchAlgorithmException impossible) { throw new IllegalStateException(impossible); }
-        var backup = file.resolveSibling(file.getFileName() + ".pre-glass-carriers-" + hash + ".bak");
-        if (Files.exists(backup)) {
-            if (!Arrays.equals(before, Files.readAllBytes(backup))) throw new IOException("Conflicting glassware carrier backup");
-        } else Files.write(backup, before, StandardOpenOption.CREATE_NEW);
         byte[] after = content.getBytes(StandardCharsets.UTF_8);
-        var temp = Files.createTempFile(file.getParent(), "glass-carriers-", ".tmp");
-        try {
-            Files.write(temp, after);
-            if (!Arrays.equals(before, Files.readAllBytes(file))) throw new IOException("Glassware configuration changed during migration");
-            AtomicFiles.moveReplace(temp, file);
-        } finally { Files.deleteIfExists(temp); }
-        ContentInstaller.recordMigration(packRoot, file, before, after);
+        if (AtomicFiles.migrateFile(packRoot, file, before, after, "pre-glass-carriers") == null) {
+            throw new IOException("Glassware configuration changed during migration");
+        }
     }
 }

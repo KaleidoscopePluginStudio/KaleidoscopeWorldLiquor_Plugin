@@ -3,6 +3,7 @@ package ict.minesunshineone.worldliquor.effect;
 import ict.minesunshineone.tavern.compat.ClientTickCompat;
 import ict.minesunshineone.tavern.effect.MovementNative;
 import ict.minesunshineone.tavern.effect.MovementRules;
+import net.kaleidoscope.lib.compat.InputCompat;
 import net.kaleidoscope.lib.hud.ClientEnhancedHandshake;
 import net.kaleidoscope.lib.plugin.AddonPlugin;
 import net.momirealms.craftengine.proxy.bukkit.craftbukkit.entity.CraftEntityProxy;
@@ -42,7 +43,6 @@ final class WorldLiquorMotion implements Listener,AutoCloseable {
     void tick(LivingEntity entity) {
         if(closed || !(entity instanceof Player player)) return;
         int amplifier=effects.effectLevel(player,FROST); if(amplifier>=0) frost.tick(player,amplifier);
-        if(effects.effectLevel(player,MULTI)>=0 || effects.effectLevel(player,BOAT)>=0) activeInputUsers.add(player.getUniqueId());
     }
     void onEnhanced(Player player) {
         syncBoatingMaster(player);
@@ -80,10 +80,13 @@ final class WorldLiquorMotion implements Listener,AutoCloseable {
         else if(entity instanceof Player) activeInputUsers.add(id);
         if(entity instanceof Player player) syncBoatingMaster(player);
     }
-    void departed(UUID id) { resetMotion(id); syncedBoatAmp.remove(id); }
-    private void resetMotion(UUID id) { states.remove(id); activeInputUsers.remove(id); frost.clear(id); }
+    void departed(UUID id) { states.remove(id); activeInputUsers.remove(id); frost.clear(id); syncedBoatAmp.remove(id); }
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
-    public void teleport(PlayerTeleportEvent event) { resetMotion(event.getPlayer().getUniqueId()); }
+    public void teleport(PlayerTeleportEvent event) {
+        UUID id = event.getPlayer().getUniqueId();
+        states.remove(id);
+        frost.clear(id);
+    }
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
     public void fall(EntityDamageEvent event) {
         if(!closed && plugin.isEnabled() && effects.balance().fallImmunity() && event.getCause()==EntityDamageEvent.DamageCause.FALL && event.getEntity() instanceof LivingEntity actor
@@ -107,7 +110,7 @@ final class WorldLiquorMotion implements Listener,AutoCloseable {
         if(closed) { states.remove(player.getUniqueId(),state); return; }
         if(moved) { state.last=MovementNative.known(player);state.idle=0; } else if(++state.idle>2) state.last=new MovementRules.Motion(0,0,0);
         if(!state.last.finite()) return;
-        int flags = WorldLiquorEffectBridge.INSTANCE.playerInputFlags(player);
+        int flags = InputCompat.jumpForwardFlags(player);
         boolean jumpPressed = (flags & 1) != 0;
         boolean forwardPressed = (flags & 2) != 0;
         if(jump>=0 && !localJump) {

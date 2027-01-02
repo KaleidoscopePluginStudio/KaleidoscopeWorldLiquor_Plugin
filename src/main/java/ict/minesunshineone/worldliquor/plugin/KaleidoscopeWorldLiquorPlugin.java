@@ -103,7 +103,7 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
 
     @Override
     protected int requiredLibApiLevel() {
-        return 16;
+        return 18;
     }
 
     @Override
@@ -372,7 +372,7 @@ public final class KaleidoscopeWorldLiquorPlugin extends AddonPlugin {
             BukkitAdaptor.adapt(block.getWorld()).levelEvent(WorldEvents.BLOCK_BREAK_EFFECT, pos, BlockStateUtils.blockStateToId(glass));
             return true;
         }));
-        manage(tavernPlugin.registerStoolVariant(new FixedChairExtension()));
+        manage(tavernPlugin.registerStoolVariant(new FixedChairExtension(this)));
         manage(tavernPlugin.stoolSeats().registerRemovalHook(WorldLiquorChairSeat::beforeRemove));
         manage(tavernPlugin.storageBlockShapes().registerFixedGlassPredicate(WorldLiquorGlassware::isFixedSourceGlass));
         manage(tavernPlugin.storageBlockShapes().registerDrinkShapes(id ->

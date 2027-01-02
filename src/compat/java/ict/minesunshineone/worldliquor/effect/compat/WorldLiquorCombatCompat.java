@@ -55,22 +55,39 @@ final class WorldLiquorCombatCompat {
         if (!Double.isFinite(oldY) || oldY > 0 || actor.isShiftKeyDown()) {
             return original;
         }
-        var location = entity.getLocation();
-        var world = entity.getWorld();
-        var box = entity.getBoundingBox();
+        double actorY = actor.getY();
+        int baseX = actor.getBlockX();
+        int baseY = actor.getBlockY();
+        int baseZ = actor.getBlockZ();
+        var box = actor.getBoundingBox();
         var bounds = new WaterWalkRules.Bounds(
-                box.getMinX() - .5, box.getMinY() - .5, box.getMinZ() - .5,
-                box.getMaxX() + .5, box.getMaxY() + .5, box.getMaxZ() + .5);
+                box.minX - .5, box.minY - .5, box.minZ - .5,
+                box.maxX + .5, box.maxY + .5, box.maxZ + .5);
         Level level = actor.level();
+        World world = entity.getWorld();
+        int minHeight = world.getMinHeight();
+        int maxHeight = world.getMaxHeight();
         net.minecraft.core.BlockPos.MutableBlockPos cursor = new net.minecraft.core.BlockPos.MutableBlockPos();
+        int lastCx = Integer.MIN_VALUE;
+        int lastCz = Integer.MIN_VALUE;
+        boolean lastChunkReadable = false;
         double nextY = oldY;
         for (var offset : WaterWalkRules.OFFSETS) {
-            int x = location.getBlockX() + offset.x();
-            int y = location.getBlockY() + offset.y();
-            int z = location.getBlockZ() + offset.z();
-            if (y < world.getMinHeight() || y >= world.getMaxHeight()
-                    || !world.isChunkLoaded(x >> 4, z >> 4)
-                    || !Bukkit.isOwnedByCurrentRegion(world, x >> 4, z >> 4)) {
+            int x = baseX + offset.x();
+            int y = baseY + offset.y();
+            int z = baseZ + offset.z();
+            if (y < minHeight || y >= maxHeight) {
+                continue;
+            }
+            int cx = x >> 4;
+            int cz = z >> 4;
+            if (cx != lastCx || cz != lastCz) {
+                lastCx = cx;
+                lastCz = cz;
+                lastChunkReadable = world.isChunkLoaded(cx, cz)
+                        && Bukkit.isOwnedByCurrentRegion(world, cx, cz);
+            }
+            if (!lastChunkReadable) {
                 continue;
             }
             var fluid = level.getFluidState(cursor.set(x, y, z));
@@ -79,7 +96,7 @@ final class WorldLiquorCombatCompat {
             }
             double ownHeight = fluid.getOwnHeight();
             if (WaterWalkRules.intersects(bounds, x, y, z, ownHeight)) {
-                nextY = WaterWalkRules.raise(nextY, location.getY(), y, ownHeight);
+                nextY = WaterWalkRules.raise(nextY, actorY, y, ownHeight);
             }
         }
         if (nextY <= oldY) {

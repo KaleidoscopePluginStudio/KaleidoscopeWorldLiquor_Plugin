@@ -17,13 +17,17 @@ import net.momirealms.craftengine.proxy.minecraft.world.level.LevelAccessorProxy
 import net.momirealms.craftengine.proxy.minecraft.world.level.material.FluidsProxy;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
 
 /**
  * Stool extension for World Liquor fixed-height bar stools ({@code kaleidoscope_world_liquor:bar_stool_*}).
  */
 public final class FixedChairExtension implements StoolVariantExtension {
     private static final String PREFIX = "kaleidoscope_world_liquor:bar_stool_";
+    private final KaleidoscopeWorldLiquorPlugin plugin;
+
+    public FixedChairExtension(KaleidoscopeWorldLiquorPlugin plugin) {
+        this.plugin = plugin;
+    }
 
     @Override
     public boolean matches(BlockDefinition definition) {
@@ -65,8 +69,7 @@ public final class FixedChairExtension implements StoolVariantExtension {
 
     @Override
     public boolean seatingEnabled(boolean hostEnabled) {
-        var plugin = JavaPlugin.getPlugin(KaleidoscopeWorldLiquorPlugin.class);
-        return plugin.isEnabled() && plugin.features().enabled("furniture-seating");
+        return this.plugin.isEnabled() && this.plugin.features().enabled("furniture-seating");
     }
 
     @Override
